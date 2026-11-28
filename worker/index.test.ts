@@ -71,12 +71,13 @@ test("metadata errors and unexpected download URLs do not redirect", async () =>
 
 test("origin failures still fail the request", async () => {
   const request = new Request(jarUrl.replace(/\.jar$/u, ".pom"));
-  expect(
-    await handle(request, () => Promise.reject(new Error("origin unavailable"))).then(
-      () => "resolved",
-      (error: unknown) => (error instanceof Error ? error.name : "unknown"),
-    ),
-  ).toBe("FetchError");
+  let failure = "resolved";
+  try {
+    await handle(request, () => Promise.reject(new Error("origin unavailable")));
+  } catch (error: unknown) {
+    failure = error instanceof Error ? error.name : "unknown";
+  }
+  expect(failure).toBe("FetchError");
 });
 
 test("POMs and checksums pass through to the origin", async () => {
