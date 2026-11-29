@@ -32,7 +32,7 @@ export class CommandError extends Schema.TaggedError<
   args: Schema.Array(Schema.String),
   cause: Schema.Unknown,
 }) {
-  override get message() {
+  public override get message() {
     return describe(this.cause);
   }
 }
@@ -47,7 +47,7 @@ export class FileError extends Schema.TaggedError<FileError, { readonly brand: u
     cause: Schema.Unknown,
   },
 ) {
-  override get message() {
+  public override get message() {
     return `Could not ${this.operation} ${this.path}: ${describe(this.cause)}`;
   }
 }
@@ -61,7 +61,7 @@ export class JsonShapeError extends Schema.TaggedError<
   source: Schema.String,
   cause: Schema.Unknown,
 }) {
-  override get message() {
+  public override get message() {
     return `Unexpected JSON shape in ${this.source}`;
   }
 }
@@ -74,7 +74,7 @@ export class ChecksumMismatchError extends Schema.TaggedError<
 >()("ChecksumMismatchError", {
   file: Schema.String,
 }) {
-  override get message() {
+  public override get message() {
     return `SHA-256 mismatch: ${this.file}`;
   }
 }
@@ -161,15 +161,15 @@ const remove = (path: string) =>
   fileOperation("remove", path, async () => rm(path, { recursive: true, force: true }));
 const listDirectory = (path: string) => fileOperation("list", path, async () => readdir(path));
 const exists = (path: string) =>
-  fileOperation("check", path, async () =>
-    stat(path).then(
-      () => true,
-      (error: unknown) => {
-        if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
-        throw error;
-      },
-    ),
-  );
+  fileOperation("check", path, async () => {
+    try {
+      await stat(path);
+      return true;
+    } catch (error: unknown) {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
+      throw error;
+    }
+  });
 
 const readManifest = (path: string) =>
   readText(path).pipe(Effect.flatMap((text) => parseJson(ManifestSchema, text, path)));
@@ -208,7 +208,7 @@ const writeChecksums = Effect.fn("writeChecksums")(function* (file: string, byte
 export function rewritePom(source: string, artifactId: string, version: string): string {
   return source
     .replace(
-      /  <!-- This module was also published[\s\S]*?  <!-- do_not_remove: published-with-gradle-metadata -->\n/u,
+      / {2}<!-- This module was also published[\s\S]*? {2}<!-- do_not_remove: published-with-gradle-metadata -->\n/u,
       "",
     )
     .replace(/<groupId>[^<]+<\/groupId>/u, `<groupId>${group}</groupId>`)

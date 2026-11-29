@@ -84,7 +84,9 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
 // oxlint-disable-next-line effecttsgo/global-fetch -- Cloudflare origin passthrough forwards the original Web Request and Response.
 const liveFetcher = makeFetcher(async (input) => fetch(input));
 
-export default {
+const worker = {
   fetch: async (request: Request) =>
     Effect.runPromise(handleRequest(request).pipe(Effect.provideService(Fetcher, liveFetcher))),
 };
+
+export default worker;
