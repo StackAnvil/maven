@@ -20,7 +20,7 @@ import {
 
 /** Runs a program that must fail and returns its error. */
 async function failureOf<A, E>(program: Effect.Effect<A, E>): Promise<E> {
-  return Effect.runPromise(Effect.flip(program));
+  return program.pipe(Effect.flip, Effect.runPromise);
 }
 
 /** Answers `gh` commands with `respond` and records every call. */
