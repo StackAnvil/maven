@@ -445,7 +445,9 @@ export const validateReleaseInputs = Effect.fn("validateReleaseInputs")(function
 });
 
 const ImportStateSchema = Schema.Array(Schema.String);
-const encodeImportState = Schema.encodeSync(Schema.fromJsonString(ImportStateSchema, { space: 2 }));
+const encodeImportState = Schema.encodeEffect(
+  Schema.fromJsonString(ImportStateSchema, { space: 2 }),
+);
 const RequestedTagSchema = Schema.UndefinedOr(Schema.String.check(Schema.isPattern(releaseTag)));
 
 /** Imports every new release, or only `requestedTag` when it is set. */
@@ -490,7 +492,8 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
     yield* validateReleaseInputs();
     for (const project of projects) yield* importProject(tag, project);
     imported.push(tag);
-    yield* write(stateFile, `${encodeImportState(imported)}\n`);
+    const encodedState = yield* encodeImportState(imported).pipe(Effect.orDie);
+    yield* write(stateFile, `${encodedState}\n`);
     yield* Console.log(`Imported ${tag}`);
   }
   if (tagFilter !== undefined && tagFilter !== "" && !imported.includes(tagFilter)) {

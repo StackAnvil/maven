@@ -129,6 +129,11 @@
     "effecttsgo/strict-boolean-expressions": "error",
     "effecttsgo/type-union-to-schema-union": "error",
     "effecttsgo/unnecessary-arrow-block": "error",
+    "effecttsgo/instance-of-schema": "error",
+    "effecttsgo/schema-sync": "error",
+    "effecttsgo/new-promise": "error",
+    "effecttsgo/prefer-effect-number": "error",
+    "effecttsgo/prefer-effect-record": "error",
     "unicorn/error-message": "error",
     "unicorn/throw-new-error": "error",
     "eslint/prefer-const": "error",
@@ -268,6 +273,21 @@
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {
         "eslint/no-undef": "off"
+      }
+    },
+    {
+      // Tests, scripts and config files run at synchronous top-level boundaries where sync
+      // schema decoding is the simplest correct form.
+      "files": ["**/*.test.ts", "scripts/**", "*.config.ts"],
+      "rules": {
+        "effecttsgo/schema-sync": "off"
+      }
+    },
+    {
+      // Tests may build promises directly to control async timing.
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "effecttsgo/new-promise": "off"
       }
     },
     {
