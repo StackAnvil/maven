@@ -287,7 +287,9 @@
     "eslint/func-name-matching": "error",
     "typescript/parameter-properties": "error",
     "import/extensions": "error",
-    "import/newline-after-import": "error"
+    "import/newline-after-import": "error",
+    // Unstable Effect modules such as effect/http are allowed. HTTP goes through HttpClient.
+    "effecttsgo/unstable-api-usage": "off"
   },
   "overrides": [
     {
