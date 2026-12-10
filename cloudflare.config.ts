@@ -12,6 +12,10 @@ export default defineConfig({
         pattern: "stackanvil-maven.pistonmaster.net/io/github/stackanvil/*",
         zone: "pistonmaster.net",
       }),
+      triggers.fetch({
+        pattern: "stackanvil-maven.pistonmaster.net/dev/opencollab/*",
+        zone: "pistonmaster.net",
+      }),
     ],
   },
 });

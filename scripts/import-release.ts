@@ -7,7 +7,7 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- These synchronous path joins build local Maven and artifact paths.
 import { join } from "node:path";
 
-import { Console, Context, DateTime, Effect, Layer, Option, Schema } from "effect";
+import { Console, Context, DateTime, Effect, Layer, Option, Record, Schema } from "effect";
 
 const root = join(import.meta.dir, "..");
 const site = join(root, "site");
@@ -18,6 +18,10 @@ const group = "io.github.stackanvil";
 const groupPath = "io/github/stackanvil";
 const stateFile = join(root, "imported-releases.json");
 const releaseTag = /^stack-v\d+\.\d+\.\d+$/u;
+const forkRepository = "StackAnvil/libdatachannel-java";
+const forkGroup = "dev.opencollab";
+const forkGroupPath = "dev/opencollab";
+const forkVersion = /^\d+(?:\.\d+)*-stackanvil\.\d+$/u;
 
 function describe(cause: unknown): string {
   return cause instanceof Error ? cause.message : String(cause);
@@ -298,6 +302,157 @@ const importProject = Effect.fn("importProject")(function* (
   yield* updateMetadata(`${project}-stackanvil`);
 });
 
+const ForkChecksumsSchema = Schema.Struct({ jarSha256: Schema.String, pomSha256: Schema.String });
+const ForkPinSchema = Schema.Struct({
+  repository: Schema.String,
+  tag: Schema.String,
+  version: Schema.String,
+  artifacts: Schema.Record(Schema.String, ForkChecksumsSchema),
+});
+
+type ForkPin = typeof ForkPinSchema.Type;
+type ForkChecksums = typeof ForkChecksumsSchema.Type;
+
+/** Lists the StackAnvil libdatachannel-java fork dependencies of a POM as `artifactId:version`. */
+export function forkDependencies(pom: string): string[] {
+  const found: string[] = [];
+  for (const [dependency] of pom.matchAll(/<dependency>[\s\S]*?<\/dependency>/gu)) {
+    const groupId = /<groupId>([^<]+)<\/groupId>/u.exec(dependency)?.[1];
+    const artifactId = /<artifactId>([^<]+)<\/artifactId>/u.exec(dependency)?.[1];
+    const version = /<version>([^<]+)<\/version>/u.exec(dependency)?.[1];
+    if (groupId === forkGroup && version?.includes("-stackanvil.") === true)
+      found.push(`${artifactId}:${version}`);
+  }
+  return found;
+}
+
+/** Reads the fork pin that StackAnvil/patches used to build a release. */
+const readForkPin = Effect.fn("readForkPin")(function* (tag: string) {
+  const gh = yield* GitHubCli;
+  const output = yield* gh.run([
+    "api",
+    "-H",
+    "Accept: application/vnd.github.raw+json",
+    `repos/${sourceRepository}/contents/libdatachannel.json?ref=${tag}`,
+  ]);
+  return yield* parseJson(ForkPinSchema, output, `libdatachannel.json at ${tag}`);
+});
+
+/**
+ * Writes the POM, checksums, and release download URL for one pinned fork artifact. An existing
+ * version must match the pin, because the fork publishes immutable releases.
+ */
+const importForkArtifact = Effect.fn("importForkArtifact")(function* (
+  pin: ForkPin,
+  artifactId: string,
+  checksums: ForkChecksums,
+  repository: string,
+  downloads: string,
+) {
+  const stem = `${artifactId}-${pin.version}`;
+  const versionDir = join(repository, forkGroupPath, artifactId, pin.version);
+  const jarFile = join(versionDir, `${stem}.jar`);
+  const pomFile = join(versionDir, `${stem}.pom`);
+  const download = `https://github.com/${forkRepository}/releases/download/${pin.tag}/${stem}.jar`;
+  if (yield* exists(versionDir)) {
+    const pom = yield* readBytes(pomFile);
+    const jarSha256 = (yield* readText(`${jarFile}.sha256`)).trim();
+    const url = (yield* readText(`${jarFile}.url`)).trim();
+    if (
+      checksum(pom, "sha256") !== checksums.pomSha256 ||
+      jarSha256 !== checksums.jarSha256 ||
+      url !== download
+    ) {
+      return yield* ChecksumMismatchError.make({ file: stem });
+    }
+    return;
+  }
+  const directory = join(downloads, artifactId);
+  yield* remove(directory);
+  yield* makeDirectory(directory);
+  const gh = yield* GitHubCli;
+  yield* gh.run([
+    "release",
+    "download",
+    pin.tag,
+    "--repo",
+    forkRepository,
+    "--pattern",
+    `${stem}.jar`,
+    "--pattern",
+    `${stem}.pom`,
+    "--dir",
+    directory,
+  ]);
+  const jar = yield* readBytes(join(directory, `${stem}.jar`));
+  if (checksum(jar, "sha256") !== checksums.jarSha256) {
+    return yield* ChecksumMismatchError.make({ file: `${stem}.jar` });
+  }
+  const pom = yield* readBytes(join(directory, `${stem}.pom`));
+  if (checksum(pom, "sha256") !== checksums.pomSha256) {
+    return yield* ChecksumMismatchError.make({ file: `${stem}.pom` });
+  }
+  const pomText = pom.toString("utf8");
+  for (const [element, value] of [
+    ["groupId", forkGroup],
+    ["artifactId", artifactId],
+    ["version", pin.version],
+  ] as const) {
+    if (!pomText.includes(`<${element}>${value}</${element}>`)) {
+      return yield* ReleaseImportError.make({
+        message: `${stem}.pom has an unexpected ${element}`,
+      });
+    }
+  }
+  yield* makeDirectory(versionDir);
+  yield* write(`${jarFile}.url`, `${download}\n`);
+  yield* write(pomFile, pom);
+  yield* writeChecksums(jarFile, jar);
+  yield* writeChecksums(pomFile, pom);
+});
+
+/**
+ * Publishes the libdatachannel-java fork artifacts that a release's POMs depend on. The fork is
+ * only available as GitHub release assets, so consumers could not resolve these POMs otherwise.
+ * The artifacts keep their `dev.opencollab` coordinates because released POMs must not change.
+ * This writes no `maven-metadata.xml`: a version list here could make dynamic upstream versions
+ * select the fork.
+ */
+export const importForkDependencies = Effect.fn("importForkDependencies")(function* (
+  tag: string,
+  poms: readonly string[],
+  repository: string = site,
+  downloads: string = join(incoming, "libdatachannel"),
+) {
+  const referenced = new Set<string>();
+  for (const pom of poms) {
+    const text = yield* readText(pom);
+    for (const dependency of forkDependencies(text)) referenced.add(dependency);
+  }
+  if (referenced.size === 0) return;
+  const pin = yield* readForkPin(tag);
+  if (
+    pin.repository !== forkRepository ||
+    !forkVersion.test(pin.version) ||
+    pin.tag !== `v${pin.version}`
+  ) {
+    return yield* ReleaseImportError.make({
+      message: `Unexpected libdatachannel-java pin at ${tag}: ${pin.repository}@${pin.tag}`,
+    });
+  }
+  const pinned = new Set(Record.keys(pin.artifacts).map((id) => `${id}:${pin.version}`));
+  const unpinned = [...referenced].find((dependency) => !pinned.has(dependency));
+  if (unpinned !== undefined) {
+    return yield* ReleaseImportError.make({
+      message: `${tag} depends on ${forkGroup}:${unpinned}, which libdatachannel.json does not pin`,
+    });
+  }
+  // Publish every pinned artifact so the fork's own dependencies on each other resolve too.
+  for (const [artifactId, checksums] of Record.toEntries(pin.artifacts)) {
+    yield* importForkArtifact(pin, artifactId, checksums, repository, downloads);
+  }
+});
+
 export function hasPublishedRelease(jobs: readonly ReleaseJob[]): boolean {
   return ["build", "publish"].every((name) =>
     jobs.some((job) => job.name === name && job.conclusion === "success"),
@@ -490,6 +645,10 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
       continue;
     }
     yield* validateReleaseInputs();
+    yield* importForkDependencies(
+      tag,
+      projects.map((project) => join(incoming, "build", project, "pom.xml")),
+    );
     for (const project of projects) yield* importProject(tag, project);
     imported.push(tag);
     const encodedState = yield* encodeImportState(imported).pipe(Effect.orDie);

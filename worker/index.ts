@@ -2,6 +2,12 @@ import { Context, Effect, Option, Result, Schema } from "effect";
 
 const metadataRoot = "https://raw.githubusercontent.com/StackAnvil/maven/main/site";
 const releaseRoot = "https://github.com/StackAnvil/patches/releases/download/";
+const forkReleaseRoot = "https://github.com/StackAnvil/libdatachannel-java/releases/download/";
+/**
+ * Fork artifacts keep their `dev.opencollab` coordinates. Only versions with a `-stackanvil.`
+ * suffix are served, so this repository never answers for upstream opencollab releases.
+ */
+const forkPath = /^\/dev\/opencollab\/[^/]+\/([^/]*-stackanvil\.[^/]+)\/([^/]+)$/u;
 
 /** A fetch to the metadata host or the origin failed before it returned a response. */
 // oxlint-disable-next-line unicorn/throw-new-error -- Schema.TaggedError is a class factory.
@@ -55,11 +61,26 @@ const readDownloadLocation = Effect.fn("readDownloadLocation")(function* (url: s
   return Option.some(text.trim());
 });
 
+/** Returns whether a JAR's `.url` file points at the release asset this repository expects. */
+function isExpectedDownload(pathname: string, download: string): boolean {
+  const fork = forkPath.exec(pathname);
+  if (fork !== null) return download === `${forkReleaseRoot}v${fork[1]}/${fork[2]}`;
+  return (
+    download.startsWith(releaseRoot) &&
+    /^stack-v\d+\.\d+\.\d+\/[^/?#]+\.jar$/u.test(download.slice(releaseRoot.length))
+  );
+}
+
 /** Redirects release JAR requests to the verified GitHub release asset. */
 export const handleRequest = Effect.fn("handleRequest")(function* (request: Request) {
   const fetcher = yield* Fetcher;
   const url = new URL(request.url);
-  if (!url.pathname.startsWith("/io/github/stackanvil/") || !url.pathname.endsWith(".jar"))
+  const isFork = url.pathname.startsWith("/dev/opencollab/");
+  if (isFork && !forkPath.test(url.pathname)) return new Response("Not found", { status: 404 });
+  if (
+    !(isFork || url.pathname.startsWith("/io/github/stackanvil/")) ||
+    !url.pathname.endsWith(".jar")
+  )
     return yield* fetcher.fetch(request);
   if (request.method !== "GET" && request.method !== "HEAD")
     return new Response("Method not allowed", { status: 405 });
@@ -69,12 +90,8 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
     return new Response("Artifact metadata is unavailable", { status: 503 });
   if (Option.isNone(location.success)) return yield* fetcher.fetch(request);
   const download = location.success.value;
-  if (
-    !download.startsWith(releaseRoot) ||
-    !/^stack-v\d+\.\d+\.\d+\/[^/?#]+\.jar$/u.test(download.slice(releaseRoot.length))
-  ) {
+  if (!isExpectedDownload(url.pathname, download))
     return new Response("Invalid artifact download URL", { status: 502 });
-  }
   return new Response(null, {
     status: 302,
     headers: { Location: download, "Cache-Control": "public, max-age=3600" },
