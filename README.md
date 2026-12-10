@@ -20,11 +20,13 @@ The import workflow downloads the four patched JARs and the matching release bui
 
 New releases store POMs, checksums, and JAR download URLs in Git. The download Worker redirects Maven JAR requests to the verified GitHub release assets. This avoids GitHub's 100 MiB file limit. Existing JARs remain available through GitHub Pages. Maven coordinates and repository URLs stay the same.
 
+ViaProxy and the Bedrock add-on depend on the [StackAnvil libdatachannel-java fork](https://github.com/StackAnvil/libdatachannel-java/releases). The fork is only published as GitHub release assets, so this repository also serves it under its original coordinates, for example `dev.opencollab:libdatachannel-java:0.24.6.0-stackanvil.2`. The importer reads the fork pin in `libdatachannel.json` at the release tag of StackAnvil/patches, checks the JAR and POM against the pinned SHA-256 checksums, and stores the unchanged POM, checksums, and JAR download URL under `site/dev/opencollab/`. The Worker serves only `dev.opencollab` versions with a `-stackanvil.` suffix, so it never answers for upstream opencollab releases. These artifacts have no `maven-metadata.xml`, so dynamic upstream versions such as `0.24.+` cannot select the fork.
+
 Scheduled imports skip releases without a completed build and publication. The next import checks these releases again. Download errors and checksum mismatches still stop the import.
 
 To import one release, dispatch the publishing workflow with its `tag` input, or run `bun scripts/import-release.ts stack-v0.4.4`. Pushes deploy the committed Maven files. Scheduled and manual runs import new releases before deployment.
 
-To deploy the download Worker, run `bun install --frozen-lockfile`, then `bun run deploy`. Its route requires a proxied DNS record for `stackanvil-maven.pistonmaster.net`. The Worker reads each JAR's `.url` file from this repository and accepts only StackAnvil release downloads. It passes legacy JAR requests to GitHub Pages.
+To deploy the download Worker, run `bun install --frozen-lockfile`, then `bun run deploy`. Its routes cover `/io/github/stackanvil/*` and `/dev/opencollab/*` and require a proxied DNS record for `stackanvil-maven.pistonmaster.net`. The Worker reads each JAR's `.url` file from this repository and accepts only StackAnvil release downloads from StackAnvil/patches and StackAnvil/libdatachannel-java. It passes legacy JAR requests to GitHub Pages.
 
 Earlier `viafabricplus-stackanvil` and `viafabricplus-api-stackanvil` versions remain available for existing consumers. New releases use a pinned upstream ViaFabricPlus build and do not publish those two coordinates.
 

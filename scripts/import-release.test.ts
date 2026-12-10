@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,8 +12,10 @@ import {
   CommandError,
   downloadReleaseBuild,
   findPublishedRun,
+  forkDependencies,
   GitHubCli,
   hasPublishedRelease,
+  importForkDependencies,
   importJar,
   rewritePom,
   validateReleaseInputs,
@@ -244,6 +247,129 @@ test("release import checks every public JAR against its build manifest", async 
     await writeFile(manifest, "{");
     expect((await failureOf(validateReleaseInputs(directory))).message).toBe(
       `Unexpected JSON shape in ${manifest}`,
+    );
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+const forkVersion = "0.24.6.0-stackanvil.2";
+
+function forkDependency(artifactId: string, version: string): string {
+  return `<dependency><groupId>dev.opencollab</groupId><artifactId>${artifactId}</artifactId><version>${version}</version><exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>`;
+}
+
+test("only StackAnvil versions of dev.opencollab dependencies count as fork dependencies", () => {
+  const pom = `<project><dependencies>${forkDependency("libdatachannel-java", forkVersion)}${forkDependency("libdatachannel-java-arch-detect", "0.24.6.0-SNAPSHOT")}<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.18</version></dependency></dependencies></project>`;
+  expect(forkDependencies(pom)).toEqual([`libdatachannel-java:${forkVersion}`]);
+});
+
+test("a release that depends on the fork publishes its pinned POMs and JAR URLs", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "stackanvil-maven-fork-"));
+  try {
+    const artifacts = ["libdatachannel-java", "libdatachannel-java-arch-detect"];
+    const files = new Map<string, Buffer>();
+    for (const artifactId of artifacts) {
+      const stem = `${artifactId}-${forkVersion}`;
+      files.set(`${stem}.jar`, Buffer.from(`${artifactId} JAR`));
+      files.set(
+        `${stem}.pom`,
+        Buffer.from(
+          `<project><groupId>dev.opencollab</groupId><artifactId>${artifactId}</artifactId><version>${forkVersion}</version></project>`,
+        ),
+      );
+    }
+    const sha256 = (name: string) =>
+      createHash("sha256")
+        .update(files.get(name) ?? "")
+        .digest("hex");
+    const pin = {
+      repository: "StackAnvil/libdatachannel-java",
+      tag: `v${forkVersion}`,
+      commit: "3a7e390e784fa6f8b2c3a4030dd4b8cbdb6671b6",
+      version: forkVersion,
+      artifacts: {} as Record<string, { jarSha256: string; pomSha256: string }>,
+    };
+    for (const artifactId of artifacts) {
+      const stem = `${artifactId}-${forkVersion}`;
+      pin.artifacts[artifactId] = {
+        jarSha256: sha256(`${stem}.jar`),
+        pomSha256: sha256(`${stem}.pom`),
+      };
+    }
+    let served = files;
+    const gh = fakeGitHub((args) => {
+      if (args[0] === "api") {
+        expect(args.at(-1)).toBe(
+          "repos/StackAnvil/patches/contents/libdatachannel.json?ref=stack-v0.7.2",
+        );
+        return JSON.stringify(pin);
+      }
+      if (args.slice(0, 2).join(" ") !== "release download") return null;
+      const target = args[args.indexOf("--dir") + 1] ?? "";
+      mkdirSync(target, { recursive: true });
+      for (const [index, arg] of args.entries()) {
+        const name = args[index + 1];
+        if (arg === "--pattern" && name !== undefined)
+          writeFileSync(join(target, name), served.get(name) ?? "");
+      }
+      return "";
+    });
+    const pom = join(directory, "pom.xml");
+    await writeFile(
+      pom,
+      `<project><dependencies>${forkDependency("libdatachannel-java-arch-detect", forkVersion)}</dependencies></project>`,
+    );
+    const repository = join(directory, "repository");
+    const imported = () =>
+      importForkDependencies("stack-v0.7.2", [pom], repository, join(directory, "downloads")).pipe(
+        gh.provide,
+      );
+
+    // A tampered release asset is rejected before anything is published.
+    served = new Map([...files, [`libdatachannel-java-${forkVersion}.jar`, Buffer.from("other")]]);
+    expect((await failureOf(imported())).message).toBe(
+      `SHA-256 mismatch: libdatachannel-java-${forkVersion}.jar`,
+    );
+    served = files;
+
+    await Effect.runPromise(imported());
+    for (const artifactId of artifacts) {
+      const artifactDir = join(repository, "dev/opencollab", artifactId);
+      const stem = `${artifactId}-${forkVersion}`;
+      expect(await readdir(artifactDir)).toEqual([forkVersion]);
+      expect((await readdir(join(artifactDir, forkVersion))).toSorted()).toEqual(
+        [".jar.sha1", ".jar.sha256", ".jar.url", ".pom", ".pom.sha1", ".pom.sha256"].map(
+          (suffix) => `${stem}${suffix}`,
+        ),
+      );
+      expect(await readFile(join(artifactDir, forkVersion, `${stem}.jar.url`), "utf8")).toBe(
+        `https://github.com/StackAnvil/libdatachannel-java/releases/download/v${forkVersion}/${stem}.jar\n`,
+      );
+      expect(await readFile(join(artifactDir, forkVersion, `${stem}.jar.sha1`), "utf8")).toBe(
+        `${createHash("sha1")
+          .update(files.get(`${stem}.jar`) ?? "")
+          .digest("hex")}\n`,
+      );
+    }
+
+    // Another release with the same pin reuses the published files without a download.
+    const downloadCount = () => gh.calls.filter((call) => call.startsWith("release")).length;
+    const before = downloadCount();
+    await Effect.runPromise(imported());
+    expect(downloadCount()).toBe(before);
+
+    // A pin that disagrees with the published files stops the import.
+    pin.artifacts["libdatachannel-java"] = { jarSha256: "changed", pomSha256: "changed" };
+    expect((await failureOf(imported())).message).toBe(
+      `SHA-256 mismatch: libdatachannel-java-${forkVersion}`,
+    );
+
+    // A POM that needs a fork version the release did not pin stops the import.
+    pin.version = "0.24.6.0-stackanvil.3";
+    pin.tag = "v0.24.6.0-stackanvil.3";
+    expect((await failureOf(imported())).message).toBe(
+      `stack-v0.7.2 depends on dev.opencollab:libdatachannel-java-arch-detect:${forkVersion}, which libdatachannel.json does not pin`,
     );
   } finally {
     await rm(directory, { recursive: true, force: true });

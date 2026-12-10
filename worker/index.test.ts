@@ -93,3 +93,48 @@ test("POMs and checksums pass through to the origin", async () => {
     ).toBe("origin metadata");
   }
 });
+
+const forkJarUrl =
+  "https://stackanvil-maven.pistonmaster.net/dev/opencollab/libdatachannel-java/0.24.6.0-stackanvil.2/libdatachannel-java-0.24.6.0-stackanvil.2.jar";
+const forkDownload =
+  "https://github.com/StackAnvil/libdatachannel-java/releases/download/v0.24.6.0-stackanvil.2/libdatachannel-java-0.24.6.0-stackanvil.2.jar";
+
+test("fork JARs redirect only to the matching libdatachannel-java release asset", async () => {
+  const response = await handle(new Request(forkJarUrl), (input) => {
+    expect(input).toBe(
+      "https://raw.githubusercontent.com/StackAnvil/maven/main/site/dev/opencollab/libdatachannel-java/0.24.6.0-stackanvil.2/libdatachannel-java-0.24.6.0-stackanvil.2.jar.url",
+    );
+    return Promise.resolve(new Response(`${forkDownload}\n`));
+  });
+  expect(response.status).toBe(302);
+  expect(response.headers.get("Location")).toBe(forkDownload);
+
+  for (const location of [
+    forkDownload.replace("stackanvil.2/", "stackanvil.1/"),
+    forkDownload.replace("libdatachannel-java-0", "libdatachannel-java-arch-detect-0"),
+    download,
+  ]) {
+    expect(
+      (await handle(new Request(forkJarUrl), () => Promise.resolve(new Response(location)))).status,
+    ).toBe(502);
+  }
+});
+
+test("only StackAnvil fork versions are served under dev.opencollab", async () => {
+  const forkPom = forkJarUrl.replace(/\.jar$/u, ".pom");
+  expect(
+    await (
+      await handle(new Request(forkPom), () => Promise.resolve(new Response("fork POM")))
+    ).text(),
+  ).toBe("fork POM");
+  for (const url of [
+    forkJarUrl.replaceAll("-stackanvil.2", ""),
+    forkPom.replaceAll("-stackanvil.2", "-SNAPSHOT"),
+    "https://stackanvil-maven.pistonmaster.net/dev/opencollab/libdatachannel-java/maven-metadata.xml",
+  ]) {
+    const response = await handle(new Request(url), () =>
+      Promise.reject(new Error("unexpected fetch")),
+    );
+    expect(response.status).toBe(404);
+  }
+});
