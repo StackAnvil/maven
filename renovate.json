@@ -5,5 +5,12 @@
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
-  "reviewers": ["AlexProgrammerDE"]
+  "reviewers": ["AlexProgrammerDE"],
+  "packageRules": [
+    {
+      "description": "@effect/tsgo 0.76.2 accepts tsrs up to 7.1.0-rc.2, and its prepare patch step fails on 7.1.0-rc.3. Remove this rule when an @effect/tsgo release supports tsrs 7.1.0-rc.3 or later, and update both together.",
+      "matchPackageNames": ["tsrs"],
+      "allowedVersions": "<=7.1.0-rc.2"
+    }
+  ]
 }
