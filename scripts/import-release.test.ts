@@ -7,6 +7,7 @@ import { join } from "node:path";
 
 import { Effect, Option } from "effect";
 
+import { effectTest } from "../tests/effect-test.ts";
 import {
   ChecksumMismatchError,
   CommandError,
@@ -21,9 +22,28 @@ import {
   validateReleaseInputs,
 } from "./import-release.ts";
 
-/** Runs a program that must fail and returns its error. */
-async function failureOf<A, E>(program: Effect.Effect<A, E>): Promise<E> {
-  return program.pipe(Effect.flip, Effect.runPromise);
+/** Creates a temporary directory that is removed when the test scope closes. */
+function temporaryDirectory(prefix: string) {
+  return Effect.acquireRelease(
+    Effect.promise(() => mkdtemp(join(tmpdir(), prefix))),
+    (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true })),
+  );
+}
+
+function read(path: string) {
+  return Effect.promise(() => readFile(path, "utf8"));
+}
+
+function list(path: string) {
+  return Effect.promise(() => readdir(path));
+}
+
+function write(path: string, data: string | Buffer) {
+  return Effect.promise(() => writeFile(path, data));
+}
+
+function toJson(value: unknown) {
+  return JSON.stringify(value);
 }
 
 /** Answers `gh` commands with `respond` and records every call. */
@@ -50,124 +70,127 @@ const published = [
   { name: "publish", conclusion: "success" },
 ];
 
-test("a cancelled release does not prevent selection of a published run", async () => {
-  expect(
-    await Effect.runPromise(findPublishedRun([{ databaseId: 1 }], () => Effect.succeed(cancelled))),
-  ).toEqual(Option.none());
-  expect(
-    await Effect.runPromise(
-      findPublishedRun([{ databaseId: 1 }, { databaseId: 2 }], (id) =>
-        Effect.succeed(id === 1 ? cancelled : published),
+effectTest("a cancelled release does not prevent selection of a published run", () =>
+  Effect.gen(function* () {
+    const none = yield* findPublishedRun([{ databaseId: 1 }], () => Effect.succeed(cancelled));
+    expect(none).toEqual(Option.none());
+    const second = yield* findPublishedRun([{ databaseId: 1 }, { databaseId: 2 }], (id) =>
+      Effect.succeed(id === 1 ? cancelled : published),
+    );
+    expect(second).toEqual(Option.some(2));
+    const error = yield* Effect.flip(
+      findPublishedRun([{ databaseId: 1 }], () =>
+        Effect.fail(CommandError.make({ args: [], cause: new Error("API unavailable") })),
       ),
-    ),
-  ).toEqual(Option.some(2));
-  const error = await failureOf(
-    findPublishedRun([{ databaseId: 1 }], () =>
-      Effect.fail(CommandError.make({ args: [], cause: new Error("API unavailable") })),
-    ),
-  );
-  expect(error.message).toBe("API unavailable");
-});
+    );
+    expect(error.message).toBe("API unavailable");
+  }),
+);
 
-test("the import downloads the bundle of the first published release run", async () => {
-  const gh = fakeGitHub((args) => {
-    if (args.slice(0, 2).join(" ") === "run list")
-      return JSON.stringify([
-        { databaseId: 7, headBranch: "stack-v1.0.0" },
-        { databaseId: 8, headBranch: "stack-v1.0.0" },
-        { databaseId: 9, headBranch: "other" },
-      ]);
-    if (args.slice(0, 2).join(" ") === "run view")
-      return JSON.stringify({ jobs: args[2] === "7" ? cancelled : published });
-    if (args.slice(0, 2).join(" ") === "run download") return "";
-    return null;
-  });
-  expect(
-    await Effect.runPromise(downloadReleaseBuild("stack-v1.0.0", "/incoming").pipe(gh.provide)),
-  ).toBe(true);
-  expect(gh.calls.at(-1)).toBe(
-    "run download 8 --repo StackAnvil/patches --name release-bundle --dir /incoming/build",
-  );
-});
+effectTest("the import downloads the bundle of the first published release run", () =>
+  Effect.gen(function* () {
+    const gh = fakeGitHub((args) => {
+      if (args.slice(0, 2).join(" ") === "run list")
+        return JSON.stringify([
+          { databaseId: 7, headBranch: "stack-v1.0.0" },
+          { databaseId: 8, headBranch: "stack-v1.0.0" },
+          { databaseId: 9, headBranch: "other" },
+        ]);
+      if (args.slice(0, 2).join(" ") === "run view")
+        return JSON.stringify({ jobs: args[2] === "7" ? cancelled : published });
+      if (args.slice(0, 2).join(" ") === "run download") return "";
+      return null;
+    });
+    const downloaded = yield* downloadReleaseBuild("stack-v1.0.0", "/incoming").pipe(gh.provide);
+    expect(downloaded).toBe(true);
+    expect(gh.calls.at(-1)).toBe(
+      "run download 8 --repo StackAnvil/patches --name release-bundle --dir /incoming/build",
+    );
+  }),
+);
 
-test("an early release falls back to its dispatched run number", async () => {
-  const gh = fakeGitHub((args) => {
-    if (args.includes("push")) return "[]";
-    if (args.includes("workflow_dispatch"))
-      return JSON.stringify([
-        { databaseId: 40, number: 4 },
-        { databaseId: 50, number: 5 },
-      ]);
-    if (args[1] === "view") return JSON.stringify({ jobs: args[2] === "50" ? published : [] });
-    if (args[1] === "download") return "";
-    return null;
-  });
-  expect(
-    await Effect.runPromise(downloadReleaseBuild("stack-v0.0.5", "/incoming").pipe(gh.provide)),
-  ).toBe(true);
-  expect(gh.calls.at(-1)).toStartWith("run download 50 ");
-});
+effectTest("an early release falls back to its dispatched run number", () =>
+  Effect.gen(function* () {
+    const gh = fakeGitHub((args) => {
+      if (args.includes("push")) return "[]";
+      if (args.includes("workflow_dispatch"))
+        return JSON.stringify([
+          { databaseId: 40, number: 4 },
+          { databaseId: 50, number: 5 },
+        ]);
+      if (args[1] === "view") return JSON.stringify({ jobs: args[2] === "50" ? published : [] });
+      if (args[1] === "download") return "";
+      return null;
+    });
+    const downloaded = yield* downloadReleaseBuild("stack-v0.0.5", "/incoming").pipe(gh.provide);
+    expect(downloaded).toBe(true);
+    expect(gh.calls.at(-1)).toStartWith("run download 50 ");
+  }),
+);
 
-test("a release without a published run is skipped without a download", async () => {
-  const gh = fakeGitHub((args) => {
-    if (args[1] === "list") return JSON.stringify([{ databaseId: 3, headBranch: "stack-v1.0.0" }]);
-    if (args[1] === "view") return JSON.stringify({ jobs: cancelled });
-    return null;
-  });
-  expect(await Effect.runPromise(downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide))).toBe(
-    false,
-  );
-  expect(gh.calls.some((call) => call.startsWith("run download"))).toBe(false);
-});
+effectTest("a release without a published run is skipped without a download", () =>
+  Effect.gen(function* () {
+    const gh = fakeGitHub((args) => {
+      if (args[1] === "list")
+        return JSON.stringify([{ databaseId: 3, headBranch: "stack-v1.0.0" }]);
+      if (args[1] === "view") return JSON.stringify({ jobs: cancelled });
+      return null;
+    });
+    const downloaded = yield* downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide);
+    expect(downloaded).toBe(false);
+    expect(gh.calls.some((call) => call.startsWith("run download"))).toBe(false);
+  }),
+);
 
-test("an unexpected gh response stops the import", async () => {
-  const gh = fakeGitHub(() => JSON.stringify([{ databaseId: "3" }]));
-  const error = await failureOf(downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide));
-  expect(error.message).toBe("Unexpected JSON shape in gh run list");
-});
+effectTest("an unexpected gh response stops the import", () =>
+  Effect.gen(function* () {
+    const gh = fakeGitHub(() => JSON.stringify([{ databaseId: "3" }]));
+    const error = yield* Effect.flip(downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide));
+    expect(error.message).toBe("Unexpected JSON shape in gh run list");
+  }),
+);
 
-test("Maven publishes checksums and a release URL without storing the JAR in Git", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "stackanvil-maven-artifact-"));
-  try {
+effectTest("Maven publishes checksums and a release URL without storing the JAR in Git", () =>
+  Effect.gen(function* () {
+    const directory = yield* temporaryDirectory("stackanvil-maven-artifact-");
     const bytes = Buffer.from("release JAR");
     const file = "viafabricplus-bedrock-1.2.1-StackAnvil.jar";
     const jar = join(directory, file);
     const pom = join(directory, "pom.xml");
-    await writeFile(jar, bytes);
-    await writeFile(
+    yield* write(jar, bytes);
+    yield* write(
       pom,
       "<project><groupId>source</groupId><artifactId>addon</artifactId><version>1</version></project>",
     );
     const artifact = { file, sha256: createHash("sha256").update(bytes).digest("hex") };
     const repository = join(directory, "repository");
     const artifactId = "viafabricplus-bedrock-stackanvil";
-    await Effect.runPromise(importJar(jar, pom, artifact, artifactId, "0.4.4", repository));
+    yield* importJar(jar, pom, artifact, artifactId, "0.4.4", repository);
     const versionDir = join(repository, "io/github/stackanvil", artifactId, "0.4.4");
     const name = `${artifactId}-0.4.4.jar`;
-    expect(await readdir(versionDir)).not.toContain(name);
-    expect(await readFile(join(versionDir, `${name}.url`), "utf8")).toBe(
+    const entries = yield* list(versionDir);
+    expect(entries).not.toContain(name);
+    const url = yield* read(join(versionDir, `${name}.url`));
+    expect(url).toBe(
       `https://github.com/StackAnvil/patches/releases/download/stack-v0.4.4/${file}\n`,
     );
     for (const algorithm of ["sha1", "sha256"]) {
-      expect(await readFile(join(versionDir, `${name}.${algorithm}`), "utf8")).toBe(
-        `${createHash(algorithm).update(bytes).digest("hex")}\n`,
-      );
+      const checksum = yield* read(join(versionDir, `${name}.${algorithm}`));
+      expect(checksum).toBe(`${createHash(algorithm).update(bytes).digest("hex")}\n`);
     }
-    expect(await readFile(join(versionDir, `${artifactId}-0.4.4.pom`), "utf8")).toContain(
-      "<version>0.4.4</version>",
+    const publishedPom = yield* read(join(versionDir, `${artifactId}-0.4.4.pom`));
+    expect(publishedPom).toContain("<version>0.4.4</version>");
+    const duplicate = yield* Effect.flip(
+      importJar(jar, pom, artifact, artifactId, "0.4.4", repository),
     );
-    expect(
-      (await failureOf(importJar(jar, pom, artifact, artifactId, "0.4.4", repository))).message,
-    ).toContain("already has Maven files");
-    const mismatch = await failureOf(
+    expect(duplicate.message).toContain("already has Maven files");
+    const mismatch = yield* Effect.flip(
       importJar(jar, pom, { ...artifact, sha256: "wrong" }, artifactId, "0.4.5", repository),
     );
     expect(mismatch).toBeInstanceOf(ChecksumMismatchError);
     expect(mismatch.message).toBe(`SHA-256 mismatch: ${file}`);
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
-});
+  }),
+);
 
 test("Maven accepts a release when a later add-on upload fails", () => {
   expect(
@@ -208,50 +231,46 @@ test("the Bedrock add-on keeps its upstream ViaFabricPlus dependency", () => {
   );
 });
 
-test("release import checks every public JAR against its build manifest", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "stackanvil-maven-import-"));
-  try {
+effectTest("release import checks every public JAR against its build manifest", () =>
+  Effect.gen(function* () {
+    const directory = yield* temporaryDirectory("stackanvil-maven-import-");
     const jars = join(directory, "jars");
-    await mkdir(jars);
+    yield* Effect.promise(() => mkdir(jars));
     const projects = ["viabedrock", "viafabricplus-bedrock", "cubeconverter", "viaproxy"];
     for (const project of projects) {
       const built = join(directory, "build", project);
-      await mkdir(built, { recursive: true });
+      yield* Effect.promise(() => mkdir(built, { recursive: true }));
       const file = `${project}-StackAnvil.jar`;
       const bytes = Buffer.from(project);
-      await writeFile(join(jars, file), bytes);
-      await writeFile(join(built, "pom.xml"), "<project/>");
+      yield* write(join(jars, file), bytes);
+      yield* write(join(built, "pom.xml"), "<project/>");
       const manifest = {
         target: project,
         artifacts: [{ file, sha256: createHash("sha256").update(bytes).digest("hex") }],
       };
-      await writeFile(join(built, "manifest.json"), JSON.stringify(manifest));
+      yield* write(join(built, "manifest.json"), toJson(manifest));
     }
 
-    await Effect.runPromise(validateReleaseInputs(directory));
+    yield* validateReleaseInputs(directory);
 
     const upstreamJar = join(jars, "ViaFabricPlus-5.1.1.jar");
-    await writeFile(upstreamJar, "upstream artifact");
-    expect((await failureOf(validateReleaseInputs(directory))).message).toBe(
-      "Unexpected release JAR: ViaFabricPlus-5.1.1.jar",
-    );
-    await rm(upstreamJar);
+    yield* write(upstreamJar, "upstream artifact");
+    const unexpected = yield* Effect.flip(validateReleaseInputs(directory));
+    expect(unexpected.message).toBe("Unexpected release JAR: ViaFabricPlus-5.1.1.jar");
+    yield* Effect.promise(() => rm(upstreamJar));
 
     const changed = join(jars, "viabedrock-StackAnvil.jar");
-    await writeFile(changed, `${await readFile(changed, "utf8")} changed`);
-    expect((await failureOf(validateReleaseInputs(directory))).message).toBe(
-      "SHA-256 mismatch: viabedrock-StackAnvil.jar",
-    );
+    const original = yield* read(changed);
+    yield* write(changed, `${original} changed`);
+    const mismatch = yield* Effect.flip(validateReleaseInputs(directory));
+    expect(mismatch.message).toBe("SHA-256 mismatch: viabedrock-StackAnvil.jar");
 
     const manifest = join(directory, "build", "viabedrock", "manifest.json");
-    await writeFile(manifest, "{");
-    expect((await failureOf(validateReleaseInputs(directory))).message).toBe(
-      `Unexpected JSON shape in ${manifest}`,
-    );
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
-});
+    yield* write(manifest, "{");
+    const malformed = yield* Effect.flip(validateReleaseInputs(directory));
+    expect(malformed.message).toBe(`Unexpected JSON shape in ${manifest}`);
+  }),
+);
 
 const forkVersion = "0.24.6.0-stackanvil.2";
 
@@ -264,9 +283,9 @@ test("only StackAnvil versions of dev.opencollab dependencies count as fork depe
   expect(forkDependencies(pom)).toEqual([`libdatachannel-java:${forkVersion}`]);
 });
 
-test("a release that depends on the fork publishes its pinned POMs and JAR URLs", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "stackanvil-maven-fork-"));
-  try {
+effectTest("a release that depends on the fork publishes its pinned POMs and JAR URLs", () =>
+  Effect.gen(function* () {
+    const directory = yield* temporaryDirectory("stackanvil-maven-fork-");
     const artifacts = ["libdatachannel-java", "libdatachannel-java-arch-detect"];
     const files = new Map<string, Buffer>();
     for (const artifactId of artifacts) {
@@ -316,7 +335,7 @@ test("a release that depends on the fork publishes its pinned POMs and JAR URLs"
       return "";
     });
     const pom = join(directory, "pom.xml");
-    await writeFile(
+    yield* write(
       pom,
       `<project><dependencies>${forkDependency("libdatachannel-java-arch-detect", forkVersion)}</dependencies></project>`,
     );
@@ -328,25 +347,28 @@ test("a release that depends on the fork publishes its pinned POMs and JAR URLs"
 
     // A tampered release asset is rejected before anything is published.
     served = new Map([...files, [`libdatachannel-java-${forkVersion}.jar`, Buffer.from("other")]]);
-    expect((await failureOf(imported())).message).toBe(
-      `SHA-256 mismatch: libdatachannel-java-${forkVersion}.jar`,
-    );
+    const tampered = yield* Effect.flip(imported());
+    expect(tampered.message).toBe(`SHA-256 mismatch: libdatachannel-java-${forkVersion}.jar`);
     served = files;
 
-    await Effect.runPromise(imported());
+    yield* imported();
     for (const artifactId of artifacts) {
       const artifactDir = join(repository, "dev/opencollab", artifactId);
       const stem = `${artifactId}-${forkVersion}`;
-      expect(await readdir(artifactDir)).toEqual([forkVersion]);
-      expect((await readdir(join(artifactDir, forkVersion))).toSorted()).toEqual(
+      const versions = yield* list(artifactDir);
+      expect(versions).toEqual([forkVersion]);
+      const publishedFiles = yield* list(join(artifactDir, forkVersion));
+      expect(publishedFiles.toSorted()).toEqual(
         [".jar.sha1", ".jar.sha256", ".jar.url", ".pom", ".pom.sha1", ".pom.sha256"].map(
           (suffix) => `${stem}${suffix}`,
         ),
       );
-      expect(await readFile(join(artifactDir, forkVersion, `${stem}.jar.url`), "utf8")).toBe(
+      const url = yield* read(join(artifactDir, forkVersion, `${stem}.jar.url`));
+      expect(url).toBe(
         `https://github.com/StackAnvil/libdatachannel-java/releases/download/v${forkVersion}/${stem}.jar\n`,
       );
-      expect(await readFile(join(artifactDir, forkVersion, `${stem}.jar.sha1`), "utf8")).toBe(
+      const sha1 = yield* read(join(artifactDir, forkVersion, `${stem}.jar.sha1`));
+      expect(sha1).toBe(
         `${createHash("sha1")
           .update(files.get(`${stem}.jar`) ?? "")
           .digest("hex")}\n`,
@@ -356,22 +378,20 @@ test("a release that depends on the fork publishes its pinned POMs and JAR URLs"
     // Another release with the same pin reuses the published files without a download.
     const downloadCount = () => gh.calls.filter((call) => call.startsWith("release")).length;
     const before = downloadCount();
-    await Effect.runPromise(imported());
+    yield* imported();
     expect(downloadCount()).toBe(before);
 
     // A pin that disagrees with the published files stops the import.
     pin.artifacts["libdatachannel-java"] = { jarSha256: "changed", pomSha256: "changed" };
-    expect((await failureOf(imported())).message).toBe(
-      `SHA-256 mismatch: libdatachannel-java-${forkVersion}`,
-    );
+    const changedPin = yield* Effect.flip(imported());
+    expect(changedPin.message).toBe(`SHA-256 mismatch: libdatachannel-java-${forkVersion}`);
 
     // A POM that needs a fork version the release did not pin stops the import.
     pin.version = "0.24.6.0-stackanvil.3";
     pin.tag = "v0.24.6.0-stackanvil.3";
-    expect((await failureOf(imported())).message).toBe(
+    const unpinned = yield* Effect.flip(imported());
+    expect(unpinned.message).toBe(
       `stack-v0.7.2 depends on dev.opencollab:libdatachannel-java-arch-detect:${forkVersion}, which libdatachannel.json does not pin`,
     );
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
-});
+  }),
+);
