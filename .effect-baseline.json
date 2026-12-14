@@ -1,4 +1,3 @@
 {
-  "scripts/import-release.ts#runtime-execution": 1,
   "worker/index.ts#runtime-execution": 1
 }

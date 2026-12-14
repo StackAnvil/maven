@@ -7,7 +7,8 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises"
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- These synchronous path joins build local Maven and artifact paths.
 import { join } from "node:path";
 
-import { Console, Context, DateTime, Effect, Layer, Option, Record, Schema } from "effect";
+import { runMain } from "@effect/platform-bun/BunRuntime";
+import { Cause, Console, Context, DateTime, Effect, Layer, Option, Record, Schema } from "effect";
 
 const root = join(import.meta.dir, "..");
 const site = join(root, "site");
@@ -660,9 +661,17 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
 if (import.meta.main) {
   // The workflow passes an empty string when no tag input is set.
   const tagArgument = process.argv[2];
-  await Effect.runPromise(
+  // SIGINT and SIGTERM interrupt the import, which aborts running `gh` commands.
+  runMain(
     importReleases(tagArgument === "" ? undefined : tagArgument).pipe(
+      // oxlint-disable-next-line effecttsgo/strict-effect-provide -- This is the CLI entry point.
       Effect.provide(GitHubCliLive),
+      Effect.tapCause((cause) =>
+        Cause.hasInterruptsOnly(cause)
+          ? Effect.void
+          : Effect.sync(() => process.stderr.write(`${Cause.pretty(cause)}\n`)),
+      ),
     ),
+    { disableErrorReporting: true },
   );
 }
