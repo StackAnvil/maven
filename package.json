@@ -5,7 +5,8 @@
   "scripts": {
     "prepare": "effect-tsgo patch --no-typescript --oxlint --tsrs",
     "test": "bun test",
-    "lint": "oxlint",
+    "lint:effect": "bun check-effect.ts",
+    "lint": "oxlint && bun run lint:effect",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "deploy": "cf deploy"

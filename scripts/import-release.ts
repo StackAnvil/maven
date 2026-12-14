@@ -155,25 +155,23 @@ function fileOperation<A>(
   });
 }
 
-const readBytes = (path: string) => fileOperation("read", path, async () => readFile(path));
-const readText = (path: string) => fileOperation("read", path, async () => readFile(path, "utf8"));
+const readBytes = (path: string) => fileOperation("read", path, () => readFile(path));
+const readText = (path: string) => fileOperation("read", path, () => readFile(path, "utf8"));
 const write = (path: string, contents: string | Buffer) =>
-  fileOperation("write", path, async () => writeFile(path, contents));
+  fileOperation("write", path, () => writeFile(path, contents));
 const makeDirectory = (path: string) =>
-  fileOperation("create", path, async () => mkdir(path, { recursive: true }));
+  fileOperation("create", path, () => mkdir(path, { recursive: true }));
 const remove = (path: string) =>
-  fileOperation("remove", path, async () => rm(path, { recursive: true, force: true }));
-const listDirectory = (path: string) => fileOperation("list", path, async () => readdir(path));
+  fileOperation("remove", path, () => rm(path, { recursive: true, force: true }));
+const listDirectory = (path: string) => fileOperation("list", path, () => readdir(path));
 const exists = (path: string) =>
-  fileOperation("check", path, async () => {
-    try {
-      await stat(path);
-      return true;
-    } catch (error: unknown) {
-      if (error instanceof Error && "code" in error && error.code === "ENOENT") return false;
-      throw error;
-    }
-  });
+  fileOperation("check", path, () => stat(path)).pipe(
+    Effect.as(true),
+    Effect.catchIf(
+      ({ cause }) => cause instanceof Error && "code" in cause && cause.code === "ENOENT",
+      () => Effect.succeed(false),
+    ),
+  );
 
 const readManifest = (path: string) =>
   readText(path).pipe(Effect.flatMap((text) => parseJson(ManifestSchema, text, path)));
@@ -232,9 +230,7 @@ export function rewritePom(source: string, artifactId: string, version: string):
 
 const updateMetadata = Effect.fn("updateMetadata")(function* (artifactId: string) {
   const dir = join(site, groupPath, artifactId);
-  const entries = yield* fileOperation("list", dir, async () =>
-    readdir(dir, { withFileTypes: true }),
-  );
+  const entries = yield* fileOperation("list", dir, () => readdir(dir, { withFileTypes: true }));
   const versions = entries
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)

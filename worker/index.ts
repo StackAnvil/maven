@@ -31,7 +31,7 @@ export function makeFetcher(
   return {
     fetch: (input) =>
       Effect.tryPromise({
-        try: async () => fetch(input),
+        try: () => fetch(input),
         catch: (cause) =>
           FetchError.make({ url: typeof input === "string" ? input : input.url, cause }),
       }),
@@ -55,7 +55,7 @@ const readDownloadLocation = Effect.fn("readDownloadLocation")(function* (url: s
   if (metadata.status === 404) return Option.none();
   if (!metadata.ok) return yield* MetadataStatusError.make({ url, status: metadata.status });
   const text = yield* Effect.tryPromise({
-    try: async () => metadata.text(),
+    try: () => metadata.text(),
     catch: (cause) => FetchError.make({ url, cause }),
   });
   return Option.some(text.trim());
@@ -99,10 +99,10 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
 });
 
 // oxlint-disable-next-line effecttsgo/global-fetch -- Cloudflare origin passthrough forwards the original Web Request and Response.
-const liveFetcher = makeFetcher(async (input) => fetch(input));
+const liveFetcher = makeFetcher((input) => fetch(input));
 
 const worker = {
-  fetch: async (request: Request) =>
+  fetch: (request: Request) =>
     Effect.runPromise(handleRequest(request).pipe(Effect.provideService(Fetcher, liveFetcher))),
 };
 
