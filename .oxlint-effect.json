@@ -125,14 +125,6 @@
       "rules": {
         "effecttsgo/node-builtin-import": "off"
       }
-    },
-    {
-      // The import script runs its Effect once at the CLI entry point, and the Worker exports
-      // a fetch handler whose framework contract returns a Promise.
-      "files": ["scripts/import-release.ts", "worker/index.ts"],
-      "rules": {
-        "eslint/no-restricted-properties": "off"
-      }
     }
   ]
 }
