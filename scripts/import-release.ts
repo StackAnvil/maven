@@ -1,23 +1,40 @@
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- The CLI adapter uses execFile maxBuffer and AbortSignal semantics.
-import { execFile } from "node:child_process";
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- The Maven checksum adapter needs both SHA-1 and SHA-256 hex digests.
-import { createHash } from "node:crypto";
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- The filesystem adapter maps Node ENOENT and writes byte buffers.
-import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- These synchronous path joins build local Maven and artifact paths.
-import { join } from "node:path";
-
+import * as BunCrypto from "@effect/platform-bun/BunCrypto";
 import { runMain } from "@effect/platform-bun/BunRuntime";
-import { Cause, Console, Context, DateTime, Effect, Layer, Option, Record, Schema } from "effect";
+import * as BunServices from "@effect/platform-bun/BunServices";
+import {
+  Cause,
+  Console,
+  Context,
+  DateTime,
+  Effect,
+  FileSystem,
+  Layer,
+  Option,
+  Path,
+  type PlatformError,
+  Record,
+  Schema,
+  Stream,
+} from "effect";
+import { Digest } from "effect/crypto";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-const root = join(import.meta.dir, "..");
-const site = join(root, "site");
-const incoming = join(root, ".incoming");
+/** The repository, Maven site, import workspace and import state paths. */
+const layout = Effect.gen(function* () {
+  const path = yield* Path.Path;
+  const root = path.join(import.meta.dir, "..");
+  return {
+    path,
+    root,
+    site: path.join(root, "site"),
+    incoming: path.join(root, ".incoming"),
+    stateFile: path.join(root, "imported-releases.json"),
+  };
+});
 const projects = ["viabedrock", "viafabricplus-bedrock", "cubeconverter", "viaproxy"] as const;
 const sourceRepository = "StackAnvil/patches";
 const group = "io.github.stackanvil";
 const groupPath = "io/github/stackanvil";
-const stateFile = join(root, "imported-releases.json");
 const releaseTag = /^stack-v\d+\.\d+\.\d+$/u;
 const forkRepository = "StackAnvil/libdatachannel-java";
 const forkGroup = "dev.opencollab";
@@ -99,23 +116,46 @@ export class GitHubCli extends Context.Service<
   { readonly run: (args: readonly string[]) => Effect.Effect<string, CommandError> }
 >()("stackanvil-maven/scripts/import-release/GitHubCli") {}
 
-export const GitHubCliLive = Layer.succeed(GitHubCli, {
-  run: (args) =>
-    Effect.callback<string, CommandError>((resume, signal) => {
-      execFile(
-        "gh",
+/**
+ * Runs a command in `cwd` and returns its trimmed standard output. A command that cannot start or
+ * exits with a non-zero code fails with its standard error. Interruption kills the process.
+ */
+export const runCommand = (command: string, args: readonly string[], cwd: string) =>
+  Effect.gen(function* () {
+    const child = yield* ChildProcess.make(command, args, { cwd });
+    const [stdout, stderr, exitCode] = yield* Effect.all(
+      [
+        child.stdout.pipe(Stream.decodeText, Stream.mkString),
+        child.stderr.pipe(Stream.decodeText, Stream.mkString),
+        child.exitCode,
+      ],
+      { concurrency: "unbounded" },
+    );
+    if (exitCode !== 0) {
+      return yield* CommandError.make({
         args,
-        { cwd: root, encoding: "utf8", maxBuffer: 16 * 1024 * 1024, signal },
-        (error, stdout) => {
-          resume(
-            error !== null
-              ? Effect.fail(CommandError.make({ args, cause: error }))
-              : Effect.succeed(stdout),
-          );
-        },
-      );
-    }).pipe(Effect.map((stdout) => stdout.trim())),
-});
+        cause: `Command failed with exit code ${exitCode}: ${command} ${args.join(" ")}\n${stderr}`,
+      });
+    }
+    return stdout.trim();
+  }).pipe(
+    Effect.scoped,
+    Effect.catchTag("PlatformError", (cause) => Effect.fail(CommandError.make({ args, cause }))),
+  );
+
+export const GitHubCliLive = Layer.effect(
+  GitHubCli,
+  Effect.gen(function* () {
+    const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+    const { root } = yield* layout;
+    return {
+      run: (args) =>
+        runCommand("gh", args, root).pipe(
+          Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+        ),
+    };
+  }),
+);
 
 const ArtifactSchema = Schema.Struct({ file: Schema.String, sha256: Schema.String });
 const ManifestSchema = Schema.Struct({
@@ -145,34 +185,32 @@ function parseJson<S extends Schema.Decoder<unknown>>(schema: S, text: string, s
   );
 }
 
+/** Runs a FileSystem operation and reports its failure as a FileError for `path`. */
 function fileOperation<A>(
   operation: string,
   path: string,
-  run: () => Promise<A>,
-): Effect.Effect<A, FileError> {
-  return Effect.tryPromise({
-    try: run,
-    catch: (cause) => FileError.make({ operation, path, cause }),
-  });
+  run: (fs: FileSystem.FileSystem) => Effect.Effect<A, PlatformError.PlatformError>,
+): Effect.Effect<A, FileError, FileSystem.FileSystem> {
+  return Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    return yield* run(fs);
+  }).pipe(Effect.mapError((cause) => FileError.make({ operation, path, cause })));
 }
 
-const readBytes = (path: string) => fileOperation("read", path, () => readFile(path));
-const readText = (path: string) => fileOperation("read", path, () => readFile(path, "utf8"));
-const write = (path: string, contents: string | Buffer) =>
-  fileOperation("write", path, () => writeFile(path, contents));
-const makeDirectory = (path: string) =>
-  fileOperation("create", path, () => mkdir(path, { recursive: true }));
-const remove = (path: string) =>
-  fileOperation("remove", path, () => rm(path, { recursive: true, force: true }));
-const listDirectory = (path: string) => fileOperation("list", path, () => readdir(path));
-const exists = (path: string) =>
-  fileOperation("check", path, () => stat(path)).pipe(
-    Effect.as(true),
-    Effect.catchIf(
-      ({ cause }) => cause instanceof Error && "code" in cause && cause.code === "ENOENT",
-      () => Effect.succeed(false),
-    ),
+const readBytes = (path: string) => fileOperation("read", path, (fs) => fs.readFile(path));
+const readText = (path: string) => fileOperation("read", path, (fs) => fs.readFileString(path));
+const write = (path: string, contents: string | Uint8Array) =>
+  fileOperation("write", path, (fs) =>
+    typeof contents === "string"
+      ? fs.writeFileString(path, contents)
+      : fs.writeFile(path, contents),
   );
+const makeDirectory = (path: string) =>
+  fileOperation("create", path, (fs) => fs.makeDirectory(path, { recursive: true }));
+const remove = (path: string) =>
+  fileOperation("remove", path, (fs) => fs.remove(path, { recursive: true, force: true }));
+const listDirectory = (path: string) => fileOperation("list", path, (fs) => fs.readDirectory(path));
+const exists = (path: string) => fileOperation("check", path, (fs) => fs.exists(path));
 
 const readManifest = (path: string) =>
   readText(path).pipe(Effect.flatMap((text) => parseJson(ManifestSchema, text, path)));
@@ -182,7 +220,8 @@ const readProjectArtifact = Effect.fn("readProjectArtifact")(function* (
   directory: string,
   project: (typeof projects)[number],
 ) {
-  const manifest = yield* readManifest(join(directory, "build", project, "manifest.json"));
+  const { path } = yield* layout;
+  const manifest = yield* readManifest(path.join(directory, "build", project, "manifest.json"));
   const [artifact] = manifest.artifacts;
   if (manifest.target !== project || manifest.artifacts.length !== 1 || artifact === undefined) {
     return yield* ReleaseImportError.make({
@@ -197,14 +236,22 @@ const stackDependencies = new Map([
   ["net.raphimc:ViaBedrock", "viabedrock-stackanvil"],
 ]);
 
-function checksum(bytes: Buffer, algorithm: "sha1" | "sha256"): string {
-  return createHash(algorithm).update(bytes).digest("hex");
-}
+/** Returns the lowercase hex digest of `bytes`. */
+const checksum = Effect.fnUntraced(function* (bytes: Uint8Array, algorithm: Digest.Algorithm) {
+  const digest = yield* Digest.Digest;
+  return yield* digest.digestHex(algorithm, bytes);
+});
 
-const writeChecksums = Effect.fn("writeChecksums")(function* (file: string, bytes?: Buffer) {
+const checksumFiles = [
+  ["sha1", Digest.sha1],
+  ["sha256", Digest.sha256],
+] as const;
+
+const writeChecksums = Effect.fn("writeChecksums")(function* (file: string, bytes?: Uint8Array) {
   const contents = bytes ?? (yield* readBytes(file));
-  for (const algorithm of ["sha1", "sha256"] as const) {
-    yield* write(`${file}.${algorithm}`, `${checksum(contents, algorithm)}\n`);
+  for (const [extension, algorithm] of checksumFiles) {
+    const hex = yield* checksum(contents, algorithm);
+    yield* write(`${file}.${extension}`, `${hex}\n`);
   }
 });
 
@@ -230,10 +277,11 @@ export function rewritePom(source: string, artifactId: string, version: string):
 }
 
 const updateMetadata = Effect.fn("updateMetadata")(function* (artifactId: string) {
-  const dir = join(site, groupPath, artifactId);
-  const entries = yield* fileOperation("list", dir, () => readdir(dir, { withFileTypes: true }));
+  const { path, site } = yield* layout;
+  const dir = path.join(site, groupPath, artifactId);
+  const entries = yield* fileOperation("list", dir, (fs) => fs.readDirectoryEntries(dir));
   const versions = entries
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.type === "Directory")
     .map((entry) => entry.name)
     .toSorted((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const latest = versions.at(-1);
@@ -245,7 +293,7 @@ const updateMetadata = Effect.fn("updateMetadata")(function* (artifactId: string
     .replaceAll(/[-:TZ.]/gu, "")
     .slice(0, 14);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<metadata>\n  <groupId>${group}</groupId>\n  <artifactId>${artifactId}</artifactId>\n  <versioning>\n    <latest>${latest}</latest>\n    <release>${latest}</release>\n    <versions>\n${versions.map((version) => `      <version>${version}</version>`).join("\n")}\n    </versions>\n    <lastUpdated>${timestamp}</lastUpdated>\n  </versioning>\n</metadata>\n`;
-  const metadata = join(dir, "maven-metadata.xml");
+  const metadata = path.join(dir, "maven-metadata.xml");
   yield* write(metadata, xml);
   yield* writeChecksums(metadata);
 });
@@ -257,24 +305,25 @@ export const importJar = Effect.fn("importJar")(function* (
   artifact: Artifact,
   artifactId: string,
   version: string,
-  repository: string = site,
+  repository?: string,
 ) {
   if (!artifact.file.endsWith("-StackAnvil.jar")) {
     return yield* ReleaseImportError.make({ message: `Unbranded JAR: ${artifact.file}` });
   }
+  const { path, site } = yield* layout;
   const jar = yield* readBytes(source);
-  if (checksum(jar, "sha256") !== artifact.sha256) {
+  if ((yield* checksum(jar, Digest.sha256)) !== artifact.sha256) {
     return yield* ChecksumMismatchError.make({ file: artifact.file });
   }
-  const versionDir = join(repository, groupPath, artifactId, version);
+  const versionDir = path.join(repository ?? site, groupPath, artifactId, version);
   if (yield* exists(versionDir)) {
     return yield* ReleaseImportError.make({
       message: `Release ${version} already has Maven files for ${artifactId}`,
     });
   }
   yield* makeDirectory(versionDir);
-  const jarFile = join(versionDir, `${artifactId}-${version}.jar`);
-  const pomFile = join(versionDir, `${artifactId}-${version}.pom`);
+  const jarFile = path.join(versionDir, `${artifactId}-${version}.jar`);
+  const pomFile = path.join(versionDir, `${artifactId}-${version}.pom`);
   const download = `https://github.com/${sourceRepository}/releases/download/stack-v${version}/${encodeURIComponent(artifact.file)}`;
   yield* write(`${jarFile}.url`, `${download}\n`);
   const pom = yield* readText(pomSource);
@@ -287,11 +336,12 @@ const importProject = Effect.fn("importProject")(function* (
   tag: string,
   project: (typeof projects)[number],
 ) {
+  const { path, incoming } = yield* layout;
   const artifact = yield* readProjectArtifact(incoming, project);
   const version = tag.slice("stack-v".length);
   yield* importJar(
-    join(incoming, "jars", artifact.file),
-    join(incoming, "build", project, "pom.xml"),
+    path.join(incoming, "jars", artifact.file),
+    path.join(incoming, "build", project, "pom.xml"),
     artifact,
     `${project}-stackanvil`,
     version,
@@ -346,17 +396,18 @@ const importForkArtifact = Effect.fn("importForkArtifact")(function* (
   repository: string,
   downloads: string,
 ) {
+  const { path } = yield* layout;
   const stem = `${artifactId}-${pin.version}`;
-  const versionDir = join(repository, forkGroupPath, artifactId, pin.version);
-  const jarFile = join(versionDir, `${stem}.jar`);
-  const pomFile = join(versionDir, `${stem}.pom`);
+  const versionDir = path.join(repository, forkGroupPath, artifactId, pin.version);
+  const jarFile = path.join(versionDir, `${stem}.jar`);
+  const pomFile = path.join(versionDir, `${stem}.pom`);
   const download = `https://github.com/${forkRepository}/releases/download/${pin.tag}/${stem}.jar`;
   if (yield* exists(versionDir)) {
     const pom = yield* readBytes(pomFile);
     const jarSha256 = (yield* readText(`${jarFile}.sha256`)).trim();
     const url = (yield* readText(`${jarFile}.url`)).trim();
     if (
-      checksum(pom, "sha256") !== checksums.pomSha256 ||
+      (yield* checksum(pom, Digest.sha256)) !== checksums.pomSha256 ||
       jarSha256 !== checksums.jarSha256 ||
       url !== download
     ) {
@@ -364,7 +415,7 @@ const importForkArtifact = Effect.fn("importForkArtifact")(function* (
     }
     return;
   }
-  const directory = join(downloads, artifactId);
+  const directory = path.join(downloads, artifactId);
   yield* remove(directory);
   yield* makeDirectory(directory);
   const gh = yield* GitHubCli;
@@ -381,15 +432,15 @@ const importForkArtifact = Effect.fn("importForkArtifact")(function* (
     "--dir",
     directory,
   ]);
-  const jar = yield* readBytes(join(directory, `${stem}.jar`));
-  if (checksum(jar, "sha256") !== checksums.jarSha256) {
+  const jar = yield* readBytes(path.join(directory, `${stem}.jar`));
+  if ((yield* checksum(jar, Digest.sha256)) !== checksums.jarSha256) {
     return yield* ChecksumMismatchError.make({ file: `${stem}.jar` });
   }
-  const pom = yield* readBytes(join(directory, `${stem}.pom`));
-  if (checksum(pom, "sha256") !== checksums.pomSha256) {
+  const pom = yield* readBytes(path.join(directory, `${stem}.pom`));
+  if ((yield* checksum(pom, Digest.sha256)) !== checksums.pomSha256) {
     return yield* ChecksumMismatchError.make({ file: `${stem}.pom` });
   }
-  const pomText = pom.toString("utf8");
+  const pomText = new TextDecoder().decode(pom);
   for (const [element, value] of [
     ["groupId", forkGroup],
     ["artifactId", artifactId],
@@ -418,9 +469,10 @@ const importForkArtifact = Effect.fn("importForkArtifact")(function* (
 export const importForkDependencies = Effect.fn("importForkDependencies")(function* (
   tag: string,
   poms: readonly string[],
-  repository: string = site,
-  downloads: string = join(incoming, "libdatachannel"),
+  repository?: string,
+  downloads?: string,
 ) {
+  const { path, site, incoming } = yield* layout;
   const referenced = new Set<string>();
   for (const pom of poms) {
     const text = yield* readText(pom);
@@ -446,7 +498,13 @@ export const importForkDependencies = Effect.fn("importForkDependencies")(functi
   }
   // Publish every pinned artifact so the fork's own dependencies on each other resolve too.
   for (const [artifactId, checksums] of Record.toEntries(pin.artifacts)) {
-    yield* importForkArtifact(pin, artifactId, checksums, repository, downloads);
+    yield* importForkArtifact(
+      pin,
+      artifactId,
+      checksums,
+      repository ?? site,
+      downloads ?? path.join(incoming, "libdatachannel"),
+    );
   }
 });
 
@@ -485,8 +543,9 @@ const listReleaseRuns = Effect.fn("listReleaseRuns")(function* (filter: readonly
 /** Downloads the release build bundle. Returns false when no run published the release. */
 export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* (
   tag: string,
-  directory: string = incoming,
+  directory?: string,
 ) {
+  const { path, incoming } = yield* layout;
   const gh = yield* GitHubCli;
   let runs = (yield* listReleaseRuns([
     "--branch",
@@ -534,7 +593,7 @@ export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* 
     "--name",
     "release-bundle",
     "--dir",
-    join(directory, "build"),
+    path.join(directory ?? incoming, "build"),
   ]);
   return true;
 });
@@ -546,8 +605,9 @@ const listJars = (directory: string) =>
 
 const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (tag: string) {
   if (!(yield* downloadReleaseBuild(tag))) return false;
+  const { path, incoming } = yield* layout;
   const gh = yield* GitHubCli;
-  const jars = join(incoming, "jars");
+  const jars = path.join(incoming, "jars");
   yield* makeDirectory(jars);
   const patterns: string[] = [];
   for (const project of projects) {
@@ -575,8 +635,10 @@ const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (tag:
 
 /** Checks every downloaded JAR against its build manifest and rejects extra JARs. */
 export const validateReleaseInputs = Effect.fn("validateReleaseInputs")(function* (
-  directory: string = incoming,
+  inputs?: string,
 ) {
+  const { path, incoming } = yield* layout;
+  const directory = inputs ?? incoming;
   const expected = new Set<string>();
   for (const project of projects) {
     const artifact = yield* readProjectArtifact(directory, project);
@@ -584,13 +646,14 @@ export const validateReleaseInputs = Effect.fn("validateReleaseInputs")(function
       return yield* ReleaseImportError.make({ message: `Duplicate release JAR: ${artifact.file}` });
     }
     expected.add(artifact.file);
-    const bytes = yield* readBytes(join(directory, "jars", artifact.file));
-    if (checksum(bytes, "sha256") !== artifact.sha256) {
+    const bytes = yield* readBytes(path.join(directory, "jars", artifact.file));
+    if ((yield* checksum(bytes, Digest.sha256)) !== artifact.sha256) {
       return yield* ChecksumMismatchError.make({ file: artifact.file });
     }
-    yield* readBytes(join(directory, "build", project, "pom.xml"));
+    yield* readBytes(path.join(directory, "build", project, "pom.xml"));
   }
-  const unexpected = (yield* listJars(join(directory, "jars"))).find((file) => !expected.has(file));
+  const jars = yield* listJars(path.join(directory, "jars"));
+  const unexpected = jars.find((file) => !expected.has(file));
   if (unexpected !== undefined) {
     return yield* ReleaseImportError.make({ message: `Unexpected release JAR: ${unexpected}` });
   }
@@ -609,6 +672,7 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
       ReleaseImportError.make({ message: `Invalid release tag: ${requestedTag}` }),
     ),
   );
+  const { path, incoming, stateFile } = yield* layout;
   let imported: string[] = [];
   if (yield* exists(stateFile)) {
     const state = yield* readText(stateFile);
@@ -644,7 +708,7 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
     yield* validateReleaseInputs();
     yield* importForkDependencies(
       tag,
-      projects.map((project) => join(incoming, "build", project, "pom.xml")),
+      projects.map((project) => path.join(incoming, "build", project, "pom.xml")),
     );
     for (const project of projects) yield* importProject(tag, project);
     imported.push(tag);
@@ -658,14 +722,20 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
   yield* remove(incoming);
 });
 
+/** The Bun file system, path and process services and the digests that the import needs. */
+export const platformLayer = Layer.merge(BunServices.layer, BunCrypto.layerDigest);
+
+/** The GitHub CLI and the platform services that the import needs. */
+export const importLayer = GitHubCliLive.pipe(Layer.provideMerge(platformLayer));
+
 if (import.meta.main) {
   // The workflow passes an empty string when no tag input is set.
   const tagArgument = process.argv[2];
   // SIGINT and SIGTERM interrupt the import, which aborts running `gh` commands.
   runMain(
     importReleases(tagArgument === "" ? undefined : tagArgument).pipe(
-      // oxlint-disable-next-line effecttsgo/strict-effect-provide -- This is the CLI entry point.
-      Effect.provide(GitHubCliLive),
+      // oxlint-disable-next-line effecttsgo/strict-effect-provide -- The import.meta.main block is the CLI entry point, so it provides importLayer once for the whole import.
+      Effect.provide(importLayer),
       Effect.tapCause((cause) =>
         Cause.hasInterruptsOnly(cause)
           ? Effect.void
