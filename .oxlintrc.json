@@ -354,6 +354,12 @@
   },
   "overrides": [
     {
+      // effect-test.ts is the runtime boundary for Effect tests. It runs each test body
+      // and the shared layers of effectDescribe.
+      "files": ["tests/effect-test.ts"],
+      "rules": { "eslint/no-restricted-properties": "off" }
+    },
+    {
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {
         "eslint/no-undef": "off"
