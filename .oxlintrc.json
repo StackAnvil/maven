@@ -366,21 +366,6 @@
       }
     },
     {
-      // Tests, scripts and config files run at synchronous top-level boundaries where sync
-      // schema decoding is the simplest correct form.
-      "files": ["**/*.test.ts", "scripts/**", "*.config.ts"],
-      "rules": {
-        "effecttsgo/schema-sync": "off"
-      }
-    },
-    {
-      // Tests may build promises directly to control async timing.
-      "files": ["**/*.test.ts"],
-      "rules": {
-        "effecttsgo/new-promise": "off"
-      }
-    },
-    {
       "files": ["scripts/import-release.ts", "worker/index.ts", "*.config.ts"],
       "rules": {
         "effecttsgo/global-date": "error",
