@@ -41,6 +41,7 @@ export async function runEffectTest<A, E, ROut = never, LE = never, T extends bo
   // oxlint-disable-next-line effecttsgo/strict-effect-provide -- Each test is an entry point.
   const program = Effect.suspend(self).pipe(Effect.scoped, Effect.provide(layer));
   const controller = new AbortController();
+  // oxlint-disable-next-line eslint/no-restricted-properties -- Bun runs each test as a Promise, so the effectTest helper is the entry point for the test Effect.
   const exit = Effect.runPromiseExit(
     // The body type only allows services that the scope and the layers provide.
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion, effecttsgo/unsafe-effect-type-assertion -- TypeScript cannot reduce the excluded generic services to never.

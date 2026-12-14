@@ -103,6 +103,7 @@ const liveFetcher = makeFetcher((input) => fetch(input));
 
 const worker = {
   fetch: (request: Request) =>
+    // oxlint-disable-next-line eslint/no-restricted-properties -- Cloudflare Worker fetch entry point runs the root request Effect and must return a Promise.
     Effect.runPromise(handleRequest(request).pipe(Effect.provideService(Fetcher, liveFetcher))),
 };
 
