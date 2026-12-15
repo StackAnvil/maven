@@ -22,7 +22,15 @@
     "builtin": true,
     "node": true
   },
-  "ignorePatterns": ["site/**", ".incoming/**", ".cloudflare/**", "dist/**"],
+  // lint/effect-native.mjs is the shared effect-native Oxlint plugin, kept unchanged. Oxlint loads it as
+  // plain JavaScript with an untyped plugin API, so the type-aware rules here cannot check it.
+  "ignorePatterns": [
+    "lint/effect-native.mjs",
+    "site/**",
+    ".incoming/**",
+    ".cloudflare/**",
+    "dist/**"
+  ],
   "rules": {
     // Run Effects only at the application entry point. Mark each entry point with a line exception.
     "eslint/no-restricted-properties": [

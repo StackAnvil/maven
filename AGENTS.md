@@ -30,6 +30,7 @@ Use Bun and TypeScript.
 - `bun install`: install dependencies and the Git hooks.
 - `bun run lint`: run Oxlint and the Effect lint pass.
 - `bun run lint:effect`: run only the type-aware Effect lint pass (`.oxlint-effect.json`). It must report zero findings.
+- The Effect pass also bans `throw` and `try` statements (`effect-native/no-throw` and `effect-native/no-try`, from the local Oxlint plugin `lint/effect-native.mjs`) and Promise chains with `.then`, `.catch` or `.finally` (`promise/prefer-await-to-then`). Fail with a `Schema.TaggedError`, use `Effect.try`, `Effect.tryPromise` or `Effect.ensuring`, and compose Effects. Allow an exception only where an outside API requires it, with a reason.
 - `bun run format`: format files with Oxfmt.
 - `bun run format:check`: check formatting.
 - `bun test`: run the importer and Worker tests.
