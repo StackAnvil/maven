@@ -4,6 +4,7 @@
     "./node_modules/@effect/tsgo/oxlint-presets/strict.json",
     "./node_modules/@effect/tsgo/oxlint-presets/antipattern.json"
   ],
+  "jsPlugins": ["./lint/effect-native.mjs"],
   "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "effecttsgo"],
   "categories": {
     "nursery": "error",
@@ -154,7 +155,7 @@
     "node/global-require": "error",
     "node/no-mixed-requires": "error",
     "promise/no-return-wrap": "error",
-    "promise/prefer-await-to-then": "error",
+    "effect-native/no-promise-chain": "error",
     "promise/prefer-catch": "error",
     "typescript/adjacent-overload-signatures": "error",
     "typescript/ban-tslint-comment": "error",

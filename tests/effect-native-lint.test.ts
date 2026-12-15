@@ -46,13 +46,17 @@ effectTest(
           "  } catch {}",
           "}",
           "export const chained = Promise.resolve(1).then(String);",
+          "export function recover(p: Promise<string>) { return p.catch(String) }",
+          "export function cleanup(p: Promise<string>) { return p.finally(String) }",
           "",
         ].join("\n"),
       );
       expect(codes).toEqual([
+        "effect-native(no-promise-chain)",
+        "effect-native(no-promise-chain)",
+        "effect-native(no-promise-chain)",
         "effect-native(no-throw)",
         "effect-native(no-try)",
-        "promise(prefer-await-to-then)",
       ]);
     }),
   { layer: BunServices.layer, timeout: 30_000 },
@@ -62,7 +66,9 @@ effectTest(
   "the Effect pass accepts code without them",
   () =>
     Effect.gen(function* () {
-      const codes = yield* lint("export const answer = 42;\n");
+      const codes = yield* lint(
+        "export const recover = Effect.catch(handler);\nexport const stream = Stream.catch(handler);\n",
+      );
       expect(codes).toEqual([]);
     }),
   { layer: BunServices.layer, timeout: 30_000 },
