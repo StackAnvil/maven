@@ -33,6 +33,9 @@
     "dist/**"
   ],
   "rules": {
+    "unicorn/no-useless-switch-case": "error",
+    "effect-native/require-disable-reason": "error",
+    "effect-native/no-fallible-promise": "error",
     // Run Effects only at the application entry point. Mark each entry point with a line exception.
     "eslint/no-restricted-properties": [
       "error",

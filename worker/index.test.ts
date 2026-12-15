@@ -1,6 +1,6 @@
 import { expect } from "bun:test";
 
-import { Effect } from "effect";
+import { Cause, Effect } from "effect";
 
 import { effectTest } from "../tests/effect-test.ts";
 import { FetchError, Fetcher, handleRequest, makeFetcher } from "./index.ts";
@@ -13,7 +13,10 @@ function handle(request: Request, fetch: (input: string | Request) => Promise<Re
 }
 
 function text(response: Response) {
-  return Effect.promise(() => response.text());
+  return Effect.tryPromise({
+    try: () => response.text(),
+    catch: (cause) => new Cause.UnknownError(cause, "Failed to read text in test"),
+  });
 }
 
 const download =
