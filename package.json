@@ -5,7 +5,7 @@
   "scripts": {
     "prepare": "lefthook install && effect-tsgo patch --no-typescript --oxlint --tsrs",
     "test": "bun test",
-    "lint:effect": "bun check-effect.ts",
+    "lint:effect": "oxlint --type-aware -c .oxlint-effect.json --deny-warnings .",
     "lint": "oxlint && bun run lint:effect",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

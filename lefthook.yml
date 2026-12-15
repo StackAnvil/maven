@@ -13,5 +13,5 @@ pre-commit:
       run: bunx --no-install oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: lint-effect
-      glob: "{*.{js,jsx,ts,tsx,mjs,cjs,mts,cts},.oxlint-effect.json,.effect-baseline.json}"
+      glob: "{*.{js,jsx,ts,tsx,mjs,cjs,mts,cts},.oxlint-effect.json}"
       run: bun run lint:effect

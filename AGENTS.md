@@ -29,7 +29,7 @@ Use Bun and TypeScript.
 
 - `bun install`: install dependencies and the Git hooks.
 - `bun run lint`: run Oxlint and the Effect lint pass.
-- `bun run lint:effect`: run only the Effect lint pass against `.effect-baseline.json`.
+- `bun run lint:effect`: run only the type-aware Effect lint pass (`.oxlint-effect.json`). It must report zero findings.
 - `bun run format`: format files with Oxfmt.
 - `bun run format:check`: check formatting.
 - `bun test`: run the importer and Worker tests.
