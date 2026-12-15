@@ -1,11 +1,7 @@
 import { expect, test } from "bun:test";
-import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 
-import { Effect, Option } from "effect";
+import { Effect, FileSystem, Option, Path, Schema } from "effect";
+import { Digest } from "effect/crypto";
 
 import { effectTest } from "../tests/effect-test.ts";
 import {
@@ -25,39 +21,59 @@ import {
 } from "./import-release.ts";
 
 /** Creates a temporary directory that is removed when the test scope closes. */
-function temporaryDirectory(prefix: string) {
-  return Effect.acquireRelease(
-    Effect.promise(() => mkdtemp(join(tmpdir(), prefix))),
-    (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true })),
-  );
-}
+const temporaryDirectory = Effect.fnUntraced(function* (prefix: string) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* fs.makeTempDirectoryScoped({ prefix });
+});
 
-function read(path: string) {
-  return Effect.promise(() => readFile(path, "utf8"));
-}
+const read = Effect.fnUntraced(function* (path: string) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* fs.readFileString(path);
+});
 
-function list(path: string) {
-  return Effect.promise(() => readdir(path));
-}
+const list = Effect.fnUntraced(function* (path: string) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* fs.readDirectory(path);
+});
 
-function write(path: string, data: string | Buffer) {
-  return Effect.promise(() => writeFile(path, data));
-}
+const write = Effect.fnUntraced(function* (path: string, data: string | Uint8Array) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* typeof data === "string"
+    ? fs.writeFileString(path, data)
+    : fs.writeFile(path, data);
+});
 
-function toJson(value: unknown) {
-  return JSON.stringify(value);
-}
+const makeDirectory = Effect.fnUntraced(function* (path: string) {
+  const fs = yield* FileSystem.FileSystem;
+  return yield* fs.makeDirectory(path, { recursive: true });
+});
+
+/** Returns the lowercase hex digest of `data`. */
+const hex = Effect.fnUntraced(function* (algorithm: Digest.Algorithm, data: Uint8Array) {
+  const digest = yield* Digest.Digest;
+  return yield* digest.digestHex(algorithm, data);
+});
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+/** Encodes a gh response. The fixtures are plain data, so encoding cannot fail. */
+const toJson = (value: unknown) => encodeJson(value).pipe(Effect.orDie);
+
+type Response = string | null;
 
 /** Answers `gh` commands with `respond` and records every call. */
-function fakeGitHub(respond: (args: readonly string[]) => string | null) {
+function fakeGitHub(respond: (args: readonly string[]) => Response | Effect.Effect<Response>) {
   const calls: string[] = [];
   const provide = Effect.provideService(GitHubCli, {
     run: (args) => {
       calls.push(args.join(" "));
       const output = respond(args);
-      return output === null
-        ? Effect.fail(CommandError.make({ args, cause: new Error("API unavailable") }))
-        : Effect.succeed(output);
+      return (Effect.isEffect(output) ? output : Effect.succeed(output)).pipe(
+        Effect.filterOrFail(
+          (text): text is string => text !== null,
+          () => CommandError.make({ args, cause: new Error("API unavailable") }),
+        ),
+      );
     },
   });
   return { calls, provide };
@@ -133,13 +149,13 @@ effectTest(
     Effect.gen(function* () {
       const gh = fakeGitHub((args) => {
         if (args.slice(0, 2).join(" ") === "run list")
-          return JSON.stringify([
+          return toJson([
             { databaseId: 7, headBranch: "stack-v1.0.0" },
             { databaseId: 8, headBranch: "stack-v1.0.0" },
             { databaseId: 9, headBranch: "other" },
           ]);
         if (args.slice(0, 2).join(" ") === "run view")
-          return JSON.stringify({ jobs: args[2] === "7" ? cancelled : published });
+          return toJson({ jobs: args[2] === "7" ? cancelled : published });
         if (args.slice(0, 2).join(" ") === "run download") return "";
         return null;
       });
@@ -159,11 +175,11 @@ effectTest(
       const gh = fakeGitHub((args) => {
         if (args.includes("push")) return "[]";
         if (args.includes("workflow_dispatch"))
-          return JSON.stringify([
+          return toJson([
             { databaseId: 40, number: 4 },
             { databaseId: 50, number: 5 },
           ]);
-        if (args[1] === "view") return JSON.stringify({ jobs: args[2] === "50" ? published : [] });
+        if (args[1] === "view") return toJson({ jobs: args[2] === "50" ? published : [] });
         if (args[1] === "download") return "";
         return null;
       });
@@ -179,9 +195,8 @@ effectTest(
   () =>
     Effect.gen(function* () {
       const gh = fakeGitHub((args) => {
-        if (args[1] === "list")
-          return JSON.stringify([{ databaseId: 3, headBranch: "stack-v1.0.0" }]);
-        if (args[1] === "view") return JSON.stringify({ jobs: cancelled });
+        if (args[1] === "list") return toJson([{ databaseId: 3, headBranch: "stack-v1.0.0" }]);
+        if (args[1] === "view") return toJson({ jobs: cancelled });
         return null;
       });
       const downloaded = yield* downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide);
@@ -195,7 +210,7 @@ effectTest(
   "an unexpected gh response stops the import",
   () =>
     Effect.gen(function* () {
-      const gh = fakeGitHub(() => JSON.stringify([{ databaseId: "3" }]));
+      const gh = fakeGitHub(() => toJson([{ databaseId: "3" }]));
       const error = yield* Effect.flip(downloadReleaseBuild("stack-v1.0.0").pipe(gh.provide));
       expect(error.message).toBe("Unexpected JSON shape in gh run list");
     }),
@@ -206,6 +221,7 @@ effectTest(
   "Maven publishes checksums and a release URL without storing the JAR in Git",
   () =>
     Effect.gen(function* () {
+      const { join } = yield* Path.Path;
       const directory = yield* temporaryDirectory("stackanvil-maven-artifact-");
       const bytes = Buffer.from("release JAR");
       const file = "viafabricplus-bedrock-1.2.1-StackAnvil.jar";
@@ -216,7 +232,7 @@ effectTest(
         pom,
         "<project><groupId>source</groupId><artifactId>addon</artifactId><version>1</version></project>",
       );
-      const artifact = { file, sha256: createHash("sha256").update(bytes).digest("hex") };
+      const artifact = { file, sha256: yield* hex(Digest.sha256, bytes) };
       const repository = join(directory, "repository");
       const artifactId = "viafabricplus-bedrock-stackanvil";
       yield* importJar(jar, pom, artifact, artifactId, "0.4.4", repository);
@@ -228,9 +244,13 @@ effectTest(
       expect(url).toBe(
         `https://github.com/StackAnvil/patches/releases/download/stack-v0.4.4/${file}\n`,
       );
-      for (const algorithm of ["sha1", "sha256"]) {
-        const checksum = yield* read(join(versionDir, `${name}.${algorithm}`));
-        expect(checksum).toBe(`${createHash(algorithm).update(bytes).digest("hex")}\n`);
+      for (const [extension, algorithm] of [
+        ["sha1", Digest.sha1],
+        ["sha256", Digest.sha256],
+      ] as const) {
+        const checksum = yield* read(join(versionDir, `${name}.${extension}`));
+        const expected = yield* hex(algorithm, bytes);
+        expect(checksum).toBe(`${expected}\n`);
       }
       const publishedPom = yield* read(join(versionDir, `${artifactId}-0.4.4.pom`));
       expect(publishedPom).toContain("<version>0.4.4</version>");
@@ -290,22 +310,25 @@ effectTest(
   "release import checks every public JAR against its build manifest",
   () =>
     Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { join } = yield* Path.Path;
       const directory = yield* temporaryDirectory("stackanvil-maven-import-");
       const jars = join(directory, "jars");
-      yield* Effect.promise(() => mkdir(jars));
+      yield* fs.makeDirectory(jars);
       const projects = ["viabedrock", "viafabricplus-bedrock", "cubeconverter", "viaproxy"];
       for (const project of projects) {
         const built = join(directory, "build", project);
-        yield* Effect.promise(() => mkdir(built, { recursive: true }));
+        yield* makeDirectory(built);
         const file = `${project}-StackAnvil.jar`;
         const bytes = Buffer.from(project);
         yield* write(join(jars, file), bytes);
         yield* write(join(built, "pom.xml"), "<project/>");
         const manifest = {
           target: project,
-          artifacts: [{ file, sha256: createHash("sha256").update(bytes).digest("hex") }],
+          artifacts: [{ file, sha256: yield* hex(Digest.sha256, bytes) }],
         };
-        yield* write(join(built, "manifest.json"), toJson(manifest));
+        const json = yield* toJson(manifest);
+        yield* write(join(built, "manifest.json"), json);
       }
 
       yield* validateReleaseInputs(directory);
@@ -314,7 +337,7 @@ effectTest(
       yield* write(upstreamJar, "upstream artifact");
       const unexpected = yield* Effect.flip(validateReleaseInputs(directory));
       expect(unexpected.message).toBe("Unexpected release JAR: ViaFabricPlus-5.1.1.jar");
-      yield* Effect.promise(() => rm(upstreamJar));
+      yield* fs.remove(upstreamJar);
 
       const changed = join(jars, "viabedrock-StackAnvil.jar");
       const original = yield* read(changed);
@@ -345,6 +368,8 @@ effectTest(
   "a release that depends on the fork publishes its pinned POMs and JAR URLs",
   () =>
     Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { join } = yield* Path.Path;
       const directory = yield* temporaryDirectory("stackanvil-maven-fork-");
       const artifacts = ["libdatachannel-java", "libdatachannel-java-arch-detect"];
       const files = new Map<string, Buffer>();
@@ -358,10 +383,7 @@ effectTest(
           ),
         );
       }
-      const sha256 = (name: string) =>
-        createHash("sha256")
-          .update(files.get(name) ?? "")
-          .digest("hex");
+      const sha256 = (name: string) => hex(Digest.sha256, files.get(name) ?? new Uint8Array());
       const pin = {
         repository: "StackAnvil/libdatachannel-java",
         tag: `v${forkVersion}`,
@@ -371,10 +393,9 @@ effectTest(
       };
       for (const artifactId of artifacts) {
         const stem = `${artifactId}-${forkVersion}`;
-        pin.artifacts[artifactId] = {
-          jarSha256: sha256(`${stem}.jar`),
-          pomSha256: sha256(`${stem}.pom`),
-        };
+        const jarSha256 = yield* sha256(`${stem}.jar`);
+        const pomSha256 = yield* sha256(`${stem}.pom`);
+        pin.artifacts[artifactId] = { jarSha256, pomSha256 };
       }
       let served = files;
       const gh = fakeGitHub((args) => {
@@ -382,17 +403,28 @@ effectTest(
           expect(args.at(-1)).toBe(
             "repos/StackAnvil/patches/contents/libdatachannel.json?ref=stack-v0.7.2",
           );
-          return JSON.stringify(pin);
+          return toJson(pin);
         }
         if (args.slice(0, 2).join(" ") !== "release download") return null;
         const target = args[args.indexOf("--dir") + 1] ?? "";
-        mkdirSync(target, { recursive: true });
-        for (const [index, arg] of args.entries()) {
+        const patterns = args.flatMap((arg, index) => {
           const name = args[index + 1];
-          if (arg === "--pattern" && name !== undefined)
-            writeFileSync(join(target, name), served.get(name) ?? "");
-        }
-        return "";
+          return arg === "--pattern" && name !== undefined ? [name] : [];
+        });
+        // gh writes the release assets into --dir before it returns.
+        return fs
+          .makeDirectory(target, { recursive: true })
+          .pipe(
+            Effect.andThen(
+              Effect.forEach(
+                patterns,
+                (name) => fs.writeFile(join(target, name), served.get(name) ?? new Uint8Array()),
+                { concurrency: 1 },
+              ),
+            ),
+            Effect.as(""),
+            Effect.orDie,
+          );
       });
       const pom = join(directory, "pom.xml");
       yield* write(
@@ -434,11 +466,8 @@ effectTest(
           `https://github.com/StackAnvil/libdatachannel-java/releases/download/v${forkVersion}/${stem}.jar\n`,
         );
         const sha1 = yield* read(join(artifactDir, forkVersion, `${stem}.jar.sha1`));
-        expect(sha1).toBe(
-          `${createHash("sha1")
-            .update(files.get(`${stem}.jar`) ?? "")
-            .digest("hex")}\n`,
-        );
+        const expected = yield* hex(Digest.sha1, files.get(`${stem}.jar`) ?? new Uint8Array());
+        expect(sha1).toBe(`${expected}\n`);
       }
 
       // Another release with the same pin reuses the published files without a download.
