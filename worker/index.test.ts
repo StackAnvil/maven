@@ -2,7 +2,7 @@ import { expect } from "bun:test";
 
 import { Cause, Effect } from "effect";
 
-import { effectTest } from "../tests/effect-test.ts";
+import { effectTest, toPromise } from "../tests/effect-test.ts";
 import { FetchError, Fetcher, handleRequest, makeFetcher } from "./index.ts";
 
 const jarUrl =
@@ -69,11 +69,11 @@ effectTest("metadata errors and unexpected download URLs do not redirect", () =>
     );
     expect(unavailable.status).toBe(503);
     const offline = yield* handle(new Request(jarUrl), () =>
-      Promise.reject(new Error("network unavailable")),
+      toPromise(Effect.fail(new DOMException("network unavailable", "NetworkError"))),
     );
     expect(offline.status).toBe(503);
     const post = yield* handle(new Request(jarUrl, { method: "POST" }), () =>
-      Promise.reject(new Error("unexpected fetch")),
+      toPromise(Effect.fail(new DOMException("unexpected fetch", "NetworkError"))),
     );
     expect(post.status).toBe(405);
   }),
@@ -83,7 +83,9 @@ effectTest("origin failures still fail the request", () =>
   Effect.gen(function* () {
     const request = new Request(jarUrl.replace(/\.jar$/u, ".pom"));
     const failure = yield* Effect.flip(
-      handle(request, () => Promise.reject(new Error("origin unavailable"))),
+      handle(request, () =>
+        toPromise(Effect.fail(new DOMException("origin unavailable", "NetworkError"))),
+      ),
     );
     expect(failure).toBeInstanceOf(FetchError);
   }),
@@ -146,7 +148,7 @@ effectTest("only StackAnvil fork versions are served under dev.opencollab", () =
       "https://stackanvil-maven.pistonmaster.net/dev/opencollab/libdatachannel-java/maven-metadata.xml",
     ]) {
       const response = yield* handle(new Request(url), () =>
-        Promise.reject(new Error("unexpected fetch")),
+        toPromise(Effect.fail(new DOMException("unexpected fetch", "NetworkError"))),
       );
       expect(response.status).toBe(404);
     }
