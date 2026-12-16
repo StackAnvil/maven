@@ -712,7 +712,7 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
     );
     for (const project of projects) yield* importProject(tag, project);
     imported.push(tag);
-    const encodedState = yield* encodeImportState(imported).pipe(Effect.orDie);
+    const encodedState = yield* encodeImportState(imported);
     yield* write(stateFile, `${encodedState}\n`);
     yield* Console.log(`Imported ${tag}`);
   }

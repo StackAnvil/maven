@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 
 import { Effect, FileSystem, Option, Path, Schema } from "effect";
 import { Digest } from "effect/crypto";
+import type { PlatformError } from "effect/PlatformError";
 
 import { effectTest } from "../tests/effect-test.ts";
 import {
@@ -57,18 +58,23 @@ const hex = Effect.fnUntraced(function* (algorithm: Digest.Algorithm, data: Uint
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** Encodes a gh response. The fixtures are plain data, so encoding cannot fail. */
-const toJson = (value: unknown) => encodeJson(value).pipe(Effect.orDie);
+const toJson = (value: unknown) => encodeJson(value);
 
 type Response = string | null;
 
 /** Answers `gh` commands with `respond` and records every call. */
-function fakeGitHub(respond: (args: readonly string[]) => Response | Effect.Effect<Response>) {
+function fakeGitHub(
+  respond: (
+    args: readonly string[],
+  ) => Response | Effect.Effect<Response, Schema.SchemaError | PlatformError>,
+) {
   const calls: string[] = [];
   const provide = Effect.provideService(GitHubCli, {
     run: (args) => {
       calls.push(args.join(" "));
       const output = respond(args);
       return (Effect.isEffect(output) ? output : Effect.succeed(output)).pipe(
+        Effect.mapError((cause) => CommandError.make({ args, cause })),
         Effect.filterOrFail(
           (text): text is string => text !== null,
           () => CommandError.make({ args, cause: new Error("API unavailable") }),
@@ -423,7 +429,6 @@ effectTest(
               ),
             ),
             Effect.as(""),
-            Effect.orDie,
           );
       });
       const pom = join(directory, "pom.xml");
