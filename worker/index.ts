@@ -26,12 +26,12 @@ export class Fetcher extends Context.Service<
 >()("stackanvil-maven/worker/Fetcher") {}
 
 export function makeFetcher(
-  fetch: (input: string | Request) => Promise<Response>,
+  fetch: (input: string | Request, signal: AbortSignal) => Promise<Response>,
 ): Fetcher["Service"] {
   return {
     fetch: (input) =>
       Effect.tryPromise({
-        try: () => fetch(input),
+        try: (signal) => fetch(input, signal),
         catch: (cause) =>
           FetchError.make({ url: typeof input === "string" ? input : input.url, cause }),
       }),
@@ -52,8 +52,17 @@ export class MetadataStatusError extends Schema.TaggedError<
 const readDownloadLocation = Effect.fn("readDownloadLocation")(function* (url: string) {
   const fetcher = yield* Fetcher;
   const metadata = yield* fetcher.fetch(url);
-  if (metadata.status === 404) return Option.none();
-  if (!metadata.ok) return yield* MetadataStatusError.make({ url, status: metadata.status });
+  if (!metadata.ok) {
+    const body = metadata.body;
+    if (body !== null) {
+      yield* Effect.tryPromise({
+        try: () => body.cancel(),
+        catch: (cause) => FetchError.make({ url, cause }),
+      }).pipe(Effect.catch(() => Effect.logWarning("Could not release artifact metadata body")));
+    }
+    if (metadata.status === 404) return Option.none();
+    return yield* MetadataStatusError.make({ url, status: metadata.status });
+  }
   const text = yield* Effect.tryPromise({
     try: () => metadata.text(),
     catch: (cause) => FetchError.make({ url, cause }),
@@ -98,13 +107,17 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
   });
 });
 
-// oxlint-disable-next-line effecttsgo/global-fetch -- Cloudflare origin passthrough forwards the original Web Request and Response.
-const liveFetcher = makeFetcher((input) => fetch(input));
+const liveFetcher = makeFetcher((input, signal) =>
+  // oxlint-disable-next-line effecttsgo/global-fetch -- Cloudflare origin passthrough forwards the original Web Request and Response.
+  typeof input === "string" ? fetch(input, { signal }) : fetch(input),
+);
 
 const worker = {
   fetch: (request: Request) =>
     // oxlint-disable-next-line eslint/no-restricted-properties -- Cloudflare Worker fetch entry point runs the root request Effect and must return a Promise.
-    Effect.runPromise(handleRequest(request).pipe(Effect.provideService(Fetcher, liveFetcher))),
+    Effect.runPromise(handleRequest(request).pipe(Effect.provideService(Fetcher, liveFetcher)), {
+      signal: request.signal,
+    }),
 };
 
 export default worker;

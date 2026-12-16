@@ -154,3 +154,29 @@ effectTest("only StackAnvil fork versions are served under dev.opencollab", () =
     }
   }),
 );
+
+effectTest("releases unread metadata before fallback or failure", () =>
+  Effect.gen(function* () {
+    for (const status of [404, 503]) {
+      let released = false;
+      const response = yield* handle(new Request(jarUrl), (input) => {
+        if (typeof input !== "string") {
+          expect(released).toBe(true);
+          return Promise.resolve(new Response("origin"));
+        }
+        const body = new ReadableStream<Uint8Array>({
+          cancel() {
+            released = true;
+          },
+        });
+        return Promise.resolve(new Response(body, { status }));
+      });
+      expect(released).toBe(true);
+      expect(response.status).toBe(status === 404 ? 200 : 503);
+      if (status === 404) {
+        const result = yield* text(response);
+        expect(result).toBe("origin");
+      }
+    }
+  }),
+);
