@@ -1,6 +1,7 @@
 import { expect } from "bun:test";
 
 import { Cause, Effect } from "effect";
+import { TestConsole } from "effect/testing";
 
 import { effectTest, toPromise } from "../tests/effect-test.ts";
 import { FetchError, Fetcher, handleRequest, makeFetcher } from "./index.ts";
@@ -179,4 +180,29 @@ effectTest("releases unread metadata before fallback or failure", () =>
       }
     }
   }),
+);
+
+effectTest(
+  "reports only safe metadata failure categories and skips legacy fallbacks",
+  () =>
+    Effect.gen(function* () {
+      const request = new Request(`${jarUrl}?token=private-marker`);
+      for (const status of [404, 500, 200]) {
+        yield* handle(request, (input) =>
+          Promise.resolve(
+            typeof input === "string"
+              ? new Response("https://example.test/private-marker", { status })
+              : new Response("origin"),
+          ),
+        );
+      }
+      const warnings = yield* TestConsole.warnLines;
+      expect(warnings).toEqual([
+        "Artifact metadata failed",
+        { category: "MetadataStatusError", status: 503, upstreamStatus: 500 },
+        "Artifact metadata failed",
+        { category: "InvalidTarget", status: 502 },
+      ]);
+    }),
+  { testServices: true },
 );

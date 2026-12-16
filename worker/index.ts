@@ -1,4 +1,4 @@
-import { Context, Effect, Option, Result, Schema } from "effect";
+import { Console, Context, Effect, Option, Result, Schema } from "effect";
 
 const metadataRoot = "https://raw.githubusercontent.com/StackAnvil/maven/main/site";
 const releaseRoot = "https://github.com/StackAnvil/patches/releases/download/";
@@ -95,12 +95,21 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
     return new Response("Method not allowed", { status: 405 });
 
   const location = yield* Effect.result(readDownloadLocation(`${metadataRoot}${url.pathname}.url`));
-  if (Result.isFailure(location))
+  if (Result.isFailure(location)) {
+    const failure = location.failure;
+    yield* Console.warn("Artifact metadata failed", {
+      category: "status" in failure ? "MetadataStatusError" : "FetchError",
+      status: 503,
+      ...("status" in failure ? { upstreamStatus: failure.status } : {}),
+    });
     return new Response("Artifact metadata is unavailable", { status: 503 });
+  }
   if (Option.isNone(location.success)) return yield* fetcher.fetch(request);
   const download = location.success.value;
-  if (!isExpectedDownload(url.pathname, download))
+  if (!isExpectedDownload(url.pathname, download)) {
+    yield* Console.warn("Artifact metadata failed", { category: "InvalidTarget", status: 502 });
     return new Response("Invalid artifact download URL", { status: 502 });
+  }
   return new Response(null, {
     status: 302,
     headers: { Location: download, "Cache-Control": "public, max-age=3600" },

@@ -7,6 +7,7 @@ export default defineConfig({
     entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-11-02",
     workersDev: false,
+    observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
     triggers: [
       triggers.fetch({
         pattern: "stackanvil-maven.pistonmaster.net/io/github/stackanvil/*",
