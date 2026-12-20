@@ -224,6 +224,44 @@ effectTest(
 );
 
 effectTest(
+  "Maven imports a versioned JAR only for its matching release",
+  () =>
+    Effect.gen(function* () {
+      const { join } = yield* Path.Path;
+      const directory = yield* temporaryDirectory("stackanvil-maven-version-");
+      const file = "ViaBedrock-0.0.33-StackAnvil.0.10.0.jar";
+      const bytes = Buffer.from("release JAR");
+      const jar = join(directory, file);
+      const pom = join(directory, "pom.xml");
+      yield* write(jar, bytes);
+      yield* write(
+        pom,
+        "<project><groupId>source</groupId><artifactId>viabedrock</artifactId><version>1</version></project>",
+      );
+      const artifact = { file, sha256: yield* hex(Digest.sha256, bytes) };
+      const artifactId = "viabedrock-stackanvil";
+      const mismatch = yield* Effect.flip(
+        importJar(jar, pom, artifact, artifactId, "0.10.1", directory),
+      );
+      expect(mismatch.message).toContain("Expected a StackAnvil JAR for 0.10.1");
+      yield* importJar(jar, pom, artifact, artifactId, "0.10.0", directory);
+      const url = yield* read(
+        join(
+          directory,
+          "io/github/stackanvil",
+          artifactId,
+          "0.10.0",
+          `${artifactId}-0.10.0.jar.url`,
+        ),
+      );
+      expect(url).toBe(
+        `https://github.com/StackAnvil/patches/releases/download/stack-v0.10.0/${file}\n`,
+      );
+    }),
+  { layer: platformLayer },
+);
+
+effectTest(
   "Maven publishes checksums and a release URL without storing the JAR in Git",
   () =>
     Effect.gen(function* () {
