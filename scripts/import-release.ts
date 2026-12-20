@@ -307,7 +307,7 @@ export const importJar = Effect.fn("importJar")(function* (
   version: string,
   repository?: string,
 ) {
-  if (!artifact.file.endsWith("-StackAnvil.jar")) {
+  if (!/-StackAnvil(?:\.\d+\.\d+\.\d+)?\.jar$/u.test(artifact.file)) {
     return yield* ReleaseImportError.make({ message: `Unbranded JAR: ${artifact.file}` });
   }
   const { path, site } = yield* layout;

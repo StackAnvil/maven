@@ -230,7 +230,7 @@ effectTest(
       const { join } = yield* Path.Path;
       const directory = yield* temporaryDirectory("stackanvil-maven-artifact-");
       const bytes = Buffer.from("release JAR");
-      const file = "viafabricplus-bedrock-1.2.1-StackAnvil.jar";
+      const file = "viafabricplus-bedrock-1.2.1-StackAnvil.0.10.2.jar";
       const jar = join(directory, file);
       const pom = join(directory, "pom.xml");
       yield* write(jar, bytes);
