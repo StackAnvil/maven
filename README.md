@@ -16,6 +16,36 @@ dependencies {
 
 The other current artifact IDs are `viafabricplus-bedrock-stackanvil`, `cubeconverter-stackanvil`, and `viaproxy-stackanvil`. The Maven version is the StackAnvil release version without the `stack-v` tag prefix. Published versions remain immutable. For a current version, check [StackAnvil releases](https://github.com/StackAnvil/patches/releases).
 
+## CubeConverter dependencies
+
+For published versions from 0.10.0 through 0.10.11, the original
+`org.oryxel.cube:vv-json` POM points to the adapter for that StackAnvil
+release. Versions 0.10.8 through 0.10.11 also need five small support
+libraries. Their classes and resources match the libraries inside each
+released Fabric add-on. Keep the `org.oryxel.cube` group available if you
+filter this repository by group.
+
+Older POMs sometimes ask for `1.3-StackAnvil`. That name refers to different
+builds across releases. Use the adapter for your chosen StackAnvil version.
+For example, in a Gradle project that uses 0.9.8, add the following rule.
+
+```kotlin
+val stackVersion = "0.9.8"
+configurations.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("org.oryxel.cube:vv-json:1.3-StackAnvil"))
+            .using(module("io.github.stackanvil:cubeconverter-stackanvil:$stackVersion"))
+    }
+}
+```
+
+For the earliest releases, replace `vv-json` in the rule with `cubeconverter`
+if that is the dependency in the POM. In Maven, exclude the old dependency
+and declare `io.github.stackanvil:cubeconverter-stackanvil` at the same
+release version as the other StackAnvil libraries.
+
+## Import and publish releases
+
 The import workflow downloads the four patched JARs and the matching release build artifact. It checks each JAR against its SHA-256 manifest and rewrites dependencies between StackAnvil projects. It leaves the ViaFabricPlus dependency on its [upstream Maven coordinate](https://repo.viaversion.com/com/viaversion/viafabricplus/). The importer does not publish upstream-only or north-star PR builds.
 
 New releases store POMs, checksums, and JAR download URLs in Git. The download Worker redirects Maven JAR requests to the verified GitHub release assets. This avoids GitHub's 100 MiB file limit. Existing JARs remain available through GitHub Pages. Maven coordinates and repository URLs stay the same.
