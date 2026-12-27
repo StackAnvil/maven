@@ -166,10 +166,13 @@ const ReleaseRunSchema = Schema.Struct({
   databaseId: Schema.Int,
   headBranch: Schema.optional(Schema.String),
   number: Schema.optional(Schema.Int),
+  createdAt: Schema.optional(Schema.String),
+  updatedAt: Schema.optional(Schema.String),
 });
 const ReleaseJobSchema = Schema.Struct({ name: Schema.String, conclusion: Schema.String });
 const ReleaseSchema = Schema.Struct({
   tagName: Schema.String,
+  publishedAt: Schema.NullOr(Schema.String),
   isDraft: Schema.Boolean,
   isPrerelease: Schema.Boolean,
 });
@@ -545,14 +548,105 @@ const listReleaseRuns = Effect.fn("listReleaseRuns")(function* (filter: readonly
   return yield* parseJson(Schema.Array(ReleaseRunSchema), output, "gh run list");
 });
 
+const releaseJobs = Effect.fn("releaseJobs")(function* (id: number) {
+  const gh = yield* GitHubCli;
+  const output = yield* gh.run([
+    "run",
+    "view",
+    String(id),
+    "--repo",
+    sourceRepository,
+    "--json",
+    "jobs",
+  ]);
+  const result = yield* parseJson(
+    Schema.Struct({ jobs: Schema.Array(ReleaseJobSchema) }),
+    output,
+    "gh run view",
+  );
+  return result.jobs;
+});
+
+// A manual rebuild can run on main and check out a different tag. GitHub does
+// not expose its dispatch inputs in the run list. Compare the validation report
+// attached to the release with the small report from the candidate build.
+const dispatchedRun = Effect.fn("dispatchedRun")(function* (
+  tag: string,
+  directory: string,
+  publishedAt?: string,
+) {
+  const runs = yield* listReleaseRuns([
+    "--event",
+    "workflow_dispatch",
+    "--status",
+    "completed",
+    "--limit",
+    "1000",
+    "--json",
+    "databaseId,number,createdAt,updatedAt",
+  ]);
+  const legacyNumber = /^stack-v0\.0\.(\d+)$/u.exec(tag)?.[1];
+  if (legacyNumber !== undefined) {
+    const legacy = yield* findPublishedRun(
+      runs.filter((run) => run.number === Number(legacyNumber)),
+      releaseJobs,
+    );
+    if (Option.isSome(legacy)) return legacy;
+  }
+  if (publishedAt === undefined) return Option.none();
+  const gh = yield* GitHubCli;
+  const { path } = yield* layout;
+  const validation = yield* Effect.cached(
+    gh.run([
+      "release",
+      "download",
+      tag,
+      "--repo",
+      sourceRepository,
+      "--pattern",
+      "validation.json",
+      "--output",
+      "-",
+    ]),
+  );
+  for (const { databaseId, createdAt, updatedAt } of runs) {
+    if (
+      createdAt === undefined ||
+      updatedAt === undefined ||
+      createdAt > publishedAt ||
+      updatedAt < publishedAt
+    )
+      continue;
+    const jobs = yield* releaseJobs(databaseId);
+    if (!hasPublishedRelease(jobs)) continue;
+    const expected = yield* validation;
+    const dir = path.join(directory, `validation-${databaseId}`);
+    yield* gh.run([
+      "run",
+      "download",
+      String(databaseId),
+      "--repo",
+      sourceRepository,
+      "--name",
+      "release-validation",
+      "--dir",
+      dir,
+    ]);
+    const actual = yield* readText(path.join(dir, "release.json"));
+    if (expected !== "" && actual.trim() === expected) return Option.some(databaseId);
+  }
+  return Option.none();
+});
+
 /** Downloads the release build bundle. Returns false when no run published the release. */
 export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* (
   tag: string,
   directory?: string,
+  publishedAt?: string,
 ) {
   const { path, incoming } = yield* layout;
   const gh = yield* GitHubCli;
-  let runs = (yield* listReleaseRuns([
+  const runs = (yield* listReleaseRuns([
     "--branch",
     tag,
     "--event",
@@ -564,30 +658,10 @@ export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* 
     "--json",
     "databaseId,headBranch",
   ])).filter((entry) => entry.headBranch === tag);
-  if (runs.length === 0) {
-    const runNumber = /^stack-v0\.0\.(\d+)$/u.exec(tag)?.[1];
-    if (runNumber !== undefined) {
-      const dispatched = yield* listReleaseRuns([
-        "--event",
-        "workflow_dispatch",
-        "--status",
-        "completed",
-        "--limit",
-        "1000",
-        "--json",
-        "databaseId,number",
-      ]);
-      runs = dispatched.filter((entry) => entry.number === Number(runNumber));
-    }
-  }
-  const runId = yield* findPublishedRun(runs, (id) =>
-    gh.run(["run", "view", String(id), "--repo", sourceRepository, "--json", "jobs"]).pipe(
-      Effect.flatMap((output) =>
-        parseJson(Schema.Struct({ jobs: Schema.Array(ReleaseJobSchema) }), output, "gh run view"),
-      ),
-      Effect.map(({ jobs }) => jobs),
-    ),
-  );
+  const pushed = yield* findPublishedRun(runs, releaseJobs);
+  const runId = Option.isSome(pushed)
+    ? pushed
+    : yield* dispatchedRun(tag, directory ?? incoming, publishedAt);
   if (Option.isNone(runId)) return false;
   yield* gh.run([
     "run",
@@ -608,8 +682,11 @@ const listJars = (directory: string) =>
     Effect.map((files) => files.filter((file) => file.endsWith(".jar"))),
   );
 
-const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (tag: string) {
-  if (!(yield* downloadReleaseBuild(tag))) return false;
+const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (
+  tag: string,
+  publishedAt: string | null,
+) {
+  if (!(yield* downloadReleaseBuild(tag, undefined, publishedAt ?? undefined))) return false;
   const { path, incoming } = yield* layout;
   const gh = yield* GitHubCli;
   const jars = path.join(incoming, "jars");
@@ -694,7 +771,7 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
     "--limit",
     "1000",
     "--json",
-    "tagName,isDraft,isPrerelease",
+    "tagName,isDraft,isPrerelease,publishedAt",
   ]);
   const releases = yield* parseJson(Schema.Array(ReleaseSchema), output, "gh release list");
   for (const release of releases) {
@@ -704,9 +781,9 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
       continue;
     yield* remove(incoming);
     yield* makeDirectory(incoming);
-    if (!(yield* downloadReleaseInputs(tag))) {
+    if (!(yield* downloadReleaseInputs(tag, release.publishedAt))) {
       yield* Console.error(
-        `Skipping ${tag}: no completed build and release publication; retrying on the next import`,
+        `::warning title=Missing Maven release::No verified publishing run for ${tag}. The next import will retry.`,
       );
       continue;
     }

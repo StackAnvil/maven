@@ -197,6 +197,54 @@ effectTest(
 );
 
 effectTest(
+  "a failed tag push falls back only to a manual build with the same validation report",
+  () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const directory = yield* temporaryDirectory("manual-release-");
+      const path = yield* Path.Path;
+      const report = '{"revision":"tag-revision","runId":"published"}';
+      const during = { createdAt: "2026-12-26T21:38:24Z", updatedAt: "2026-12-26T21:55:58Z" };
+      const gh = fakeGitHub((args) => {
+        if (args.includes("push")) return toJson([{ databaseId: 1, headBranch: "stack-v0.10.9" }]);
+        if (args.includes("workflow_dispatch"))
+          return toJson([
+            { ...during, databaseId: 2, updatedAt: "2026-12-26T21:39:00Z" },
+            { ...during, databaseId: 3 },
+            { ...during, databaseId: 4 },
+          ]);
+        if (args[1] === "view") return toJson({ jobs: args[2] === "1" ? cancelled : published });
+        if (args[0] === "release" && args[2] === "stack-v0.10.9") return report;
+        if (args.includes("release-validation")) {
+          const dir = args.at(-1) ?? "";
+          return Effect.gen(function* () {
+            yield* fs.makeDirectory(dir);
+            yield* fs.writeFileString(
+              path.join(dir, "release.json"),
+              args[2] === "4" ? `${report}\n` : '{"revision":"another-tag"}',
+            );
+            return "";
+          });
+        }
+        if (args.includes("release-bundle")) return "";
+        return null;
+      });
+      const downloaded = yield* downloadReleaseBuild(
+        "stack-v0.10.9",
+        directory,
+        "2026-12-26T21:55:05Z",
+      ).pipe(gh.provide);
+      expect(downloaded).toBe(true);
+      expect(gh.calls.filter((call) => call.startsWith("release download "))).toHaveLength(1);
+      expect(gh.calls.some((call) => call.startsWith("run view 2 "))).toBe(false);
+      expect(gh.calls.filter((call) => call.includes("release-bundle"))).toEqual([
+        `run download 4 --repo StackAnvil/patches --name release-bundle --dir ${path.join(directory, "build")}`,
+      ]);
+    }),
+  { layer: platformLayer },
+);
+
+effectTest(
   "a release without a published run is skipped without a download",
   () =>
     Effect.gen(function* () {
