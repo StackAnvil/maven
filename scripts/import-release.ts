@@ -165,6 +165,7 @@ const ManifestSchema = Schema.Struct({
 const ReleaseRunSchema = Schema.Struct({
   databaseId: Schema.Int,
   headBranch: Schema.optional(Schema.String),
+  headSha: Schema.optional(Schema.String),
   number: Schema.optional(Schema.Int),
   createdAt: Schema.optional(Schema.String),
   updatedAt: Schema.optional(Schema.String),
@@ -567,6 +568,102 @@ const releaseJobs = Effect.fn("releaseJobs")(function* (id: number) {
   return result.jobs;
 });
 
+const downloadValidation = Effect.fn("downloadValidation")(function* (tag: string) {
+  const gh = yield* GitHubCli;
+  return yield* gh.run([
+    "release",
+    "download",
+    tag,
+    "--repo",
+    sourceRepository,
+    "--pattern",
+    "validation.json",
+    "--output",
+    "-",
+  ]);
+});
+
+const matchesValidation = Effect.fn("matchesValidation")(function* (
+  databaseId: number,
+  directory: string,
+  expected: string,
+) {
+  if (expected === "") return false;
+  const gh = yield* GitHubCli;
+  const { path } = yield* layout;
+  const dir = path.join(directory, `validation-${databaseId}`);
+  yield* gh.run([
+    "run",
+    "download",
+    String(databaseId),
+    "--repo",
+    sourceRepository,
+    "--name",
+    "release-validation",
+    "--dir",
+    dir,
+  ]);
+  const actual = yield* readText(path.join(dir, "release.json"));
+  return actual.trim() === expected;
+});
+
+const PublicationSchema = Schema.Struct({
+  targetCommitish: Schema.String,
+  isDraft: Schema.Boolean,
+  isPrerelease: Schema.Boolean,
+  assets: Schema.Array(Schema.Struct({ name: Schema.String })),
+});
+
+const passedReport = Schema.decodeUnknownOption(
+  Schema.fromJsonString(
+    Schema.Struct({
+      schema: Schema.Literal(1),
+      revision: Schema.String,
+      profile: Schema.Literal("release"),
+      dirty: Schema.Literal(false),
+      status: Schema.Literal("passed"),
+    }),
+  ),
+);
+
+// A maintainer can finish publishing the exact files after GitHub rejects the
+// workflow's release step. Require both the source revision and build report.
+const publishedAfterFailure = Effect.fn("publishedAfterFailure")(function* (
+  candidates: readonly ReleaseRun[],
+  tag: string,
+  directory: string,
+) {
+  if (candidates.length === 0) return Option.none();
+  const gh = yield* GitHubCli;
+  const output = yield* gh.run([
+    "release",
+    "view",
+    tag,
+    "--repo",
+    sourceRepository,
+    "--json",
+    "targetCommitish,isDraft,isPrerelease,assets",
+  ]);
+  const publication = yield* parseJson(PublicationSchema, output, "gh release view");
+  if (
+    publication.isDraft ||
+    publication.isPrerelease ||
+    !publication.assets.some((asset) => asset.name === "validation.json")
+  )
+    return Option.none();
+  const matching = candidates.filter((run) => run.headSha === publication.targetCommitish);
+  if (matching.length === 0) return Option.none();
+  const expected = yield* downloadValidation(tag);
+  const report = passedReport(expected);
+  if (Option.isNone(report) || report.value.revision !== publication.targetCommitish)
+    return Option.none();
+  for (const run of matching) {
+    if (yield* matchesValidation(run.databaseId, directory, expected))
+      return Option.some(run.databaseId);
+  }
+  return Option.none();
+});
+
 // A manual rebuild can run on main and check out a different tag. GitHub does
 // not expose its dispatch inputs in the run list. Compare the validation report
 // attached to the release with the small report from the candidate build.
@@ -594,21 +691,7 @@ const dispatchedRun = Effect.fn("dispatchedRun")(function* (
     if (Option.isSome(legacy)) return legacy;
   }
   if (publishedAt === undefined) return Option.none();
-  const gh = yield* GitHubCli;
-  const { path } = yield* layout;
-  const validation = yield* Effect.cached(
-    gh.run([
-      "release",
-      "download",
-      tag,
-      "--repo",
-      sourceRepository,
-      "--pattern",
-      "validation.json",
-      "--output",
-      "-",
-    ]),
-  );
+  const validation = yield* Effect.cached(downloadValidation(tag));
   for (const { databaseId, createdAt, updatedAt } of runs) {
     if (
       createdAt === undefined ||
@@ -620,20 +703,7 @@ const dispatchedRun = Effect.fn("dispatchedRun")(function* (
     const jobs = yield* releaseJobs(databaseId);
     if (!hasPublishedRelease(jobs)) continue;
     const expected = yield* validation;
-    const dir = path.join(directory, `validation-${databaseId}`);
-    yield* gh.run([
-      "run",
-      "download",
-      String(databaseId),
-      "--repo",
-      sourceRepository,
-      "--name",
-      "release-validation",
-      "--dir",
-      dir,
-    ]);
-    const actual = yield* readText(path.join(dir, "release.json"));
-    if (expected !== "" && actual.trim() === expected) return Option.some(databaseId);
+    if (yield* matchesValidation(databaseId, directory, expected)) return Option.some(databaseId);
   }
   return Option.none();
 });
@@ -656,12 +726,26 @@ export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* 
     "--limit",
     "10",
     "--json",
-    "databaseId,headBranch",
+    "databaseId,headBranch,headSha",
   ])).filter((entry) => entry.headBranch === tag);
-  const pushed = yield* findPublishedRun(runs, releaseJobs);
-  const runId = Option.isSome(pushed)
-    ? pushed
-    : yield* dispatchedRun(tag, directory ?? incoming, publishedAt);
+  const destination = directory ?? incoming;
+  const rejected: ReleaseRun[] = [];
+  let runId = Option.none<number>();
+  for (const run of runs) {
+    const jobs = yield* releaseJobs(run.databaseId);
+    if (hasPublishedRelease(jobs)) {
+      runId = Option.some(run.databaseId);
+      break;
+    }
+    if (
+      run.headSha !== undefined &&
+      jobs.some((job) => job.name === "build" && job.conclusion === "success") &&
+      jobs.some((job) => job.name === "publish" && job.conclusion === "failure")
+    )
+      rejected.push(run);
+  }
+  if (Option.isNone(runId)) runId = yield* dispatchedRun(tag, destination, publishedAt);
+  if (Option.isNone(runId)) runId = yield* publishedAfterFailure(rejected, tag, destination);
   if (Option.isNone(runId)) return false;
   yield* gh.run([
     "run",
@@ -672,7 +756,7 @@ export const downloadReleaseBuild = Effect.fn("downloadReleaseBuild")(function* 
     "--name",
     "release-bundle",
     "--dir",
-    path.join(directory ?? incoming, "build"),
+    path.join(destination, "build"),
   ]);
   return true;
 });

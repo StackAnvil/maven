@@ -244,6 +244,95 @@ effectTest(
   { layer: platformLayer },
 );
 
+for (const scenario of [
+  "matching publication",
+  "unrelated revision",
+  "wrong validation revision",
+  "different report",
+  "failed checks",
+  "dirty checkout",
+  "missing public report",
+  "draft",
+  "prerelease",
+  "cancelled build",
+  "wrong tag",
+] as const) {
+  effectTest(
+    `recovery after a failed publish step with ${scenario}`,
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const directory = yield* temporaryDirectory("published-later-");
+        const tag = "stack-v0.10.11";
+        const revision = "a".repeat(40);
+        const report = yield* toJson({
+          schema: 1,
+          revision: scenario === "wrong validation revision" ? "b".repeat(40) : revision,
+          dirty: scenario === "dirty checkout",
+          runId: "tag-build",
+          profile: "release",
+          status: scenario === "failed checks" ? "failed" : "passed",
+        });
+        const gh = fakeGitHub((args) => {
+          if (args.includes("push"))
+            return toJson([
+              {
+                databaseId: 11,
+                headBranch: scenario === "wrong tag" ? "stack-v0.10.10" : tag,
+                headSha: revision,
+              },
+            ]);
+          if (args.includes("workflow_dispatch")) return "[]";
+          if (args[0] === "run" && args[1] === "view")
+            return toJson({
+              jobs: [
+                {
+                  name: "build",
+                  conclusion: scenario === "cancelled build" ? "cancelled" : "success",
+                },
+                { name: "publish", conclusion: "failure" },
+              ],
+            });
+          if (args[0] === "release" && args[1] === "view" && args[2] === tag)
+            return toJson({
+              targetCommitish: scenario === "unrelated revision" ? "b".repeat(40) : revision,
+              isDraft: scenario === "draft",
+              isPrerelease: scenario === "prerelease",
+              assets: scenario === "missing public report" ? [] : [{ name: "validation.json" }],
+            });
+          if (args[0] === "release" && args[1] === "download" && args[2] === tag) return report;
+          if (args.includes("release-validation")) {
+            const dir = args.at(-1) ?? "";
+            return Effect.gen(function* () {
+              yield* fs.makeDirectory(dir);
+              yield* fs.writeFileString(
+                path.join(dir, "release.json"),
+                scenario === "different report" ? report.replace("tag-build", "other") : report,
+              );
+              return "";
+            });
+          }
+          if (args.includes("release-bundle")) return "";
+          return null;
+        });
+        const downloaded = yield* downloadReleaseBuild(tag, directory, "2026-12-27T07:24:43Z").pipe(
+          gh.provide,
+        );
+        const accepted = scenario === "matching publication";
+        expect(downloaded).toBe(accepted);
+        expect(gh.calls.filter((call) => call.includes("release-bundle"))).toEqual(
+          accepted
+            ? [
+                `run download 11 --repo StackAnvil/patches --name release-bundle --dir ${path.join(directory, "build")}`,
+              ]
+            : [],
+        );
+      }),
+    { layer: platformLayer },
+  );
+}
+
 effectTest(
   "a release without a published run is skipped without a download",
   () =>

@@ -24,6 +24,8 @@ ViaProxy and the Bedrock add-on depend on the [StackAnvil libdatachannel-java fo
 
 If a tag build fails, the importer checks for a successful manual rebuild. It matches the release's validation report to the build report before downloading the bundle. Early releases also support their original workflow run numbers.
 
+If the build succeeds but GitHub rejects the publish step, a maintainer can publish the files from that build. The importer requires a public release for the same tag and commit, a passing validation report from a clean checkout, and a matching report from the tag build. It still checks all four JARs against the build manifests.
+
 Scheduled imports warn about releases without a verified build and publication. The next import checks these releases again. Download errors and checksum mismatches still stop the import.
 
 To import one release, dispatch the publishing workflow with its `tag` input, or run `bun scripts/import-release.ts stack-v0.4.4`. Pushes deploy the committed Maven files. Scheduled and manual runs import new releases before deployment.
