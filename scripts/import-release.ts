@@ -31,7 +31,12 @@ const layout = Effect.gen(function* () {
     stateFile: path.join(root, "imported-releases.json"),
   };
 });
-const projects = ["viabedrock", "viafabricplus-bedrock", "cubeconverter", "viaproxy"] as const;
+export const projects = [
+  "viabedrock",
+  "viafabricplus-bedrock",
+  "cubeconverter",
+  "viaproxy",
+] as const;
 const sourceRepository = "StackAnvil/patches";
 const group = "io.github.stackanvil";
 const groupPath = "io/github/stackanvil";
@@ -157,10 +162,23 @@ export const GitHubCliLive = Layer.effect(
   }),
 );
 
+export const cubeModules = [
+  "molang",
+  "molang-modern",
+  "image-io",
+  "vv-pack-io",
+  "vv-json-ui",
+] as const;
 const ArtifactSchema = Schema.Struct({ file: Schema.String, sha256: Schema.String });
 const ManifestSchema = Schema.Struct({
   target: Schema.String,
   artifacts: Schema.Array(ArtifactSchema),
+  auxiliaryArtifacts: Schema.Struct({
+    name: Schema.Literals(cubeModules),
+    file: Schema.String,
+    sha256: Schema.String,
+    pomSha256: Schema.String,
+  }).pipe(Schema.Array, Schema.optionalKey),
 });
 const ReleaseRunSchema = Schema.Struct({
   databaseId: Schema.Int,
@@ -219,24 +237,58 @@ const exists = (path: string) => fileOperation("check", path, (fs) => fs.exists(
 const readManifest = (path: string) =>
   readText(path).pipe(Effect.flatMap((text) => parseJson(ManifestSchema, text, path)));
 
-/** Reads a project's build manifest and returns its single fully patched artifact. */
-const readProjectArtifact = Effect.fn("readProjectArtifact")(function* (
-  directory: string,
-  project: (typeof projects)[number],
-) {
+type Publication = {
+  artifact: Artifact;
+  artifactId: string;
+  pomSource: string;
+  pomSha256?: string;
+};
+
+/** Older builds have one JAR per project. New CubeConverter builds include its Maven libraries. */
+const readPublications = Effect.fn("readPublications")(function* (directory: string) {
   const { path } = yield* layout;
-  const manifest = yield* readManifest(path.join(directory, "build", project, "manifest.json"));
-  const [artifact] = manifest.artifacts;
-  if (manifest.target !== project || manifest.artifacts.length !== 1 || artifact === undefined) {
-    return yield* ReleaseImportError.make({
-      message: `Expected one fully patched artifact for ${project}`,
+  const publications: Publication[] = [];
+  for (const project of projects) {
+    const build = path.join(directory, "build", project);
+    const manifest = yield* readManifest(path.join(build, "manifest.json"));
+    const [artifact] = manifest.artifacts;
+    if (manifest.target !== project || manifest.artifacts.length !== 1 || artifact === undefined) {
+      return yield* ReleaseImportError.make({
+        message: `Expected one fully patched artifact for ${project}`,
+      });
+    }
+    publications.push({
+      artifact,
+      artifactId: `${project}-stackanvil`,
+      pomSource: path.join(build, "pom.xml"),
     });
+    for (const library of manifest.auxiliaryArtifacts ?? []) {
+      if (
+        project !== "cubeconverter" ||
+        !/^cubeconverter-[\w.+-]+\.jar$/u.test(artifact.file) ||
+        library.file !== artifact.file.replace(/^cubeconverter-/u, `${library.name}-`)
+      ) {
+        return yield* ReleaseImportError.make({
+          message: `Invalid CubeConverter library: ${library.file}`,
+        });
+      }
+      publications.push({
+        artifact: library,
+        artifactId: `cubeconverter-${library.name}-stackanvil`,
+        pomSource: path.join(build, "maven", library.file.replace(/\.jar$/u, ".pom")),
+        pomSha256: library.pomSha256,
+      });
+    }
   }
-  return artifact;
+  return publications;
 });
 
 const stackDependencies = new Map([
   ["org.oryxel.cube:cubeconverter", "cubeconverter-stackanvil"],
+  ["org.oryxel.cube:vv-json", "cubeconverter-stackanvil"],
+  ...cubeModules.map(
+    (name) => [`org.oryxel.cube:${name}`, `cubeconverter-${name}-stackanvil`] as const,
+  ),
   ["net.raphimc:ViaBedrock", "viabedrock-stackanvil"],
 ]);
 
@@ -339,23 +391,6 @@ export const importJar = Effect.fn("importJar")(function* (
   yield* write(pomFile, rewritePom(pom, artifactId, version));
   yield* writeChecksums(jarFile, jar);
   yield* writeChecksums(pomFile);
-});
-
-const importProject = Effect.fn("importProject")(function* (
-  tag: string,
-  project: (typeof projects)[number],
-) {
-  const { path, incoming } = yield* layout;
-  const artifact = yield* readProjectArtifact(incoming, project);
-  const version = tag.slice("stack-v".length);
-  yield* importJar(
-    path.join(incoming, "jars", artifact.file),
-    path.join(incoming, "build", project, "pom.xml"),
-    artifact,
-    `${project}-stackanvil`,
-    version,
-  );
-  yield* updateMetadata(`${project}-stackanvil`);
 });
 
 const ForkChecksumsSchema = Schema.Struct({ jarSha256: Schema.String, pomSha256: Schema.String });
@@ -775,11 +810,8 @@ const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (
   const gh = yield* GitHubCli;
   const jars = path.join(incoming, "jars");
   yield* makeDirectory(jars);
-  const patterns: string[] = [];
-  for (const project of projects) {
-    const artifact = yield* readProjectArtifact(incoming, project);
-    patterns.push("--pattern", artifact.file);
-  }
+  const publications = yield* readPublications(incoming);
+  const patterns = publications.flatMap(({ artifact }) => ["--pattern", artifact.file]);
   yield* gh.run([
     "release",
     "download",
@@ -791,9 +823,9 @@ const downloadReleaseInputs = Effect.fn("downloadReleaseInputs")(function* (
     jars,
   ]);
   const downloaded = yield* listJars(jars);
-  if (downloaded.length !== projects.length) {
+  if (downloaded.length !== publications.length) {
     return yield* ReleaseImportError.make({
-      message: `Expected ${projects.length} release JARs for ${tag}, found ${downloaded.length}`,
+      message: `Expected ${publications.length} release JARs for ${tag}, found ${downloaded.length}`,
     });
   }
   return true;
@@ -806,8 +838,8 @@ export const validateReleaseInputs = Effect.fn("validateReleaseInputs")(function
   const { path, incoming } = yield* layout;
   const directory = inputs ?? incoming;
   const expected = new Set<string>();
-  for (const project of projects) {
-    const artifact = yield* readProjectArtifact(directory, project);
+  const publications = yield* readPublications(directory);
+  for (const { artifact, pomSource, pomSha256 } of publications) {
     if (expected.has(artifact.file)) {
       return yield* ReleaseImportError.make({ message: `Duplicate release JAR: ${artifact.file}` });
     }
@@ -816,13 +848,31 @@ export const validateReleaseInputs = Effect.fn("validateReleaseInputs")(function
     if ((yield* checksum(bytes, Digest.sha256)) !== artifact.sha256) {
       return yield* ChecksumMismatchError.make({ file: artifact.file });
     }
-    yield* readBytes(path.join(directory, "build", project, "pom.xml"));
+    const pom = yield* readBytes(pomSource);
+    if (pomSha256 !== undefined && (yield* checksum(pom, Digest.sha256)) !== pomSha256) {
+      return yield* ChecksumMismatchError.make({ file: path.basename(pomSource) });
+    }
+    for (const [dependency] of new TextDecoder()
+      .decode(pom)
+      .matchAll(/<dependency>[\s\S]*?<\/dependency>/gu)) {
+      if (!dependency.includes("<groupId>org.oryxel.cube</groupId>")) continue;
+      const name = /<artifactId>([^<]+)<\/artifactId>/u.exec(dependency)?.[1];
+      const version = /<version>([^<]+)<\/version>/u.exec(dependency)?.[1];
+      const primary = name === "vv-json" || name === "cubeconverter";
+      const file = `${primary ? "cubeconverter" : name}-${version}.jar`;
+      if (!publications.some((item) => item.artifact.file === file)) {
+        return yield* ReleaseImportError.make({
+          message: `${artifact.file} requires missing CubeConverter library ${name}:${version}`,
+        });
+      }
+    }
   }
   const jars = yield* listJars(path.join(directory, "jars"));
   const unexpected = jars.find((file) => !expected.has(file));
   if (unexpected !== undefined) {
     return yield* ReleaseImportError.make({ message: `Unexpected release JAR: ${unexpected}` });
   }
+  return publications;
 });
 
 const ImportStateSchema = Schema.Array(Schema.String);
@@ -831,19 +881,8 @@ const encodeImportState = Schema.encodeEffect(
 );
 const RequestedTagSchema = Schema.UndefinedOr(Schema.String.check(Schema.isPattern(releaseTag)));
 
-/** Imports every new release, or only `requestedTag` when it is set. */
-export const importReleases = Effect.fn("importReleases")(function* (requestedTag?: string) {
-  const tagFilter = yield* Schema.decodeEffect(RequestedTagSchema)(requestedTag).pipe(
-    Effect.mapError(() =>
-      ReleaseImportError.make({ message: `Invalid release tag: ${requestedTag}` }),
-    ),
-  );
-  const { path, incoming, stateFile } = yield* layout;
-  let imported: string[] = [];
-  if (yield* exists(stateFile)) {
-    const state = yield* readText(stateFile);
-    imported = [...(yield* parseJson(ImportStateSchema, state, stateFile))];
-  }
+/** Stable public stack tags, oldest first. */
+export const listPublishedReleases = Effect.fn("listPublishedReleases")(function* () {
   const gh = yield* GitHubCli;
   const output = yield* gh.run([
     "release",
@@ -858,11 +897,29 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
     "tagName,isDraft,isPrerelease,publishedAt",
   ]);
   const releases = yield* parseJson(Schema.Array(ReleaseSchema), output, "gh release list");
+  return releases.filter(
+    (release) => !release.isDraft && !release.isPrerelease && releaseTag.test(release.tagName),
+  );
+});
+
+/** Imports every new release, or only `requestedTag` when it is set. */
+export const importReleases = Effect.fn("importReleases")(function* (requestedTag?: string) {
+  const tagFilter = yield* Schema.decodeEffect(RequestedTagSchema)(requestedTag).pipe(
+    Effect.mapError(() =>
+      ReleaseImportError.make({ message: `Invalid release tag: ${requestedTag}` }),
+    ),
+  );
+  const { path, incoming, stateFile } = yield* layout;
+  let imported: string[] = [];
+  if (yield* exists(stateFile)) {
+    const state = yield* readText(stateFile);
+    imported = [...(yield* parseJson(ImportStateSchema, state, stateFile))];
+  }
+  const releases = yield* listPublishedReleases();
   for (const release of releases) {
     const tag = release.tagName;
     if (tagFilter !== undefined && tagFilter !== "" && tag !== tagFilter) continue;
-    if (release.isDraft || release.isPrerelease || !releaseTag.test(tag) || imported.includes(tag))
-      continue;
+    if (imported.includes(tag)) continue;
     yield* remove(incoming);
     yield* makeDirectory(incoming);
     if (!(yield* downloadReleaseInputs(tag, release.publishedAt))) {
@@ -871,12 +928,22 @@ export const importReleases = Effect.fn("importReleases")(function* (requestedTa
       );
       continue;
     }
-    yield* validateReleaseInputs();
+    const publications = yield* validateReleaseInputs();
     yield* importForkDependencies(
       tag,
-      projects.map((project) => path.join(incoming, "build", project, "pom.xml")),
+      publications.map((item) => item.pomSource),
     );
-    for (const project of projects) yield* importProject(tag, project);
+    const version = tag.slice("stack-v".length);
+    for (const { artifact, artifactId, pomSource } of publications) {
+      yield* importJar(
+        path.join(incoming, "jars", artifact.file),
+        pomSource,
+        artifact,
+        artifactId,
+        version,
+      );
+      yield* updateMetadata(artifactId);
+    }
     imported.push(tag);
     const encodedState = yield* encodeImportState(imported);
     yield* write(stateFile, `${encodedState}\n`);

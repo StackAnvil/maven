@@ -534,6 +534,116 @@ effectTest(
   { layer: platformLayer },
 );
 
+const cubeVersion = "2.9.6-StackAnvil.0.10.11";
+
+function cubeCoordinate(id: string, version = cubeVersion) {
+  return `<groupId>org.oryxel.cube</groupId><artifactId>${id}</artifactId><version>${version}</version>`;
+}
+
+test("adapter and library dependencies follow the consumer release", () => {
+  const dependencies = [
+    "vv-json",
+    "molang",
+    "molang-modern",
+    "image-io",
+    "vv-pack-io",
+    "vv-json-ui",
+  ]
+    .map((name) => `<dependency>${cubeCoordinate(name)}</dependency>`)
+    .join("");
+  const pom = rewritePom(
+    `<project>${cubeCoordinate("example")}<dependencies>${dependencies}</dependencies></project>`,
+    "viabedrock-stackanvil",
+    "0.10.11",
+  );
+  expect(pom).not.toContain("org.oryxel.cube");
+  expect(pom).toContain(
+    "<artifactId>cubeconverter-stackanvil</artifactId><version>0.10.11</version>",
+  );
+  expect(pom).toContain(
+    "<artifactId>cubeconverter-vv-json-ui-stackanvil</artifactId><version>0.10.11</version>",
+  );
+  expect(pom).not.toContain("-StackAnvil.");
+});
+
+effectTest(
+  "CubeConverter dependencies require the released module JAR and its matching POM",
+  () =>
+    Effect.gen(function* () {
+      const { join } = yield* Path.Path;
+      const directory = yield* temporaryDirectory("stackanvil-cube-");
+      const jars = join(directory, "jars");
+      yield* makeDirectory(jars);
+      const adapter = join(directory, "build", "cubeconverter");
+      const manifestFile = join(adapter, "manifest.json");
+      const dependency = join(directory, "build", "viabedrock", "pom.xml");
+      const artifact = Effect.fnUntraced(function* (name: string) {
+        const file = `${name}-${cubeVersion}.jar`;
+        const bytes = Buffer.from(name);
+        yield* write(join(jars, file), bytes);
+        return { file, sha256: yield* hex(Digest.sha256, bytes) };
+      });
+      for (const project of ["viabedrock", "viafabricplus-bedrock", "cubeconverter", "viaproxy"]) {
+        const built = join(directory, "build", project);
+        yield* makeDirectory(built);
+        yield* write(join(built, "pom.xml"), "<project/>");
+        const primary = yield* artifact(project);
+        const manifest = yield* toJson({ target: project, artifacts: [primary] });
+        yield* write(join(built, "manifest.json"), manifest);
+      }
+      const requires = (name: string, version = cubeVersion) =>
+        write(
+          dependency,
+          `<project><dependencies><dependency>${cubeCoordinate(name, version)}</dependency></dependencies></project>`,
+        );
+      yield* requires("molang");
+      const missing = yield* Effect.flip(validateReleaseInputs(directory));
+      expect(missing.message).toContain("molang");
+
+      const library = yield* artifact("molang");
+      const pom = `<project>${cubeCoordinate("molang")}</project>`;
+      yield* makeDirectory(join(adapter, "maven"));
+      const pomFile = join(adapter, "maven", `molang-${cubeVersion}.pom`);
+      yield* write(pomFile, pom);
+      const module = {
+        name: "molang",
+        ...library,
+        pomSha256: yield* hex(Digest.sha256, Buffer.from(pom)),
+      };
+      const primary = yield* artifact("cubeconverter");
+      const save = Effect.fnUntraced(function* (auxiliaryArtifacts: readonly (typeof module)[]) {
+        const manifest = yield* toJson({
+          target: "cubeconverter",
+          artifacts: [primary],
+          auxiliaryArtifacts,
+        });
+        yield* write(manifestFile, manifest);
+      });
+      yield* save([module]);
+      yield* validateReleaseInputs(directory);
+      yield* requires("vv-json");
+      yield* validateReleaseInputs(directory);
+      yield* requires("molang", "2.9.6-StackAnvil.0.10.10");
+      expect((yield* Effect.flip(validateReleaseInputs(directory))).message).toContain("0.10.10");
+      yield* requires("molang");
+      yield* save([module, module]);
+      expect((yield* Effect.flip(validateReleaseInputs(directory))).message).toContain("Duplicate");
+      yield* save([{ ...module, file: "molang-2.9.6-StackAnvil.0.10.10.jar" }]);
+      expect((yield* Effect.flip(validateReleaseInputs(directory))).message).toContain("0.10.10");
+      yield* save([module]);
+      yield* write(pomFile, "different");
+      expect((yield* Effect.flip(validateReleaseInputs(directory))).message).toContain(
+        "SHA-256 mismatch",
+      );
+      yield* write(pomFile, pom);
+      yield* write(join(jars, library.file), "different");
+      expect((yield* Effect.flip(validateReleaseInputs(directory))).message).toContain(
+        "SHA-256 mismatch",
+      );
+    }),
+  { layer: platformLayer },
+);
+
 const forkVersion = "0.24.6.0-stackanvil.2";
 
 function forkDependency(artifactId: string, version: string): string {

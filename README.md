@@ -2,19 +2,45 @@
 
 This repository stores the fully patched artifacts from [StackAnvil releases](https://github.com/StackAnvil/patches/releases). GitHub Pages serves the Maven layout at `https://stackanvil-maven.pistonmaster.net/`.
 
-Add the repository to Gradle:
+## Use ViaBedrock in Gradle
+
+Add the following to a Java project's `build.gradle.kts`. Use the same
+StackAnvil version for all patched dependencies.
 
 ```kotlin
+val stackVersion = "0.10.11"
+
 repositories {
-    maven("https://stackanvil-maven.pistonmaster.net/")
+    mavenCentral()
+    maven("https://stackanvil-maven.pistonmaster.net/") {
+        content {
+            includeGroup("io.github.stackanvil")
+            includeGroup("org.oryxel.cube")
+        }
+    }
+    maven("https://repo.viaversion.com/") {
+        content {
+            includeGroup("com.viaversion")
+            includeGroup("com.viaversion.mcstructs")
+        }
+    }
+    maven("https://libraries.minecraft.net/") {
+        content { includeGroup("com.mojang") }
+    }
 }
 
 dependencies {
-    implementation("io.github.stackanvil:viabedrock-stackanvil:<release-version>")
+    implementation("io.github.stackanvil:viabedrock-stackanvil:$stackVersion")
+    implementation("io.github.stackanvil:cubeconverter-stackanvil:$stackVersion")
 }
 ```
 
-The other current artifact IDs are `viafabricplus-bedrock-stackanvil`, `cubeconverter-stackanvil`, and `viaproxy-stackanvil`. The Maven version is the StackAnvil release version without the `stack-v` tag prefix. Published versions remain immutable. For a current version, check [StackAnvil releases](https://github.com/StackAnvil/patches/releases).
+Declare the adapter directly if you use releases 0.10.0 through 0.10.6.
+Their ViaBedrock POMs exclude transitive dependencies, so Gradle can
+resolve the dependency graph without adding the adapter to your classpath.
+Newer ViaBedrock versions include it automatically.
+
+The other current artifact IDs are `viafabricplus-bedrock-stackanvil` and `viaproxy-stackanvil`. The Maven version is the StackAnvil release version without the `stack-v` tag prefix. Published versions remain immutable. For a current version, check [StackAnvil releases](https://github.com/StackAnvil/patches/releases).
 
 ## CubeConverter dependencies
 
@@ -27,10 +53,9 @@ filter this repository by group.
 
 Older POMs sometimes ask for `1.3-StackAnvil`. That name refers to different
 builds across releases. Use the adapter for your chosen StackAnvil version.
-For example, in a Gradle project that uses 0.9.8, add the following rule.
+For example, to use 0.9.8, set `stackVersion` above to `"0.9.8"` and add this rule.
 
 ```kotlin
-val stackVersion = "0.9.8"
 configurations.configureEach {
     resolutionStrategy.dependencySubstitution {
         substitute(module("org.oryxel.cube:vv-json:1.3-StackAnvil"))
@@ -46,7 +71,9 @@ release version as the other StackAnvil libraries.
 
 ## Import and publish releases
 
-The import workflow downloads the four patched JARs and the matching release build artifact. It checks each JAR against its SHA-256 manifest and rewrites dependencies between StackAnvil projects. It leaves the ViaFabricPlus dependency on its [upstream Maven coordinate](https://repo.viaversion.com/com/viaversion/viafabricplus/). The importer does not publish upstream-only or north-star PR builds.
+The import workflow downloads the four patched JARs, any supporting libraries in the CubeConverter manifest and the matching release bundle. It checks every JAR and each supporting POM against its SHA-256 digest. If a POM needs a library that is missing or comes from a different build, the import fails.
+
+The importer rewrites StackAnvil dependencies to use the same release version. It maps `vv-json` to `cubeconverter-stackanvil` and the supporting libraries to `cubeconverter-<name>-stackanvil`. It leaves the ViaFabricPlus dependency on its [upstream Maven coordinate](https://repo.viaversion.com/com/viaversion/viafabricplus/). The importer does not publish upstream-only or north-star PR builds.
 
 New releases store POMs, checksums, and JAR download URLs in Git. The download Worker redirects Maven JAR requests to the verified GitHub release assets. This avoids GitHub's 100 MiB file limit. Existing JARs remain available through GitHub Pages. Maven coordinates and repository URLs stay the same.
 
@@ -54,9 +81,11 @@ ViaProxy and the Bedrock add-on depend on the [StackAnvil libdatachannel-java fo
 
 If a tag build fails, the importer checks for a successful manual rebuild. It matches the release's validation report to the build report before downloading the bundle. Early releases also support their original workflow run numbers.
 
-If the build succeeds but GitHub rejects the publish step, a maintainer can publish the files from that build. The importer requires a public release for the same tag and commit, a passing validation report from a clean checkout, and a matching report from the tag build. It still checks all four JARs against the build manifests.
+If the build succeeds but GitHub rejects the publish step, a maintainer can publish the files from that build. The importer requires a public release for the same tag and commit, a passing validation report from a clean checkout, and a matching report from the tag build. It still checks every JAR against the build manifests.
 
-Scheduled imports warn about releases without a verified build and publication. The next import checks these releases again. Download errors and checksum mismatches still stop the import.
+Scheduled imports retry unverified releases. Download errors and checksum mismatches stop the import. The hourly workflow checks the four public Maven indexes after publishing, even if the import had no changes. It allows one hour for a new release to appear. It also checks the latest release and those from the last day. This includes the POMs and JARs for the supporting libraries in each ViaBedrock POM. A missing version fails the check even if a newer one is available.
+
+Run `bun scripts/check-publication.ts` to repeat the public checks. The index check skips ViaProxy for 0.1.0 through 0.1.4, before those releases included it. It also skips [0.3.56](https://github.com/StackAnvil/patches/actions/runs/40081405583). Its build was cancelled and no verified bundle matches the public release. The importer continues to check for a matching build.
 
 To import one release, dispatch the publishing workflow with its `tag` input, or run `bun scripts/import-release.ts stack-v0.4.4`. Pushes deploy the committed Maven files. Scheduled and manual runs import new releases before deployment.
 
