@@ -198,7 +198,7 @@ effectTest(
 );
 
 effectTest(
-  "a failed tag push falls back only to a manual build with the same validation report",
+  "a failed tag push skips missing and expired reports before matching a manual build",
   () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -211,11 +211,20 @@ effectTest(
         if (args.includes("workflow_dispatch"))
           return toJson([
             { ...during, databaseId: 2, updatedAt: "2026-12-26T21:39:00Z" },
+            { ...during, databaseId: 5 },
+            { ...during, databaseId: 6 },
             { ...during, databaseId: 3 },
             { ...during, databaseId: 4 },
           ]);
         if (args[1] === "view") return toJson({ jobs: args[2] === "1" ? cancelled : published });
         if (args[0] === "release" && args[2] === "stack-v0.10.9") return report;
+        if (args[0] === "api")
+          return toJson({
+            artifacts:
+              args[1]?.includes("/5/") === true
+                ? []
+                : [{ name: "release-validation", expired: args[1]?.includes("/6/") === true }],
+          });
         if (args.includes("release-validation")) {
           const dir = args.at(-1) ?? "";
           return Effect.gen(function* () {
@@ -238,6 +247,7 @@ effectTest(
       expect(downloaded).toBe(true);
       expect(gh.calls.filter((call) => call.startsWith("release download "))).toHaveLength(1);
       expect(gh.calls.some((call) => call.startsWith("run view 2 "))).toBe(false);
+      expect(gh.calls.filter((call) => /^run download [56] /u.test(call))).toEqual([]);
       expect(gh.calls.filter((call) => call.includes("release-bundle"))).toEqual([
         `run download 4 --repo StackAnvil/patches --name release-bundle --dir ${path.join(directory, "build")}`,
       ]);
@@ -303,6 +313,8 @@ for (const scenario of [
               assets: scenario === "missing public report" ? [] : [{ name: "validation.json" }],
             });
           if (args[0] === "release" && args[1] === "download" && args[2] === tag) return report;
+          if (args[0] === "api")
+            return toJson({ artifacts: [{ name: "release-validation", expired: false }] });
           if (args.includes("release-validation")) {
             const dir = args.at(-1) ?? "";
             return Effect.gen(function* () {

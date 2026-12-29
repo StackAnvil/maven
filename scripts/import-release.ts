@@ -625,6 +625,19 @@ const matchesValidation = Effect.fn("matchesValidation")(function* (
 ) {
   if (expected === "") return false;
   const gh = yield* GitHubCli;
+  // Historical runs can outlive their Actions artifacts. They cannot prove a
+  // match, but should not prevent a newer candidate from being checked.
+  const endpoint = `repos/${sourceRepository}/actions/runs/${databaseId}/artifacts?name=release-validation`;
+  const metadata = yield* gh.run(["api", endpoint]);
+  const { artifacts } = yield* parseJson(
+    Schema.Struct({
+      artifacts: Schema.Array(Schema.Struct({ name: Schema.String, expired: Schema.Boolean })),
+    }),
+    metadata,
+    "gh api release-validation artifacts",
+  );
+  if (!artifacts.some((artifact) => artifact.name === "release-validation" && !artifact.expired))
+    return false;
   const { path } = yield* layout;
   const dir = path.join(directory, `validation-${databaseId}`);
   yield* gh.run([
