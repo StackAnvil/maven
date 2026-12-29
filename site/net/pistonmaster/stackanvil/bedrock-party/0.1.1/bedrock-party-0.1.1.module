@@ -1,0 +1,112 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-party",
+    "version": "0.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-social",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-party-0.1.1.jar",
+          "url": "bedrock-party-0.1.1.jar",
+          "size": 36253,
+          "sha512": "d40d5605e75048a7bd62563ac6dce28537e397ca47c6798b01b3252e0c7f84df59bbf8827a596b9ceecc748c385e4f2e251ae56fd4f3f5e92752d75cb975723a",
+          "sha256": "ab05accb3e1ef1bba55e546d0092b2a53e9a1aa01ca477708a99eff5a9575900",
+          "sha1": "1638e60bd7070115ae86eda27c41665cf04b9e73",
+          "md5": "0ecd5ec225530b53381bdf8515918ec4"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-social",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-party-0.1.1.jar",
+          "url": "bedrock-party-0.1.1.jar",
+          "size": 36253,
+          "sha512": "d40d5605e75048a7bd62563ac6dce28537e397ca47c6798b01b3252e0c7f84df59bbf8827a596b9ceecc748c385e4f2e251ae56fd4f3f5e92752d75cb975723a",
+          "sha256": "ab05accb3e1ef1bba55e546d0092b2a53e9a1aa01ca477708a99eff5a9575900",
+          "sha1": "1638e60bd7070115ae86eda27c41665cf04b9e73",
+          "md5": "0ecd5ec225530b53381bdf8515918ec4"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-party-0.1.1-sources.jar",
+          "url": "bedrock-party-0.1.1-sources.jar",
+          "size": 10366,
+          "sha512": "a95ba6b10f731589d11ee2b350eb9e20fd26236a8e015fb70736dbb4f7b110e96b0e6e8d30f63402555947c8cfd32d3ed3e4587cb938336d260b6aeee88f7181",
+          "sha256": "3b58ce6ed3d5a8b497b9d9c763ec1625fceea706776c3cba40274a0ca46f30a0",
+          "sha1": "cecaf0b288c19bf2406ca4248906b3bace221479",
+          "md5": "f776fff0934c0d93fa7084fc5da0c251"
+        }
+      ]
+    }
+  ]
+}

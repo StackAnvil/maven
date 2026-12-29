@@ -56,6 +56,8 @@ jobs:
           artifacts=$(gh api "repos/$repo/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.expired == false) | .name')
           grep -Fxq 'library-releases' <<< "$artifacts" || exit 0
           gh run download "$id" --repo "$repo" --name library-releases --dir "$RUNNER_TEMP/versions"
+          revision=$(jq -er '.head_sha' <<< "$run")
+          grep -Fxq "sourceRevision=$revision" "$RUNNER_TEMP/versions/releases.properties"
           libraries=$(bun scripts/import-library.ts --list)
           while IFS= read -r library; do
             grep -Fxq "$library-maven" <<< "$artifacts" || continue
@@ -66,6 +68,7 @@ jobs:
             coordinate="$module/$version"
             if [[ -d "site/net/pistonmaster/stackanvil/$coordinate" ]]; then continue; fi
             gh run download "$id" --repo "$repo" --name "$library-maven" --dir "$RUNNER_TEMP/$library"
+            grep -Fxq "$revision" "$RUNNER_TEMP/$library/source-revision"
             bun scripts/import-library.ts "$library" "$RUNNER_TEMP/$library" "$version"
           done <<< "$libraries"
       - name: Commit Maven files
@@ -81,6 +84,15 @@ jobs:
             git push
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Expand the stable library catalog and Java API
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        run: |
+          bom=site/net/pistonmaster/stackanvil/bedrock-bom
+          version=$(sed -n 's|.*<release>\(.*\)</release>.*|\1|p' "$bom/maven-metadata.xml")
+          archive="$bom/$version/bedrock-bom-$version-javadoc.jar"
+          sha256sum "$archive" | cut -d' ' -f1 | tr -d '\n' | cmp - "$archive.sha256"
+          unzip -q "$archive" -d site/libraries
+          test -f site/libraries/api/index.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
         with:

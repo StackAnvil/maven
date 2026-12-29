@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-creative",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-creative-0.1.0.jar",
+          "url": "bedrock-creative-0.1.0.jar",
+          "size": 16565,
+          "sha512": "79fbf569c1003462f72cdc90f4eed0c53435093a359ec8b5e7906d6fe6eec73ef722dd06b0ff7ffc893380e357f0b0eb9f419f4fa0b2f5a3bcc2f04c526c84ea",
+          "sha256": "9b6ddbf835b295e66ca617e3fd2cb3b293a7e56c260b04248d4b0af4ff50916d",
+          "sha1": "36217272e238391daa94ef0aaae564a0562f8413",
+          "md5": "e8a0a91853ce6efd67b629dce75add73"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-creative-0.1.0.jar",
+          "url": "bedrock-creative-0.1.0.jar",
+          "size": 16565,
+          "sha512": "79fbf569c1003462f72cdc90f4eed0c53435093a359ec8b5e7906d6fe6eec73ef722dd06b0ff7ffc893380e357f0b0eb9f419f4fa0b2f5a3bcc2f04c526c84ea",
+          "sha256": "9b6ddbf835b295e66ca617e3fd2cb3b293a7e56c260b04248d4b0af4ff50916d",
+          "sha1": "36217272e238391daa94ef0aaae564a0562f8413",
+          "md5": "e8a0a91853ce6efd67b629dce75add73"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-creative-0.1.0-sources.jar",
+          "url": "bedrock-creative-0.1.0-sources.jar",
+          "size": 2049,
+          "sha512": "b419957d33a46304656e9f36706c76dc6be43229891c1989337b3bfcf55e145c7499af5f7cf69e975ced341aedcb3bfceef39cbcd3d72c7687405fb43e7c845c",
+          "sha256": "0615424f8dafa5cb96decd71e15ab1762c9acb20e81aefdb6c667d2dffff2eb9",
+          "sha1": "1f0906b82595b577c968b6baf154eb6025bc5c4d",
+          "md5": "6207ba66475dd81c2174d21aeb3dbba2"
+        }
+      ]
+    }
+  ]
+}

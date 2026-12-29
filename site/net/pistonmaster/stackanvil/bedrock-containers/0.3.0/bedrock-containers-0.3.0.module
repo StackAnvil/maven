@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-containers",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-cooking",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-containers-0.3.0.jar",
+          "url": "bedrock-containers-0.3.0.jar",
+          "size": 21617,
+          "sha512": "e9c93e09747c12ae36e8d1ac4f5b1d49c6b48d2cf82829dd7b5897249c038fac2adb8b8853b04402ce937156eb0792d0ef82fe2b510bb8fcab860f6ac953e506",
+          "sha256": "eddd0f4f9e2cfb4621e1d117a8923207eb218ac06eff016d5571a5579e2dcf71",
+          "sha1": "58042882d5307e520b5ef451dee2279de299381d",
+          "md5": "e3cdcfb06dda0a6cde7f56b9fba5145e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-cooking",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-containers-0.3.0.jar",
+          "url": "bedrock-containers-0.3.0.jar",
+          "size": 21617,
+          "sha512": "e9c93e09747c12ae36e8d1ac4f5b1d49c6b48d2cf82829dd7b5897249c038fac2adb8b8853b04402ce937156eb0792d0ef82fe2b510bb8fcab860f6ac953e506",
+          "sha256": "eddd0f4f9e2cfb4621e1d117a8923207eb218ac06eff016d5571a5579e2dcf71",
+          "sha1": "58042882d5307e520b5ef451dee2279de299381d",
+          "md5": "e3cdcfb06dda0a6cde7f56b9fba5145e"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-containers-0.3.0-sources.jar",
+          "url": "bedrock-containers-0.3.0-sources.jar",
+          "size": 6427,
+          "sha512": "9667b398737a987f4868145974167448f669d32b4b80a035837f54068ee47228f8ee0b8d3c343c5bb14d027df140a8b68b238f9c82d4970d3233fa0df3839b88",
+          "sha256": "3aa7a79de835a7dbe8f4ab2da54a21b7144624c4d17b8b69cdf72071b053c670",
+          "sha1": "622cc23b14c20e90a8554f1ae65cbd89df1fdf17",
+          "md5": "e21477a5735843be6c9be451a9877cae"
+        }
+      ]
+    }
+  ]
+}

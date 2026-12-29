@@ -1,0 +1,112 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "json-ui",
+    "version": "0.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-0.6.0.jar",
+          "url": "json-ui-0.6.0.jar",
+          "size": 232351,
+          "sha512": "af44a933a2fa5520a1718ba309f579df1c9dc75f1c200f5541a77ead9e7bb696290f50e1d2905da351d2a2f6c4169306d09829cf50fa9c25d25fab2aa1f13ab5",
+          "sha256": "f84c24e4c975c9080e949642b53c6b5fe997e0597c163c30f208db1a5687de86",
+          "sha1": "89aa1e8ba95ed324c69bd37e725defb5c9168864",
+          "md5": "7150e1e1e639d9858dc626c94fac66e3"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-0.6.0.jar",
+          "url": "json-ui-0.6.0.jar",
+          "size": 232351,
+          "sha512": "af44a933a2fa5520a1718ba309f579df1c9dc75f1c200f5541a77ead9e7bb696290f50e1d2905da351d2a2f6c4169306d09829cf50fa9c25d25fab2aa1f13ab5",
+          "sha256": "f84c24e4c975c9080e949642b53c6b5fe997e0597c163c30f208db1a5687de86",
+          "sha1": "89aa1e8ba95ed324c69bd37e725defb5c9168864",
+          "md5": "7150e1e1e639d9858dc626c94fac66e3"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "json-ui-0.6.0-sources.jar",
+          "url": "json-ui-0.6.0-sources.jar",
+          "size": 90098,
+          "sha512": "cb48a827a4d5ecbcc9bddc3d1c9578df8b90e133c9f8eeec87b80908582d72a1256ccef516a23f18375f4a33a8f16c6c2e65a98e4717d959112d6ab407034195",
+          "sha256": "d6831ad95f97430329d9538ccc7d8bd3970ab63c7fa2108513f10371b8144d48",
+          "sha1": "a0a973ce2001c450432ca8590d597dfcd5567d5d",
+          "md5": "ac9a5fb184d81f589bfa5b56f42b6014"
+        }
+      ]
+    }
+  ]
+}
