@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "oreui-native",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "oreui-native-0.1.0.jar",
+          "url": "oreui-native-0.1.0.jar",
+          "size": 3839886,
+          "sha512": "5e45b0109250007cee97083f14fba1c3eba7bfefea13e83165a68ce9b0a953cf04d746d2acf207dcd4d30a704d9c9d7bd0b1f6f04880e517650de11b2757ed97",
+          "sha256": "3826c454d2c599089be3f46ad5fd402d726d14e50d9c83d50043eb9d58852c1e",
+          "sha1": "4ae898a1283fea67b890021696261176b6d14686",
+          "md5": "2c8a60e0d46461dc9ff01394b0b4b1a2"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oreui-native-0.1.0.jar",
+          "url": "oreui-native-0.1.0.jar",
+          "size": 3839886,
+          "sha512": "5e45b0109250007cee97083f14fba1c3eba7bfefea13e83165a68ce9b0a953cf04d746d2acf207dcd4d30a704d9c9d7bd0b1f6f04880e517650de11b2757ed97",
+          "sha256": "3826c454d2c599089be3f46ad5fd402d726d14e50d9c83d50043eb9d58852c1e",
+          "sha1": "4ae898a1283fea67b890021696261176b6d14686",
+          "md5": "2c8a60e0d46461dc9ff01394b0b4b1a2"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oreui-native-0.1.0-sources.jar",
+          "url": "oreui-native-0.1.0-sources.jar",
+          "size": 8226,
+          "sha512": "45f70118003eb5e2bc4e0f5198eec597b4ce5f92d3459ca72cb98854c06842ff2b2d6a91640dce433ab7aec255c32d009c5c5f29ee3b24116904376bcee63539",
+          "sha256": "a30ca1316883feb4ed1d183929682a1b5c81948472b9f6ee8f683e03c676f528",
+          "sha1": "6de0c0dafd095fdc9d1a621754e0f034fc165290",
+          "md5": "d2591a796e0ac95da323c5887c197d67"
+        }
+      ]
+    }
+  ]
+}

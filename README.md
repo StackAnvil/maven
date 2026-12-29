@@ -96,3 +96,13 @@ Earlier `viafabricplus-stackanvil` and `viafabricplus-api-stackanvil` versions r
 GitHub retains the build artifact for 90 days. The scheduled importer must process a release before that period ends.
 
 StackAnvil is independent of the upstream projects. Keep upstream copyright and license notices when using these artifacts.
+
+## OreUI
+
+[OreUI](https://github.com/StackAnvil/oreui) has its own version numbers.
+Allow the group `net.pistonmaster.stackanvil` in your repository filter.
+Version `0.1.0` provides `oreui-core`, `oreui-minecraft` for Minecraft 26.4.1
+and `oreui-native` for the six supported desktop platforms.
+These small JARs come from the library's Gradle Maven publication and are
+served directly by Pages. The native JAR contains the verified shaping
+engines from StackAnvil 0.10.14.

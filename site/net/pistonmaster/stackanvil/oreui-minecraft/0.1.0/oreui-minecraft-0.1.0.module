@@ -1,0 +1,105 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "oreui-minecraft",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "oreui-minecraft-0.1.0.jar",
+          "url": "oreui-minecraft-0.1.0.jar",
+          "size": 40436,
+          "sha512": "270ebbdfbebcdfc7b158b5666ce5aa796e6e4f64d688f396b1c578394c6ce7f6a0c4bcb1e41c7dacae0b7b43addccc106976e0ca0d0ba79b8e28d41ec8512236",
+          "sha256": "f8a8d850b60ff30a9973f699a394ad8a78426cd334f145eb3f0c0d7a5dd5a1b4",
+          "sha1": "6ac16e60e29269c45f22b0ff7c54f72f52218c10",
+          "md5": "de97995a9dbc6dd33299f5b1798fdd7c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.20.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "oreui-minecraft-0.1.0.jar",
+          "url": "oreui-minecraft-0.1.0.jar",
+          "size": 40436,
+          "sha512": "270ebbdfbebcdfc7b158b5666ce5aa796e6e4f64d688f396b1c578394c6ce7f6a0c4bcb1e41c7dacae0b7b43addccc106976e0ca0d0ba79b8e28d41ec8512236",
+          "sha256": "f8a8d850b60ff30a9973f699a394ad8a78426cd334f145eb3f0c0d7a5dd5a1b4",
+          "sha1": "6ac16e60e29269c45f22b0ff7c54f72f52218c10",
+          "md5": "de97995a9dbc6dd33299f5b1798fdd7c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oreui-minecraft-0.1.0-sources.jar",
+          "url": "oreui-minecraft-0.1.0-sources.jar",
+          "size": 13984,
+          "sha512": "78b0f6b5af77b2eeb837046e3e7d67fb65678172dfc44a3cb9072888c36a4afa494642b43e6b3d5028b619ab33347fb6fa0bef42c7479aaf351ec80799b45fae",
+          "sha256": "8dd257873c164b486cd644d2416c0976500efa05ef2cfb1b2d5885587a830357",
+          "sha1": "f5d58bc181208127e5c1dbc89d6108fd5864f740",
+          "md5": "306fd9ec30919a7174b8606e2be52822"
+        }
+      ]
+    }
+  ]
+}
