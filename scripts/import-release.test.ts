@@ -15,6 +15,7 @@ import {
   hasPublishedRelease,
   importForkDependencies,
   importJar,
+  importOreUi,
   platformLayer,
   rewritePom,
   runCommand,
@@ -778,6 +779,29 @@ effectTest(
       expect(unpinned.message).toBe(
         `stack-v0.7.2 depends on dev.opencollab:libdatachannel-java-arch-detect:${forkVersion}, which libdatachannel.json does not pin`,
       );
+    }),
+  { layer: platformLayer },
+);
+
+effectTest(
+  "a damaged OreUI publication leaves every module unpublished",
+  () =>
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const fs = yield* FileSystem.FileSystem;
+      const source = yield* temporaryDirectory("oreui-source-");
+      const site = yield* temporaryDirectory("oreui-site-");
+      const tree = "a".repeat(40);
+      const version = `0.1.1-dev.${tree}`;
+      const directory = path.join(source, "oreui-core", version);
+      yield* fs.makeDirectory(directory, { recursive: true });
+      const jar = path.join(directory, `oreui-core-${version}.jar`);
+      yield* write(jar, "changed");
+      yield* write(`${jar}.sha256`, "0".repeat(64));
+      const error = yield* Effect.flip(importOreUi(source, tree, site));
+      expect(error).toBeInstanceOf(ChecksumMismatchError);
+      const entries = yield* list(site);
+      expect(entries).toEqual([]);
     }),
   { layer: platformLayer },
 );

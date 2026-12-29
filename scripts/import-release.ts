@@ -978,3 +978,39 @@ if (import.meta.main) {
     { disableErrorReporting: true },
   );
 }
+
+/** Only copy the three expected publications. Stable Maven metadata stays unchanged. */
+export const importOreUi = Effect.fn("importOreUi")(function* (
+  source: string,
+  tree: string,
+  repository?: string,
+) {
+  if (!/^[0-9a-f]{40}$/u.test(tree))
+    return yield* ReleaseImportError.make({ message: "Invalid OreUI tree ID" });
+  const { path, site } = yield* layout;
+  const version = `0.1.1-dev.${tree}`;
+  const files = new Map<string, Uint8Array>();
+  for (const module of ["oreui-core", "oreui-minecraft", "oreui-native"]) {
+    const destination = path.join(
+      repository ?? site,
+      "net/pistonmaster/stackanvil",
+      module,
+      version,
+    );
+    if (yield* exists(destination))
+      return yield* ReleaseImportError.make({ message: `Already published ${module} ${version}` });
+    for (const suffix of [".jar", "-sources.jar", ".pom", ".module"]) {
+      const file = `${module}-${version}${suffix}`;
+      const input = path.join(source, module, version, file);
+      const bytes = yield* readBytes(input);
+      if ((yield* checksum(bytes, Digest.sha256)) !== (yield* readText(`${input}.sha256`)).trim())
+        return yield* ChecksumMismatchError.make({ file });
+      files.set(path.join(destination, file), bytes);
+    }
+  }
+  for (const [file, bytes] of files) {
+    yield* makeDirectory(path.dirname(file));
+    yield* write(file, bytes);
+    yield* writeChecksums(file, bytes);
+  }
+});
