@@ -792,17 +792,39 @@ effectTest(
       const fs = yield* FileSystem.FileSystem;
       const source = yield* temporaryDirectory("oreui-source-");
       const site = yield* temporaryDirectory("oreui-site-");
-      const tree = "a".repeat(40);
+      const tree = "a".repeat(64);
       const version = `0.1.1-dev.${tree}`;
       const directory = path.join(source, "oreui-core", version);
       yield* fs.makeDirectory(directory, { recursive: true });
       const jar = path.join(directory, `oreui-core-${version}.jar`);
       yield* write(jar, "changed");
       yield* write(`${jar}.sha256`, "0".repeat(64));
-      const error = yield* Effect.flip(importLibrary("oreui", source, tree, site));
+      const error = yield* Effect.flip(importLibrary("oreui", source, version, site));
       expect(error).toBeInstanceOf(ChecksumMismatchError);
       const entries = yield* list(site);
       expect(entries).toEqual([]);
+    }),
+  { layer: platformLayer },
+);
+
+effectTest(
+  "development imports cannot select stable coordinates or paths outside the module",
+  () =>
+    Effect.gen(function* () {
+      const directory = yield* temporaryDirectory("invalid-version-");
+      for (const version of [
+        "0.2.0",
+        "../other",
+        `0.2.0-dev.${"a".repeat(63)}`,
+        `0.2.0-dev.${"g".repeat(64)}`,
+      ]) {
+        const error = yield* Effect.flip(
+          importLibrary("bedrock-bom", directory, version, directory),
+        );
+        expect(error.message).toContain("Invalid library development version");
+      }
+      const remaining = yield* list(directory);
+      expect(remaining).toEqual([]);
     }),
   { layer: platformLayer },
 );
@@ -816,8 +838,8 @@ for (const library of singleModuleLibraries) {
         const fs = yield* FileSystem.FileSystem;
         const source = yield* temporaryDirectory("library-source-");
         const site = yield* temporaryDirectory("library-site-");
-        const tree = "b".repeat(40);
-        const version = `${["bedrock-forms", "bedrock-inventory", "bedrock-movement", "bedrock-particles", "json-ui"].includes(library) ? "0.4.0" : ["bedrock-assets", "bedrock-audio", "bedrock-blocks", "bedrock-crafting", "bedrock-environment", "bedrock-hud", "bedrock-replay", "bedrock-skins", "persona"].includes(library) ? "0.3.0" : ["bedrock-animation", "bedrock-camera", "bedrock-chunks", "bedrock-commands", "bedrock-emotes", "bedrock-text"].includes(library) ? "0.2.0" : "0.1.0"}-dev.${tree}`;
+        const tree = "b".repeat(64);
+        const version = `0.7.0-dev.${tree}`;
         const directory = path.join(source, library, version);
         yield* fs.makeDirectory(directory, { recursive: true });
         const data = new TextEncoder().encode("test publication");
@@ -830,14 +852,14 @@ for (const library of singleModuleLibraries) {
           yield* write(`${file}.sha256`, hash);
         }
         yield* write(path.join(directory, "extra.jar"), data);
-        yield* importLibrary(library, source, tree, site);
+        yield* importLibrary(library, source, version, site);
         const publicationDir = path.join(site, "net/pistonmaster/stackanvil", library, version);
         const files = yield* list(publicationDir);
         expect(files).not.toContain("extra.jar");
         const content = yield* read(path.join(publicationDir, `${library}-${version}.pom`));
         expect(files.includes(`${library}-${version}.jar`)).toBe(library !== "bedrock-bom");
         expect(content).toBe("test publication");
-        const error = yield* Effect.flip(importLibrary(library, source, tree, site));
+        const error = yield* Effect.flip(importLibrary(library, source, version, site));
         expect(error.message).toContain("Already published");
       }),
     { layer: platformLayer },

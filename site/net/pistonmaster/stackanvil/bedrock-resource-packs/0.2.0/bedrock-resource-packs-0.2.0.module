@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-resource-packs",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-resource-packs-0.2.0.jar",
+          "url": "bedrock-resource-packs-0.2.0.jar",
+          "size": 22313,
+          "sha512": "b150164427c1d2643d07635b2018097229dcfef8a879b655d4e250ea73452be6c6e89503b5461ad1942c64d8244dee0af7f7dd78c0d3e4530fab55b144f650e7",
+          "sha256": "11642855c027b5a8036053af7013363c90d197023d4252409c42128d6a25a80f",
+          "sha1": "86ce6d0c021c14fe16494cddd97352f358a0bcd2",
+          "md5": "b2895e05b1a8ef8a60400ce7c4d2826a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-resource-packs-0.2.0.jar",
+          "url": "bedrock-resource-packs-0.2.0.jar",
+          "size": 22313,
+          "sha512": "b150164427c1d2643d07635b2018097229dcfef8a879b655d4e250ea73452be6c6e89503b5461ad1942c64d8244dee0af7f7dd78c0d3e4530fab55b144f650e7",
+          "sha256": "11642855c027b5a8036053af7013363c90d197023d4252409c42128d6a25a80f",
+          "sha1": "86ce6d0c021c14fe16494cddd97352f358a0bcd2",
+          "md5": "b2895e05b1a8ef8a60400ce7c4d2826a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-resource-packs-0.2.0-sources.jar",
+          "url": "bedrock-resource-packs-0.2.0-sources.jar",
+          "size": 6758,
+          "sha512": "cb68768bd3979a03db42d0173b439bd7d70e04e01209a8dd220615d1d02b6a51b2202baf102488b4f24ca86b236181b7e0f22b13bc847aa3c7afa47311f80ff2",
+          "sha256": "3d8e0422396c652c6e248afa3bb526219f27944cbdda4afb90b7e3983e51a7ec",
+          "sha1": "0ce20696b8c38177240e256722902759419ae01c",
+          "md5": "6a0b9ff1fd17345c8ada4d96ffb65a16"
+        }
+      ]
+    }
+  ]
+}

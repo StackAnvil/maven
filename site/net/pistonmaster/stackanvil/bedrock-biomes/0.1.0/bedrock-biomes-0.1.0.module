@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-biomes",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-biomes-0.1.0.jar",
+          "url": "bedrock-biomes-0.1.0.jar",
+          "size": 17788,
+          "sha512": "8c308d83dc28fee5f87170707ba10d6253aac34c2af8fcdb1916c7dc15fc194dbc052bf87adbeb94be6ec0979ce7fa87bbbdf82e986bdc7b6e81b374f8b5c98f",
+          "sha256": "2d2840715eded90e5484f9e155a3f4922466ca21946227354fc90cb1cb4eea76",
+          "sha1": "dc493b5045ef2c0b6eef8c09005fb229f54357fd",
+          "md5": "6aea4cce143402d6c404469973d450a5"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-biomes-0.1.0.jar",
+          "url": "bedrock-biomes-0.1.0.jar",
+          "size": 17788,
+          "sha512": "8c308d83dc28fee5f87170707ba10d6253aac34c2af8fcdb1916c7dc15fc194dbc052bf87adbeb94be6ec0979ce7fa87bbbdf82e986bdc7b6e81b374f8b5c98f",
+          "sha256": "2d2840715eded90e5484f9e155a3f4922466ca21946227354fc90cb1cb4eea76",
+          "sha1": "dc493b5045ef2c0b6eef8c09005fb229f54357fd",
+          "md5": "6aea4cce143402d6c404469973d450a5"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-biomes-0.1.0-sources.jar",
+          "url": "bedrock-biomes-0.1.0-sources.jar",
+          "size": 4038,
+          "sha512": "657bf2823f10f153b2975b0cf01092ce3f2749c18bf7e6493e47f20c03b23f9d1ab23cd899f0805fd6f20b8169ec784f7d391c4cb980b067903445b83c374716",
+          "sha256": "117c4e8d5a3fb0477ee007a15e2944b7c7f5ce13fdd6a5a70c03de6fc02fc833",
+          "sha1": "ad8bd1cdd9d876e0ee73421a513a364cce105032",
+          "md5": "6b447d51731bb251ee60c2754ceb0a54"
+        }
+      ]
+    }
+  ]
+}

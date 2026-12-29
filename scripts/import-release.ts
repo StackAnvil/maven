@@ -999,6 +999,12 @@ export const singleModuleLibraries = [
   "bedrock-inventory",
   "bedrock-maps",
   "bedrock-actors",
+  "bedrock-items",
+  "bedrock-molang",
+  "bedrock-servers",
+  "bedrock-biomes",
+  "bedrock-palettes",
+
   "bedrock-containers",
   "bedrock-resource-packs",
   "bedrock-models",
@@ -1024,46 +1030,12 @@ export const singleModuleLibraries = [
 export const importLibrary = Effect.fn("importLibrary")(function* (
   library: "oreui" | (typeof singleModuleLibraries)[number],
   source: string,
-  tree: string,
+  version: string,
   repository?: string,
 ) {
-  if (!/^[0-9a-f]{40}$/u.test(tree))
-    return yield* ReleaseImportError.make({ message: "Invalid library tree ID" });
+  if (!/^\d+\.\d+\.\d+-dev\.[0-9a-f]{64}$/u.test(version))
+    return yield* ReleaseImportError.make({ message: "Invalid library development version" });
   const { path, site } = yield* layout;
-  const base =
-    library === "oreui"
-      ? "0.1.1"
-      : [
-            "bedrock-forms",
-            "bedrock-inventory",
-            "bedrock-movement",
-            "bedrock-particles",
-            "json-ui",
-          ].includes(library)
-        ? "0.4.0"
-        : [
-              "bedrock-assets",
-              "bedrock-audio",
-              "bedrock-blocks",
-              "bedrock-crafting",
-              "bedrock-environment",
-              "bedrock-hud",
-              "bedrock-replay",
-              "bedrock-skins",
-              "persona",
-            ].includes(library)
-          ? "0.3.0"
-          : [
-                "bedrock-animation",
-                "bedrock-camera",
-                "bedrock-chunks",
-                "bedrock-commands",
-                "bedrock-emotes",
-                "bedrock-text",
-              ].includes(library)
-            ? "0.2.0"
-            : "0.1.0";
-  const version = `${base}-dev.${tree}`;
   const modules =
     library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : [library];
   const files = new Map<string, Uint8Array>();

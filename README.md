@@ -100,51 +100,56 @@ StackAnvil is independent of the upstream projects. Keep upstream copyright and 
 ## Standalone libraries
 
 The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
-Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
+Development versions use a fingerprint of production files and public dependencies. They leave the stable version indexes unchanged.
 
-Use `net.pistonmaster.stackanvil:<artifact>:<version>`. Use `0.4.0` for `bedrock-forms`, `bedrock-inventory`, `bedrock-movement`, `bedrock-particles`, `json-ui`. Use `0.3.0` for `bedrock-assets`, `bedrock-audio`, `bedrock-blocks`, `bedrock-crafting`, `bedrock-environment`, `bedrock-hud`, `bedrock-replay`, `bedrock-skins`, `persona`. Use `0.2.0` for `bedrock-animation`, `bedrock-camera`, `bedrock-chunks`, `bedrock-commands`, `bedrock-emotes`, `bedrock-text`. Use `0.1.0` for the other libraries in this table.
+Import [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom) at version `0.2.0` to use these modules without individual versions. See the [version catalog](https://github.com/StackAnvil/patches/blob/main/libs/bedrock-bom/versions.properties) for exact coordinates.
 Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
 
-| Artifact                                                                                              | Purpose                                                 |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [bedrock-audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio)                   | Decode FSB5 and SAOP audio                              |
-| [persona](https://github.com/StackAnvil/patches/tree/main/libs/persona)                               | Assemble Character Creator models and animated textures |
-| [bedrock-replay](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-replay)                 | Record, inspect and replay packet journals              |
-| [nethernet](https://github.com/StackAnvil/patches/tree/main/libs/nethernet)                           | Discover LAN worlds and negotiate HTTP connections      |
-| [bedrock-particles](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-particles)           | Schedule emitters and interpolate particle frames       |
-| [json-ui](https://github.com/StackAnvil/patches/tree/main/libs/json-ui)                               | Lay out resolved UI scenes and handle input             |
-| [bedrock-assets](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-assets)                 | Verify and read bundled resource archives               |
-| [bedrock-camera](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-camera)                 | Blend camera poses and sample paths and effects         |
-| [bedrock-movement](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-movement)             | Compute movement, friction and collision responses      |
-| [bedrock-forms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-forms)                   | Validate and serialize server form responses            |
-| [bedrock-environment](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-environment)       | Resolve fog layers and calculate lightmap colors        |
-| [bedrock-blocks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blocks)                 | Compute block bounds, offsets and face lighting         |
-| [bedrock-realms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-realms)                 | Manage Realms, backups, packs and stories               |
-| [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)                 | Query Xbox profiles, presence and friend requests       |
-| [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)                 | Load emote packs and manage playback and chat           |
-| [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace)       | Look up products and validate owned skin packs          |
-| [bedrock-animation](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-animation)           | Blend animation poses and advance playback              |
-| [bedrock-chunks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-chunks)                 | Schedule subchunks and retain early arrivals            |
-| [bedrock-attributes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-attributes)         | Calculate attribute modifiers and limits                |
-| [bedrock-structures](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-structures)         | Track template queries and preview bounds               |
-| [bedrock-dialogue](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-dialogue)             | Validate NPC actions and manage dialogue sessions       |
-| [bedrock-actors](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-actors)                 | Evaluate actor state and motion queries                 |
-| [bedrock-containers](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-containers)         | Plan bundle and workstation interactions                |
-| [bedrock-resource-packs](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-resource-packs) | Track pack negotiation and downloads                    |
-| [bedrock-models](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-models)                 | Transform model locators and bone geometry              |
-| [bedrock-interactions](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-interactions)     | Resolve picking and item use                            |
-| [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom)                       | Align StackAnvil library versions with a Maven BOM      |
-| [bedrock-maps](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-maps)                     | Shade map terrain and locate decoration icons           |
-| [bedrock-shapes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-shapes)                 | Build line geometry for script debug shapes             |
-| [bedrock-text](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-text)                     | Resolve raw text and format language strings            |
-| [bedrock-skins](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-skins)                   | Convert skin pixels and sample animated textures        |
-| [bedrock-commands](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-commands)             | Parse selectors, ranges and command identifiers         |
-| [bedrock-inventory](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-inventory)           | Plan transfers, trades and recipe lists                 |
-| [bedrock-lighting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-lighting)             | Compute sky and block light across chunk boundaries     |
-| [bedrock-fonts](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-fonts)                   | Measure font coverage and rasterize glyph pages         |
-| [bedrock-hud](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-hud)                       | Track HUD state and project locator markers             |
-| [bedrock-crafting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-crafting)             | Search recipes and count ingredient rounds              |
-| [bedrock-party](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-party)                   | Manage party membership, invitations and chat           |
+| Artifact                                                                                              | Purpose                                                  |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [bedrock-audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio)                   | Decode FSB5 and SAOP audio                               |
+| [persona](https://github.com/StackAnvil/patches/tree/main/libs/persona)                               | Assemble Character Creator models and animated textures  |
+| [bedrock-replay](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-replay)                 | Record, inspect and replay packet journals               |
+| [nethernet](https://github.com/StackAnvil/patches/tree/main/libs/nethernet)                           | Discover LAN worlds and negotiate HTTP connections       |
+| [bedrock-particles](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-particles)           | Schedule emitters and interpolate particle frames        |
+| [json-ui](https://github.com/StackAnvil/patches/tree/main/libs/json-ui)                               | Lay out resolved UI scenes and handle input              |
+| [bedrock-assets](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-assets)                 | Verify and read bundled resource archives                |
+| [bedrock-camera](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-camera)                 | Blend camera poses and sample paths and effects          |
+| [bedrock-movement](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-movement)             | Compute movement, friction and collision responses       |
+| [bedrock-forms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-forms)                   | Validate and serialize server form responses             |
+| [bedrock-environment](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-environment)       | Resolve fog layers and calculate lightmap colors         |
+| [bedrock-blocks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blocks)                 | Compute block bounds, offsets and face lighting          |
+| [bedrock-realms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-realms)                 | Manage Realms, backups, packs and stories                |
+| [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)                 | Query Xbox profiles, presence and friend requests        |
+| [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)                 | Load emote packs and manage playback and chat            |
+| [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace)       | Look up products and validate owned skin packs           |
+| [bedrock-animation](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-animation)           | Blend animation poses and advance playback               |
+| [bedrock-chunks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-chunks)                 | Schedule subchunks and retain early arrivals             |
+| [bedrock-attributes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-attributes)         | Calculate attribute modifiers and limits                 |
+| [bedrock-structures](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-structures)         | Track template queries and preview bounds                |
+| [bedrock-dialogue](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-dialogue)             | Validate NPC actions and manage dialogue sessions        |
+| [bedrock-items](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-items)                   | Check item stacking and storage rules                    |
+| [bedrock-molang](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-molang)                 | Read packet variables and resolve MoLang queries         |
+| [bedrock-servers](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-servers)               | Parse featured servers, player counts and join responses |
+| [bedrock-biomes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-biomes)                 | Assign custom biome IDs and resolve fog bindings         |
+| [bedrock-palettes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-palettes)             | Resolve runtime IDs and packed palette indices           |
+| [bedrock-actors](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-actors)                 | Evaluate actor state and motion queries                  |
+| [bedrock-containers](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-containers)         | Plan bundle and workstation interactions                 |
+| [bedrock-resource-packs](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-resource-packs) | Track pack negotiation and downloads                     |
+| [bedrock-models](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-models)                 | Transform model locators and bone geometry               |
+| [bedrock-interactions](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-interactions)     | Resolve picking and item use                             |
+| [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom)                       | Align StackAnvil library versions with a Maven BOM       |
+| [bedrock-maps](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-maps)                     | Shade map terrain and locate decoration icons            |
+| [bedrock-shapes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-shapes)                 | Build line geometry for script debug shapes              |
+| [bedrock-text](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-text)                     | Resolve raw text and format language strings             |
+| [bedrock-skins](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-skins)                   | Convert skin pixels and sample animated textures         |
+| [bedrock-commands](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-commands)             | Parse selectors, ranges and command identifiers          |
+| [bedrock-inventory](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-inventory)           | Plan transfers, trades and recipe lists                  |
+| [bedrock-lighting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-lighting)             | Compute sky and block light across chunk boundaries      |
+| [bedrock-fonts](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-fonts)                   | Measure font coverage and rasterize glyph pages          |
+| [bedrock-hud](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-hud)                       | Track HUD state and project locator markers              |
+| [bedrock-crafting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-crafting)             | Search recipes and count ingredient rounds               |
+| [bedrock-party](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-party)                   | Manage party membership, invitations and chat            |
 
 ### OreUI
 

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-palettes",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-palettes-0.1.0.jar",
+          "url": "bedrock-palettes-0.1.0.jar",
+          "size": 18003,
+          "sha512": "d8994558ba4abb87bfb17de417520feb04ebe9125db15d39505cb22c45fe4fd89bb4b056462091361a5b05ad7f27eb942b7fe71ce54bce80d3f34f431656225a",
+          "sha256": "49af72f23f724ee424c6bfd493e9435069a3bf1a76efac1ff07ffd5b1e8cd3f3",
+          "sha1": "d2f0afcba52f8ad2dd20cd6e1a3b85eab8f387a6",
+          "md5": "3fffe6623a197c72124c5c9ec3e43efd"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-palettes-0.1.0.jar",
+          "url": "bedrock-palettes-0.1.0.jar",
+          "size": 18003,
+          "sha512": "d8994558ba4abb87bfb17de417520feb04ebe9125db15d39505cb22c45fe4fd89bb4b056462091361a5b05ad7f27eb942b7fe71ce54bce80d3f34f431656225a",
+          "sha256": "49af72f23f724ee424c6bfd493e9435069a3bf1a76efac1ff07ffd5b1e8cd3f3",
+          "sha1": "d2f0afcba52f8ad2dd20cd6e1a3b85eab8f387a6",
+          "md5": "3fffe6623a197c72124c5c9ec3e43efd"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-palettes-0.1.0-sources.jar",
+          "url": "bedrock-palettes-0.1.0-sources.jar",
+          "size": 4212,
+          "sha512": "b0a5f6045e9f2e1305694ac6f3867c6dad38fb90fbb470b035cfa9bc4ce94e16d2971869a00e87953ec56ce3a5997810687c8e531dc6c218e8fc10214faf351c",
+          "sha256": "3229db08e8c56f155c005757c275f631b6207d7da0602f1dc47c49f927ae8a83",
+          "sha1": "93c285ff9cad21bf06b6614bcaa9c8fdd472ecc0",
+          "md5": "b063d2a8c02e4ad14c85032c4656ef83"
+        }
+      ]
+    }
+  ]
+}

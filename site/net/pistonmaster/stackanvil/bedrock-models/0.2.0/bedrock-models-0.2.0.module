@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-models",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-models-0.2.0.jar",
+          "url": "bedrock-models-0.2.0.jar",
+          "size": 17401,
+          "sha512": "c632a6945bf83bbc0a3a3ac56805bdfc3c4ec4869e9da2a1dcf44f2e817b69bc4bbff4c9d7cce2ab8665843ebe9bd22a686d8bdafcbe6307f66762a92dbcc668",
+          "sha256": "357e204dd9845a2a29d14828a0b402c7169741f4930c6b16c19911dfb620495a",
+          "sha1": "dc94463471647d10f16dab8cf66b23813242dba1",
+          "md5": "ceb3da8e57b6d8f6cd9ce48b342186a6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-models-0.2.0.jar",
+          "url": "bedrock-models-0.2.0.jar",
+          "size": 17401,
+          "sha512": "c632a6945bf83bbc0a3a3ac56805bdfc3c4ec4869e9da2a1dcf44f2e817b69bc4bbff4c9d7cce2ab8665843ebe9bd22a686d8bdafcbe6307f66762a92dbcc668",
+          "sha256": "357e204dd9845a2a29d14828a0b402c7169741f4930c6b16c19911dfb620495a",
+          "sha1": "dc94463471647d10f16dab8cf66b23813242dba1",
+          "md5": "ceb3da8e57b6d8f6cd9ce48b342186a6"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-models-0.2.0-sources.jar",
+          "url": "bedrock-models-0.2.0-sources.jar",
+          "size": 4312,
+          "sha512": "c72a8dfc21c4cdc81bdb246f2ce96cf52430a1c0af9a4adcbfb33cd154191d554e45c52eb3b9d93189268eb73bc880dc1bab3679b055fb79a05aa3c3ebbc4963",
+          "sha256": "fa3bf11782496f4ab43b35fc51f4a5a12aaa2d97d298b5bd05c8671bf9c50146",
+          "sha1": "ce1798374289b1a259ce4576f571b3b41b6364db",
+          "md5": "3e52b02ce8a06a1a4f186999894e8584"
+        }
+      ]
+    }
+  ]
+}
