@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-dialogue",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-dialogue-0.1.0.jar",
+          "url": "bedrock-dialogue-0.1.0.jar",
+          "size": 21242,
+          "sha512": "4fc747a9567c88347b739cc1ec0d5f22a3d8ec5b7015d137b9eda5e1325ec9991f7169d02274a1aefdeb855104e94ad7f65d02d6b496f4e61afddbe5151e03c5",
+          "sha256": "512c1c1b89858bd619e937df8588fc394ab8434b0b189b5dc9618cf837662945",
+          "sha1": "42b6573f2c7a39494849beb66a1e0e39afcf5c72",
+          "md5": "8ed9b0436d4f6a1996c799fe4026fccb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-dialogue-0.1.0.jar",
+          "url": "bedrock-dialogue-0.1.0.jar",
+          "size": 21242,
+          "sha512": "4fc747a9567c88347b739cc1ec0d5f22a3d8ec5b7015d137b9eda5e1325ec9991f7169d02274a1aefdeb855104e94ad7f65d02d6b496f4e61afddbe5151e03c5",
+          "sha256": "512c1c1b89858bd619e937df8588fc394ab8434b0b189b5dc9618cf837662945",
+          "sha1": "42b6573f2c7a39494849beb66a1e0e39afcf5c72",
+          "md5": "8ed9b0436d4f6a1996c799fe4026fccb"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-dialogue-0.1.0-sources.jar",
+          "url": "bedrock-dialogue-0.1.0-sources.jar",
+          "size": 3350,
+          "sha512": "eafc5f2d746368052bc3c11785dea7b42e0c4f57b09f4ad1099a25f78529f37730443c8579ac2c24531db46770acb5321e07a9aef424d6067518c947cc0fa732",
+          "sha256": "ef556dccefcb53c356d2843898716d8480a333b041dea753513ba81397970be0",
+          "sha1": "bdbe481c14e784a7b7cb9913c41f8f0123fca875",
+          "md5": "1aa8d976ae11bd04956645ecc76b416e"
+        }
+      ]
+    }
+  ]
+}

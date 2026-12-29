@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-blocks",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-blocks-0.3.0.jar",
+          "url": "bedrock-blocks-0.3.0.jar",
+          "size": 74866,
+          "sha512": "22ad930c37a7b60159c3bf25e3b7b5b1c0ad7a5dd0a781589ec14a14d3f49e7f3cf94c122d311ed4260bea8bd1187250d90ea893a0373f18c8b800d9aafab293",
+          "sha256": "f6df73aabfc26ef24f8ac7f18e0be2c230a046e91b015b1138036315bf707026",
+          "sha1": "89d3e3375cf319bb482ced65a795ddbeeb9cca1b",
+          "md5": "5dc9f1a9bff18b9b59200c2a00f53bb7"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-blocks-0.3.0.jar",
+          "url": "bedrock-blocks-0.3.0.jar",
+          "size": 74866,
+          "sha512": "22ad930c37a7b60159c3bf25e3b7b5b1c0ad7a5dd0a781589ec14a14d3f49e7f3cf94c122d311ed4260bea8bd1187250d90ea893a0373f18c8b800d9aafab293",
+          "sha256": "f6df73aabfc26ef24f8ac7f18e0be2c230a046e91b015b1138036315bf707026",
+          "sha1": "89d3e3375cf319bb482ced65a795ddbeeb9cca1b",
+          "md5": "5dc9f1a9bff18b9b59200c2a00f53bb7"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-blocks-0.3.0-sources.jar",
+          "url": "bedrock-blocks-0.3.0-sources.jar",
+          "size": 24151,
+          "sha512": "01c2deda99c63ebea7c99fa44e45d7c0386007f9ff590b55a89ea7cc6d441d2abde2e39fa51c140affc343d63233359582502d5c7bd908054b864dffb6052ee8",
+          "sha256": "169c49bf563df99e1c81acb76cef7fd784f6ba6235e1c64c0bdf44d123e10745",
+          "sha1": "e1597938d690eb88b378ff667e7285d389f33a3a",
+          "md5": "bbeac3031468ada5f6bcc98a35b17b9c"
+        }
+      ]
+    }
+  ]
+}

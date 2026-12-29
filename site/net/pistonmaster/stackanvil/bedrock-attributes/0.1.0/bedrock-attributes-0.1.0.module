@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-attributes",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-attributes-0.1.0.jar",
+          "url": "bedrock-attributes-0.1.0.jar",
+          "size": 18502,
+          "sha512": "0c63e5986d7ee0f61c1d367258edf45cae5e0312311f48f4ec854ca1551449d05831d53c7597e091d1978650358615dc56fde581aa4c592749d5c0fdfefd38d6",
+          "sha256": "4b2b359bd654bd4926855eb1f207c43586548889c97fe77c89ddc51cbd606904",
+          "sha1": "c9f92a3bee90490b2eb442191fd0d06037c7d80d",
+          "md5": "8e216372782316965f7c9a96f0ed5e0c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-attributes-0.1.0.jar",
+          "url": "bedrock-attributes-0.1.0.jar",
+          "size": 18502,
+          "sha512": "0c63e5986d7ee0f61c1d367258edf45cae5e0312311f48f4ec854ca1551449d05831d53c7597e091d1978650358615dc56fde581aa4c592749d5c0fdfefd38d6",
+          "sha256": "4b2b359bd654bd4926855eb1f207c43586548889c97fe77c89ddc51cbd606904",
+          "sha1": "c9f92a3bee90490b2eb442191fd0d06037c7d80d",
+          "md5": "8e216372782316965f7c9a96f0ed5e0c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-attributes-0.1.0-sources.jar",
+          "url": "bedrock-attributes-0.1.0-sources.jar",
+          "size": 2179,
+          "sha512": "ffbd43c8b9e60a98b0e74a15350a06bf58e3615d65745f415f1616c772c58095177fd1d7094058666f45a2b92f33835a2759bc0b5cd414de01a861a905ab4702",
+          "sha256": "9e8226c221ddc924204233c3178abdae2eba29a53c8b0ec093764b2d59f9ec06",
+          "sha1": "4d144598ac617dce43ef9b8a534d3f7b36f66cdb",
+          "md5": "427ccb0e382d304153edba73ca7e75fe"
+        }
+      ]
+    }
+  ]
+}

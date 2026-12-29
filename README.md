@@ -102,7 +102,7 @@ StackAnvil is independent of the upstream projects. Keep upstream copyright and 
 The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
 Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
 
-Use `net.pistonmaster.stackanvil:<artifact>:<version>`. Use `0.3.0` for `bedrock-movement`. Use `0.2.0` for `bedrock-camera`, `bedrock-forms`, `bedrock-inventory`, `bedrock-audio`, `bedrock-assets`, `bedrock-hud`, `bedrock-replay`, `bedrock-emotes`, `bedrock-environment`, `bedrock-blocks`, `bedrock-particles`, `json-ui` and `persona`. Use `0.1.0` for the other libraries in this table.
+Use `net.pistonmaster.stackanvil:<artifact>:<version>`. Use `0.3.0` for `bedrock-assets`, `bedrock-audio`, `bedrock-blocks`, `bedrock-forms`, `bedrock-inventory`, `bedrock-movement`, `bedrock-particles`, `json-ui`, `persona`. Use `0.2.0` for `bedrock-camera`, `bedrock-commands`, `bedrock-crafting`, `bedrock-emotes`, `bedrock-environment`, `bedrock-hud`, `bedrock-replay`, `bedrock-skins`, `bedrock-text`. Use `0.1.0` for the other libraries in this table.
 Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
 
 | Artifact                                                                                        | Purpose                                                 |
@@ -123,6 +123,11 @@ Use Maven Central and this repository. NetherNet also needs the [OpenCollab snap
 | [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)           | Query Xbox profiles, presence and friend requests       |
 | [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)           | Load emote packs and manage playback and chat           |
 | [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace) | Look up products and validate owned skin packs          |
+| [bedrock-animation](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-animation)     | Blend animation poses and advance playback              |
+| [bedrock-chunks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-chunks)           | Schedule subchunks and retain early arrivals            |
+| [bedrock-attributes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-attributes)   | Calculate attribute modifiers and limits                |
+| [bedrock-structures](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-structures)   | Track template queries and preview bounds               |
+| [bedrock-dialogue](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-dialogue)       | Validate NPC actions and manage dialogue sessions       |
 | [bedrock-maps](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-maps)               | Shade map terrain and locate decoration icons           |
 | [bedrock-shapes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-shapes)           | Build line geometry for script debug shapes             |
 | [bedrock-text](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-text)               | Resolve raw text and format language strings            |

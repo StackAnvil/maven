@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-forms",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-forms-0.3.0.jar",
+          "url": "bedrock-forms-0.3.0.jar",
+          "size": 22776,
+          "sha512": "f9c94466dbec2f1bf11688d92c8a66e589174c0d516ad96af159a3b52b47d0b1a0959a085778450faf26e47ba785896bd20e39d591057b444dcc75d5e415cca5",
+          "sha256": "242861a44049693a7631f5277312636485b1e240a42e51261be344045f9a331b",
+          "sha1": "34a2502d61716cbde552a8234f7af1d6ec7a2e3d",
+          "md5": "d5099c51430541ad9717c10c2a894f81"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-forms-0.3.0.jar",
+          "url": "bedrock-forms-0.3.0.jar",
+          "size": 22776,
+          "sha512": "f9c94466dbec2f1bf11688d92c8a66e589174c0d516ad96af159a3b52b47d0b1a0959a085778450faf26e47ba785896bd20e39d591057b444dcc75d5e415cca5",
+          "sha256": "242861a44049693a7631f5277312636485b1e240a42e51261be344045f9a331b",
+          "sha1": "34a2502d61716cbde552a8234f7af1d6ec7a2e3d",
+          "md5": "d5099c51430541ad9717c10c2a894f81"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-forms-0.3.0-sources.jar",
+          "url": "bedrock-forms-0.3.0-sources.jar",
+          "size": 7009,
+          "sha512": "4317f7e79eae5208e24a63904755c94170cd9b951890df90305695d97432573fe872da837cdc9a497e5071a19131208cf36f99fdd628cc14c2b5dc9b3bc015b7",
+          "sha256": "91cb8d3d9a71f1b2a44a622a37bb147412d378df3ff9479d932cd0fafc515d83",
+          "sha1": "2cdb0066d4e654e0500252b076097a91ef147d16",
+          "md5": "0e9bc3e2e711e2fb124ed8cc1590db99"
+        }
+      ]
+    }
+  ]
+}

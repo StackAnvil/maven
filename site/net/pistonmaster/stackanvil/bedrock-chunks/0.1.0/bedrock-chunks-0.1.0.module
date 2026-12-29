@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-chunks",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-chunks-0.1.0.jar",
+          "url": "bedrock-chunks-0.1.0.jar",
+          "size": 17986,
+          "sha512": "79c4c40bd1ffc74f9d4616d646eebbbd261c02b9b2bf51f8261074a4e7587231cc880b8565269310ddbd80865f776b6f4c549d587d789b1a955220f6c7deb9a6",
+          "sha256": "89313b6fd61b436eece8615b629b596d2107bfd52fc4b38aab4e267991becafa",
+          "sha1": "648b706eb1763a4d63800def7f350d80641575ed",
+          "md5": "4268fd2b1c86357eeaaead9cfe960b13"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-chunks-0.1.0.jar",
+          "url": "bedrock-chunks-0.1.0.jar",
+          "size": 17986,
+          "sha512": "79c4c40bd1ffc74f9d4616d646eebbbd261c02b9b2bf51f8261074a4e7587231cc880b8565269310ddbd80865f776b6f4c549d587d789b1a955220f6c7deb9a6",
+          "sha256": "89313b6fd61b436eece8615b629b596d2107bfd52fc4b38aab4e267991becafa",
+          "sha1": "648b706eb1763a4d63800def7f350d80641575ed",
+          "md5": "4268fd2b1c86357eeaaead9cfe960b13"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-chunks-0.1.0-sources.jar",
+          "url": "bedrock-chunks-0.1.0-sources.jar",
+          "size": 4573,
+          "sha512": "a81e4eeec22769a0669681f68029d1ecf084d84da1ab7718fbf8a2c7885ec58415e606d5ec76ee30c1b7801a1a833a4e4721d96908a521df21b14abd4828b83d",
+          "sha256": "cf9b8b5b3a1c2d3ce4879db0f105cf39a73d1ea7d33d7b588a2d674037c2151d",
+          "sha1": "257fb4d634abdff5f9b9519e1fc3fa5e3ff29a3a",
+          "md5": "d006b5d764614238b26a95339e4f0056"
+        }
+      ]
+    }
+  ]
+}
