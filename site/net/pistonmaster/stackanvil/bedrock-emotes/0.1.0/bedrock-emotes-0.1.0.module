@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-emotes",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-emotes-0.1.0.jar",
+          "url": "bedrock-emotes-0.1.0.jar",
+          "size": 23694,
+          "sha512": "a49617a749a0f80d38b9d510aad0933bcc6b67dbc5e66b1044a6f326be83e50af798aec6986031387842b776516b81e1622c0e8f4a207d788c7cabe0761150f2",
+          "sha256": "1b9f540716f71b965b18309521f69f435da68b1dfb144aa8ccfcd7a73fe11804",
+          "sha1": "ad7cb8e4efbb450b2d7c6423f29948fc6bcaaf84",
+          "md5": "621d376da7fcd4fcd0545408b61ceae8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-emotes-0.1.0.jar",
+          "url": "bedrock-emotes-0.1.0.jar",
+          "size": 23694,
+          "sha512": "a49617a749a0f80d38b9d510aad0933bcc6b67dbc5e66b1044a6f326be83e50af798aec6986031387842b776516b81e1622c0e8f4a207d788c7cabe0761150f2",
+          "sha256": "1b9f540716f71b965b18309521f69f435da68b1dfb144aa8ccfcd7a73fe11804",
+          "sha1": "ad7cb8e4efbb450b2d7c6423f29948fc6bcaaf84",
+          "md5": "621d376da7fcd4fcd0545408b61ceae8"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-emotes-0.1.0-sources.jar",
+          "url": "bedrock-emotes-0.1.0-sources.jar",
+          "size": 6596,
+          "sha512": "bf654b3b5ede5fdd0166774e21ead7eb754e660d0b06e6b759b5941ff6019d596f357dcc6a511651b82a7fe3c7395682959799d3e3203aa0a4dc683d881ec27d",
+          "sha256": "eb73f5bb267e4e4afd94425cb6f9e30bc9b7fb140003e367723ae9242ea9a882",
+          "sha1": "bb17b7ba413b2ef884e202028b67cd38970e9973",
+          "md5": "88c706664accefdc2273630fa3fc14b4"
+        }
+      ]
+    }
+  ]
+}

@@ -992,6 +992,11 @@ export const singleModuleLibraries = [
   "bedrock-forms",
   "bedrock-environment",
   "bedrock-blocks",
+  "bedrock-realms",
+  "bedrock-social",
+  "bedrock-emotes",
+  "bedrock-marketplace",
+  "bedrock-inventory",
 ] as const;
 
 /** Import only expected publications. Keep stable Maven metadata unchanged. */

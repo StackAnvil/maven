@@ -119,6 +119,11 @@ Use Maven Central and this repository. NetherNet also needs the [OpenCollab snap
 | [bedrock-forms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-forms)             | Validate and serialize server form responses            |
 | [bedrock-environment](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-environment) | Resolve fog layers and calculate lightmap colors        |
 | [bedrock-blocks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blocks)           | Compute block bounds, offsets and face lighting         |
+| [bedrock-realms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-realms)           | Manage Realms, backups, packs and stories               |
+| [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)           | Query Xbox profiles, presence and friend requests       |
+| [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)           | Load emote packs and manage playback and chat           |
+| [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace) | Look up products and validate owned skin packs          |
+| [bedrock-inventory](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-inventory)     | Plan transfers, trades and recipe lists                 |
 
 ### OreUI
 

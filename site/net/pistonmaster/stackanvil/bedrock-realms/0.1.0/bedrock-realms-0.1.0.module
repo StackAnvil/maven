@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-realms",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-realms-0.1.0.jar",
+          "url": "bedrock-realms-0.1.0.jar",
+          "size": 65539,
+          "sha512": "7d2658fe5c4fedcce7d76b79371d2607890feb9a86a02963a5de84d17f2751ff87639743b34d01f6bff2a4813167c9b05f644a187968ccd080600d8f1fbc11bf",
+          "sha256": "4f3e83ef6cedf1797866c5b9d0ddf7cdce94e4aff3d944c1683442b9cc681065",
+          "sha1": "6ba9354f6b129f74d03e478da2df201c53ae01c0",
+          "md5": "1099a8bad011ff27be7ead898a01d47c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-realms-0.1.0.jar",
+          "url": "bedrock-realms-0.1.0.jar",
+          "size": 65539,
+          "sha512": "7d2658fe5c4fedcce7d76b79371d2607890feb9a86a02963a5de84d17f2751ff87639743b34d01f6bff2a4813167c9b05f644a187968ccd080600d8f1fbc11bf",
+          "sha256": "4f3e83ef6cedf1797866c5b9d0ddf7cdce94e4aff3d944c1683442b9cc681065",
+          "sha1": "6ba9354f6b129f74d03e478da2df201c53ae01c0",
+          "md5": "1099a8bad011ff27be7ead898a01d47c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-realms-0.1.0-sources.jar",
+          "url": "bedrock-realms-0.1.0-sources.jar",
+          "size": 25689,
+          "sha512": "be907315e51523c98aff27c097a1968c801ae6002f903da2075c2f7afb1328c96a9c2b0dca10cda1dc557e4ef60fcfa304799df45c0a4170d713f826511eec36",
+          "sha256": "0a1fd613aed70ff7394431cbd8a7b5b85512cc5fc17543e51024951a908d9b91",
+          "sha1": "4868dd6d009331a208715cacc2161905817c53fa",
+          "md5": "68cb741b50efdd2c854ea9dc57eddcd1"
+        }
+      ]
+    }
+  ]
+}

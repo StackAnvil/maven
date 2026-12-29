@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-marketplace",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-marketplace-0.1.0.jar",
+          "url": "bedrock-marketplace-0.1.0.jar",
+          "size": 22674,
+          "sha512": "9ce26c2f4f4e8fa62ae37ca12cecfeaf5fe2a9e7c060b0aa8bff92c15cff102cd813019977a07bff230b548123a89b7e1b83a3aa0d87354725964c354e715a44",
+          "sha256": "333369120572d4acde4626c730a5bda8d532aee153e73e8b305d51af29e73eb0",
+          "sha1": "b3554d432badeca59e7990b8f3f4354da120c4ac",
+          "md5": "55ed1a2ba5832d937bcf0e0fe912c913"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-marketplace-0.1.0.jar",
+          "url": "bedrock-marketplace-0.1.0.jar",
+          "size": 22674,
+          "sha512": "9ce26c2f4f4e8fa62ae37ca12cecfeaf5fe2a9e7c060b0aa8bff92c15cff102cd813019977a07bff230b548123a89b7e1b83a3aa0d87354725964c354e715a44",
+          "sha256": "333369120572d4acde4626c730a5bda8d532aee153e73e8b305d51af29e73eb0",
+          "sha1": "b3554d432badeca59e7990b8f3f4354da120c4ac",
+          "md5": "55ed1a2ba5832d937bcf0e0fe912c913"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-marketplace-0.1.0-sources.jar",
+          "url": "bedrock-marketplace-0.1.0-sources.jar",
+          "size": 5735,
+          "sha512": "313af0e9d71e1322360e0d7864f402343cd61d5854eb75a28066e64277d066ecd0f7ed5caed124a1bbbad6de0dca89f87895732f385f56a807abc292b30ea75a",
+          "sha256": "6e4515b29231a3bf5edb4d6c0352b7c29fcc9db7293b4268c8a3ca56b44c2405",
+          "sha1": "82bf3f4ddd24bdfb37c59450a9ea1af1add51982",
+          "md5": "defe0d12bb0baa6e47b6539e24c0266b"
+        }
+      ]
+    }
+  ]
+}
