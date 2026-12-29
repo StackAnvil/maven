@@ -103,6 +103,8 @@ The hourly library job imports successful main builds from [StackAnvil/patches](
 Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
 [Bedrock Audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio) decodes FSB5 and SAOP files. Use `net.pistonmaster.stackanvil:bedrock-audio:0.1.0` for the stable release.
 
+[Persona](https://github.com/StackAnvil/patches/tree/main/libs/persona) assembles Character Creator models and animated textures. Use `net.pistonmaster.stackanvil:persona:0.1.0` for the stable release.
+
 ### OreUI
 
 [OreUI](https://github.com/StackAnvil/patches/tree/main/libs/oreui) has its own version numbers.

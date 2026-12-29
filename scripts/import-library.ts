@@ -6,12 +6,12 @@ import { importLibrary, platformLayer } from "./import-release.ts";
 if (import.meta.main) {
   const [library, source, tree] = process.argv.slice(2);
   if (
-    (library !== "oreui" && library !== "bedrock-audio") ||
+    (library !== "oreui" && library !== "bedrock-audio" && library !== "persona") ||
     source === undefined ||
     tree === undefined
   ) {
     process.stderr.write(
-      "Usage: bun scripts/import-library.ts <oreui|bedrock-audio> <directory> <tree>\n",
+      "Usage: bun scripts/import-library.ts <oreui|bedrock-audio|persona> <directory> <tree>\n",
     );
     process.exitCode = 1;
   } else {

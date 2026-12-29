@@ -55,13 +55,13 @@ jobs:
           sha=$(jq -er '.head_sha' <<< "$run")
           id=$(jq -er '.id' <<< "$run")
           artifacts=$(gh api "repos/$repo/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.expired == false) | .name')
-          for library in oreui bedrock-audio; do
+          for library in oreui bedrock-audio persona; do
             grep -Fxq "$library-maven" <<< "$artifacts" || continue
             tree=$(gh api "repos/$repo/contents/libs?ref=$sha" | jq -er --arg lib "$library" '.[] | select(.name == $lib and .type == "dir") | .sha')
             [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
             case "$library" in
               oreui) coordinate="oreui-core/0.1.1-dev.$tree" ;;
-              bedrock-audio) coordinate="bedrock-audio/0.1.0-dev.$tree" ;;
+              bedrock-audio|persona) coordinate="$library/0.1.0-dev.$tree" ;;
             esac
             if [[ -d "site/net/pistonmaster/stackanvil/$coordinate" ]]; then continue; fi
             gh run download "$id" --repo "$repo" --name "$library-maven" --dir "$RUNNER_TEMP/$library"

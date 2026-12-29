@@ -981,7 +981,7 @@ if (import.meta.main) {
 
 /** Import only expected publications. Keep stable Maven metadata unchanged. */
 export const importLibrary = Effect.fn("importLibrary")(function* (
-  library: "oreui" | "bedrock-audio",
+  library: "oreui" | "bedrock-audio" | "persona",
   source: string,
   tree: string,
   repository?: string,
@@ -991,7 +991,7 @@ export const importLibrary = Effect.fn("importLibrary")(function* (
   const { path, site } = yield* layout;
   const version = `${library === "oreui" ? "0.1.1" : "0.1.0"}-dev.${tree}`;
   const modules =
-    library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : ["bedrock-audio"];
+    library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : [library];
   const files = new Map<string, Uint8Array>();
   for (const module of modules) {
     const destination = path.join(
