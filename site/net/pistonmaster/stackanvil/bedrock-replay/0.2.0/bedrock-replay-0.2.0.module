@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-replay",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.2.0.jar",
+          "url": "bedrock-replay-0.2.0.jar",
+          "size": 32270,
+          "sha512": "eee189a5072763f673abf01a8ce7fd8a3027b18051f8d847aac02ff223faea9567d4b60e68ce8efcb38e4a2bc9fed8ed0d5f959d42d9769f63cced1ad3fac8f0",
+          "sha256": "8ba6bed8ba5d16362c437494e7a71527854ca37a6dba7ff63b6831c24e41c259",
+          "sha1": "0fee8b09c4bd3e110e37c796ed0e40ca40b1af26",
+          "md5": "3e06ec80150e805aa5b7d63233ea8763"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.2.0.jar",
+          "url": "bedrock-replay-0.2.0.jar",
+          "size": 32270,
+          "sha512": "eee189a5072763f673abf01a8ce7fd8a3027b18051f8d847aac02ff223faea9567d4b60e68ce8efcb38e4a2bc9fed8ed0d5f959d42d9769f63cced1ad3fac8f0",
+          "sha256": "8ba6bed8ba5d16362c437494e7a71527854ca37a6dba7ff63b6831c24e41c259",
+          "sha1": "0fee8b09c4bd3e110e37c796ed0e40ca40b1af26",
+          "md5": "3e06ec80150e805aa5b7d63233ea8763"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.2.0-sources.jar",
+          "url": "bedrock-replay-0.2.0-sources.jar",
+          "size": 7837,
+          "sha512": "bbbaa146e1874141934239e6071b2585dfd11811102506665dfd6dff4b03ff1cba3f3b0607e146f91a7d70335fc33932256a5def36a63cd8d06a8d4accef43fa",
+          "sha256": "ee9a801008a33a532f8f12fcef12a9b23fa31dd3c8060faa512850a1528de003",
+          "sha1": "35a7bc8365a2ed7d202e642461d4fa4a315f5d1a",
+          "md5": "358205e778c9721b86252ecc12f0f0b9"
+        }
+      ]
+    }
+  ]
+}

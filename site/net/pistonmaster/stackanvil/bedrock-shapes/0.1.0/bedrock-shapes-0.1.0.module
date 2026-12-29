@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-shapes",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-shapes-0.1.0.jar",
+          "url": "bedrock-shapes-0.1.0.jar",
+          "size": 33505,
+          "sha512": "e6ce5ce4acdff2eddfd701cb142d1456348a0f6a25bf21eb50c262f09c7195bfcde2dd7f44f19e351f161f6ad4902a028fb55869766dfa4f56a3c648d2effca2",
+          "sha256": "0e00f7572c0a2033dc4d272b10583bb8331f8fd1fb6eb1123d4f36095db4896b",
+          "sha1": "4c4a57e610ab3289e21dde7c098abc343f7171c5",
+          "md5": "b729a79e1ff22185c949027872b5935a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-shapes-0.1.0.jar",
+          "url": "bedrock-shapes-0.1.0.jar",
+          "size": 33505,
+          "sha512": "e6ce5ce4acdff2eddfd701cb142d1456348a0f6a25bf21eb50c262f09c7195bfcde2dd7f44f19e351f161f6ad4902a028fb55869766dfa4f56a3c648d2effca2",
+          "sha256": "0e00f7572c0a2033dc4d272b10583bb8331f8fd1fb6eb1123d4f36095db4896b",
+          "sha1": "4c4a57e610ab3289e21dde7c098abc343f7171c5",
+          "md5": "b729a79e1ff22185c949027872b5935a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-shapes-0.1.0-sources.jar",
+          "url": "bedrock-shapes-0.1.0-sources.jar",
+          "size": 6246,
+          "sha512": "e0fcb5ae4acfec14fb4529e98b46cdbe24384aefbf22f6bef80410f18801932a7df7239f3920b57e019515a89d9c444de9f4f33c3c01dd7dc8b47ea186745e17",
+          "sha256": "6c4b85d35f68a500cc91cb8abe6ae8cb4f14c99cfcd3981c6b5192abb1815b6d",
+          "sha1": "271ce291bc0d78d3fffe46726cd26a81df53a411",
+          "md5": "98803cc6a696762b4327dd55a16a9e15"
+        }
+      ]
+    }
+  ]
+}

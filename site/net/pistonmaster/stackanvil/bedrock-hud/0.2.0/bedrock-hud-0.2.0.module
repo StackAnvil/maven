@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-hud",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-0.2.0.jar",
+          "url": "bedrock-hud-0.2.0.jar",
+          "size": 37386,
+          "sha512": "49c05820c8eb86b977c5b74079d0269dc9b7b1c7a20f01242db75f3e474eef472a4d8ba1db8cde8bd3dd34ab9ec6ee94e18fc16c2f90da288eff9eb85dc5c410",
+          "sha256": "276ee1a35949461226024b29b1068ac59eacdc18db68954f9fed9b7df88b9f05",
+          "sha1": "bff5e3a9aa5a076fed85802b0397820481fff2d7",
+          "md5": "aa5534d4edbba757f5ad294fcedbea9f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-0.2.0.jar",
+          "url": "bedrock-hud-0.2.0.jar",
+          "size": 37386,
+          "sha512": "49c05820c8eb86b977c5b74079d0269dc9b7b1c7a20f01242db75f3e474eef472a4d8ba1db8cde8bd3dd34ab9ec6ee94e18fc16c2f90da288eff9eb85dc5c410",
+          "sha256": "276ee1a35949461226024b29b1068ac59eacdc18db68954f9fed9b7df88b9f05",
+          "sha1": "bff5e3a9aa5a076fed85802b0397820481fff2d7",
+          "md5": "aa5534d4edbba757f5ad294fcedbea9f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-0.2.0-sources.jar",
+          "url": "bedrock-hud-0.2.0-sources.jar",
+          "size": 13910,
+          "sha512": "8f6efe0fec2a8b26d4ef8ef6467c65c67534c337daaa0eb318a67b2e7401dba5ffae2939e216d43b89cdd68f2fa30dbf8a2be162d1fb1073f6466cd6b0f88c24",
+          "sha256": "3918248f472a2b99748b82b6589c578a63e950c83732a9c396821a4dadda34f8",
+          "sha1": "bb850afc6d4c725421884d2d03bb523dd36f3710",
+          "md5": "59a4617600aef67dfc242e6524a9eae2"
+        }
+      ]
+    }
+  ]
+}

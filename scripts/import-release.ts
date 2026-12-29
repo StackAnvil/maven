@@ -997,6 +997,11 @@ export const singleModuleLibraries = [
   "bedrock-emotes",
   "bedrock-marketplace",
   "bedrock-inventory",
+  "bedrock-maps",
+  "bedrock-shapes",
+  "bedrock-text",
+  "bedrock-skins",
+  "bedrock-commands",
   "bedrock-lighting",
   "bedrock-fonts",
   "bedrock-hud",
@@ -1017,11 +1022,25 @@ export const importLibrary = Effect.fn("importLibrary")(function* (
   const base =
     library === "oreui"
       ? "0.1.1"
-      : ["bedrock-blocks", "bedrock-movement", "bedrock-particles", "json-ui", "persona"].includes(
-            library,
-          )
-        ? "0.2.0"
-        : "0.1.0";
+      : library === "bedrock-movement"
+        ? "0.3.0"
+        : [
+              "bedrock-blocks",
+              "bedrock-camera",
+              "bedrock-forms",
+              "bedrock-inventory",
+              "bedrock-audio",
+              "bedrock-assets",
+              "bedrock-hud",
+              "bedrock-replay",
+              "bedrock-emotes",
+              "bedrock-environment",
+              "bedrock-particles",
+              "json-ui",
+              "persona",
+            ].includes(library)
+          ? "0.2.0"
+          : "0.1.0";
   const version = `${base}-dev.${tree}`;
   const modules =
     library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : [library];
