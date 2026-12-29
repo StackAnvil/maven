@@ -80,19 +80,40 @@ function isExpectedDownload(pathname: string, download: string): boolean {
   );
 }
 
+/** Use the Pages project hostname so the origin certificate is independent of the public one. */
+function pagesRequest(request: Request, pathname: string): Request {
+  const headers = new Headers();
+  for (const name of ["Range", "If-Range", "If-None-Match", "If-Modified-Since"]) {
+    const value = request.headers.get(name);
+    if (value !== null) headers.set(name, value);
+  }
+  return new Request(
+    `https://stackanvil.github.io/maven${pathname === "/" ? "/index.html" : pathname}`,
+    {
+      method: request.method,
+      headers,
+      redirect: "manual",
+    },
+  );
+}
+
 /** Redirects release JAR requests to the verified GitHub release asset. */
 export const handleRequest = Effect.fn("handleRequest")(function* (request: Request) {
   const fetcher = yield* Fetcher;
   const url = new URL(request.url);
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return new Response("Method not allowed", { status: 405 });
+  if (url.protocol === "http:") {
+    url.protocol = "https:";
+    return Response.redirect(url.href, 308);
+  }
   const isFork = url.pathname.startsWith("/dev/opencollab/");
   if (isFork && !forkPath.test(url.pathname)) return new Response("Not found", { status: 404 });
   if (
     !(isFork || url.pathname.startsWith("/io/github/stackanvil/")) ||
     !url.pathname.endsWith(".jar")
   )
-    return yield* fetcher.fetch(request);
-  if (request.method !== "GET" && request.method !== "HEAD")
-    return new Response("Method not allowed", { status: 405 });
+    return yield* fetcher.fetch(pagesRequest(request, url.pathname));
 
   const location = yield* Effect.result(readDownloadLocation(`${metadataRoot}${url.pathname}.url`));
   if (Result.isFailure(location)) {
@@ -104,7 +125,8 @@ export const handleRequest = Effect.fn("handleRequest")(function* (request: Requ
     });
     return new Response("Artifact metadata is unavailable", { status: 503 });
   }
-  if (Option.isNone(location.success)) return yield* fetcher.fetch(request);
+  if (Option.isNone(location.success))
+    return yield* fetcher.fetch(pagesRequest(request, url.pathname));
   const download = location.success.value;
   if (!isExpectedDownload(url.pathname, download)) {
     yield* Console.warn("Artifact metadata failed", { category: "InvalidTarget", status: 502 });

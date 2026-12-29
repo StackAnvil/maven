@@ -45,7 +45,9 @@ effectTest("legacy JARs fall back to GitHub Pages", () =>
     const request = new Request(jarUrl.replaceAll("0.4.4", "0.3.4"));
     const response = yield* handle(request, (input) =>
       Promise.resolve(
-        input === request ? new Response("legacy JAR") : new Response(null, { status: 404 }),
+        typeof input !== "string"
+          ? new Response("legacy JAR")
+          : new Response(null, { status: 404 }),
       ),
     );
     const body = yield* text(response);
@@ -97,7 +99,10 @@ effectTest("POMs and checksums pass through to the origin", () =>
     for (const url of [jarUrl.replace(/\.jar$/u, ".pom"), `${jarUrl}.sha256`]) {
       const request = new Request(url);
       const response = yield* handle(request, (input) => {
-        expect(input).toBe(request);
+        expect(input).toBeInstanceOf(Request);
+        expect(typeof input === "string" ? input : input.url).toBe(
+          `https://stackanvil.github.io/maven${new URL(url).pathname}`,
+        );
         return Promise.resolve(new Response("origin metadata"));
       });
       const body = yield* text(response);
@@ -205,4 +210,52 @@ effectTest(
       ]);
     }),
   { testServices: true },
+);
+
+effectTest("static Maven requests preserve HEAD and ranges without forwarding credentials", () =>
+  Effect.gen(function* () {
+    const request = new Request(
+      "https://stackanvil-maven.pistonmaster.net/net/example.jar?private=value",
+      {
+        method: "HEAD",
+        headers: { Range: "bytes=0-8", Authorization: "private", Cookie: "private" },
+      },
+    );
+    const response = yield* handle(request, (input) => {
+      if (typeof input === "string") return Promise.resolve(new Response(null, { status: 500 }));
+      expect(input.url).toBe("https://stackanvil.github.io/maven/net/example.jar");
+      expect(input.method).toBe("HEAD");
+      expect(input.headers.get("Range")).toBe("bytes=0-8");
+      expect(input.headers.has("Authorization")).toBe(false);
+      expect(input.headers.has("Cookie")).toBe(false);
+      return Promise.resolve(new Response(null, { status: 206 }));
+    });
+    expect(response.status).toBe(206);
+  }),
+);
+
+effectTest("HTTP requests redirect to the same Maven path over HTTPS", () =>
+  Effect.gen(function* () {
+    const response = yield* handle(new Request(jarUrl.replace("https:", "http:")), () =>
+      Promise.resolve(new Response(null, { status: 500 })),
+    );
+    expect(response.status).toBe(308);
+    expect(response.headers.get("Location")).toBe(jarUrl);
+  }),
+);
+
+effectTest("the Maven homepage uses the Pages index directly", () =>
+  Effect.gen(function* () {
+    const response = yield* handle(
+      new Request("https://stackanvil-maven.pistonmaster.net/"),
+      (input) => {
+        expect(typeof input === "string" ? input : input.url).toBe(
+          "https://stackanvil.github.io/maven/index.html",
+        );
+        return Promise.resolve(new Response("StackAnvil Maven"));
+      },
+    );
+    const body = yield* text(response);
+    expect(body).toBe("StackAnvil Maven");
+  }),
 );

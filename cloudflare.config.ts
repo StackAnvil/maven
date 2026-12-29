@@ -10,11 +10,7 @@ export default defineConfig({
     observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
     triggers: [
       triggers.fetch({
-        pattern: "stackanvil-maven.pistonmaster.net/io/github/stackanvil/*",
-        zone: "pistonmaster.net",
-      }),
-      triggers.fetch({
-        pattern: "stackanvil-maven.pistonmaster.net/dev/opencollab/*",
+        pattern: "stackanvil-maven.pistonmaster.net/*",
         zone: "pistonmaster.net",
       }),
     ],

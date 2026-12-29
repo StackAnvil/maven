@@ -89,7 +89,7 @@ Run `bun scripts/check-publication.ts` to repeat the public checks. The index ch
 
 To import one release, dispatch the publishing workflow with its `tag` input, or run `bun scripts/import-release.ts stack-v0.4.4`. Pushes deploy the committed Maven files. Scheduled and manual runs import new releases before deployment.
 
-To deploy the download Worker, run `bun install --frozen-lockfile`, then `bun run deploy`. Its routes cover `/io/github/stackanvil/*` and `/dev/opencollab/*` and require a proxied DNS record for `stackanvil-maven.pistonmaster.net`. The Worker reads each JAR's `.url` file from this repository and accepts only StackAnvil release downloads from StackAnvil/patches and StackAnvil/libdatachannel-java. It passes legacy JAR requests to GitHub Pages.
+To deploy the download Worker, run `bun install --frozen-lockfile`, then `bun run deploy`. The Worker handles the entire proxied hostname `stackanvil-maven.pistonmaster.net`. Cloudflare manages the public certificate. Keep the GitHub Pages custom domain empty so the Worker can fetch static files over HTTPS from `https://stackanvil.github.io/maven/` without a redirect loop. The Worker reads each JAR's `.url` file from this repository and accepts only StackAnvil release downloads from StackAnvil/patches and StackAnvil/libdatachannel-java. It passes legacy JAR requests to GitHub Pages.
 
 Earlier `viafabricplus-stackanvil` and `viafabricplus-api-stackanvil` versions remain available for existing consumers. New releases use a pinned upstream ViaFabricPlus build and do not publish those two coordinates.
 
