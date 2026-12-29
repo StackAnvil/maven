@@ -817,7 +817,7 @@ for (const library of singleModuleLibraries) {
         const source = yield* temporaryDirectory("library-source-");
         const site = yield* temporaryDirectory("library-site-");
         const tree = "b".repeat(40);
-        const version = `0.1.0-dev.${tree}`;
+        const version = `${["bedrock-blocks", "bedrock-movement", "bedrock-particles", "json-ui", "persona"].includes(library) ? "0.2.0" : "0.1.0"}-dev.${tree}`;
         const directory = path.join(source, library, version);
         yield* fs.makeDirectory(directory, { recursive: true });
         const data = new TextEncoder().encode("test publication");

@@ -997,6 +997,11 @@ export const singleModuleLibraries = [
   "bedrock-emotes",
   "bedrock-marketplace",
   "bedrock-inventory",
+  "bedrock-lighting",
+  "bedrock-fonts",
+  "bedrock-hud",
+  "bedrock-crafting",
+  "bedrock-party",
 ] as const;
 
 /** Import only expected publications. Keep stable Maven metadata unchanged. */
@@ -1009,7 +1014,15 @@ export const importLibrary = Effect.fn("importLibrary")(function* (
   if (!/^[0-9a-f]{40}$/u.test(tree))
     return yield* ReleaseImportError.make({ message: "Invalid library tree ID" });
   const { path, site } = yield* layout;
-  const version = `${library === "oreui" ? "0.1.1" : "0.1.0"}-dev.${tree}`;
+  const base =
+    library === "oreui"
+      ? "0.1.1"
+      : ["bedrock-blocks", "bedrock-movement", "bedrock-particles", "json-ui", "persona"].includes(
+            library,
+          )
+        ? "0.2.0"
+        : "0.1.0";
+  const version = `${base}-dev.${tree}`;
   const modules =
     library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : [library];
   const files = new Map<string, Uint8Array>();

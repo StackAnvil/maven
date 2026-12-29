@@ -102,7 +102,7 @@ StackAnvil is independent of the upstream projects. Keep upstream copyright and 
 The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
 Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
 
-For the following Java libraries, use `net.pistonmaster.stackanvil:<artifact>:0.1.0`.
+Use `net.pistonmaster.stackanvil:<artifact>:<version>`. Use `0.2.0` for `bedrock-blocks`, `bedrock-movement`, `bedrock-particles`, `json-ui` and `persona`. Use `0.1.0` for the other libraries in this table.
 Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
 
 | Artifact                                                                                        | Purpose                                                 |
@@ -124,6 +124,11 @@ Use Maven Central and this repository. NetherNet also needs the [OpenCollab snap
 | [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)           | Load emote packs and manage playback and chat           |
 | [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace) | Look up products and validate owned skin packs          |
 | [bedrock-inventory](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-inventory)     | Plan transfers, trades and recipe lists                 |
+| [bedrock-lighting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-lighting)       | Compute sky and block light across chunk boundaries     |
+| [bedrock-fonts](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-fonts)             | Measure font coverage and rasterize glyph pages         |
+| [bedrock-hud](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-hud)                 | Track HUD state and project locator markers             |
+| [bedrock-crafting](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-crafting)       | Search recipes and count ingredient rounds              |
+| [bedrock-party](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-party)             | Manage party membership, invitations and chat           |
 
 ### OreUI
 

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-fonts",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-fonts-0.1.0.jar",
+          "url": "bedrock-fonts-0.1.0.jar",
+          "size": 22407,
+          "sha512": "45c674c478006a1f2f479ad014b9f7150d06890fe376396b783ebe93ebddd253d84326d0ef437a4ad8c06821aedbaf31c07c8268c2ed2af7e702bc53690b4118",
+          "sha256": "a5566b598837e3b8a6aaa2f459e4b1f48aa262ad2ba9b2fbc1008e85169a3d5e",
+          "sha1": "751e73cabc769e9efc281a548a4e31122b550e61",
+          "md5": "50cf938e8b1e51b7ec44e1d640da1031"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-fonts-0.1.0.jar",
+          "url": "bedrock-fonts-0.1.0.jar",
+          "size": 22407,
+          "sha512": "45c674c478006a1f2f479ad014b9f7150d06890fe376396b783ebe93ebddd253d84326d0ef437a4ad8c06821aedbaf31c07c8268c2ed2af7e702bc53690b4118",
+          "sha256": "a5566b598837e3b8a6aaa2f459e4b1f48aa262ad2ba9b2fbc1008e85169a3d5e",
+          "sha1": "751e73cabc769e9efc281a548a4e31122b550e61",
+          "md5": "50cf938e8b1e51b7ec44e1d640da1031"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-fonts-0.1.0-sources.jar",
+          "url": "bedrock-fonts-0.1.0-sources.jar",
+          "size": 7011,
+          "sha512": "b1dcd28238aafeed557aa446119924d753b2d1e21b7f81c1303fa610d42375dc03f37b7b19718ee4b0a5b13d0b82c4a64a232701edaab1d1dfe7db26597b0a32",
+          "sha256": "dd718280a98d6c96241418902eef633c6281d8e5da9441a6ef53ca2b734a0f20",
+          "sha1": "fe770795fdb5ad8ef17653b0bfb6308256c9c5a0",
+          "md5": "57cb58174d464b71eef2f37529498109"
+        }
+      ]
+    }
+  ]
+}
