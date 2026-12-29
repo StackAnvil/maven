@@ -15,7 +15,7 @@ import {
   hasPublishedRelease,
   importForkDependencies,
   importJar,
-  importOreUi,
+  importLibrary,
   platformLayer,
   rewritePom,
   runCommand,
@@ -798,10 +798,42 @@ effectTest(
       const jar = path.join(directory, `oreui-core-${version}.jar`);
       yield* write(jar, "changed");
       yield* write(`${jar}.sha256`, "0".repeat(64));
-      const error = yield* Effect.flip(importOreUi(source, tree, site));
+      const error = yield* Effect.flip(importLibrary("oreui", source, tree, site));
       expect(error).toBeInstanceOf(ChecksumMismatchError);
       const entries = yield* list(site);
       expect(entries).toEqual([]);
+    }),
+  { layer: platformLayer },
+);
+
+effectTest(
+  "Bedrock Audio publishes only verified files and cannot overwrite a version",
+  () =>
+    Effect.gen(function* () {
+      const path = yield* Path.Path;
+      const fs = yield* FileSystem.FileSystem;
+      const source = yield* temporaryDirectory("audio-source-");
+      const site = yield* temporaryDirectory("audio-site-");
+      const tree = "b".repeat(40);
+      const version = `0.1.0-dev.${tree}`;
+      const directory = path.join(source, "bedrock-audio", version);
+      yield* fs.makeDirectory(directory, { recursive: true });
+      const data = new TextEncoder().encode("test publication");
+      const hash = yield* hex(Digest.sha256, data);
+      for (const suffix of [".jar", "-sources.jar", ".pom", ".module"]) {
+        const file = path.join(directory, `bedrock-audio-${version}${suffix}`);
+        yield* write(file, data);
+        yield* write(`${file}.sha256`, hash);
+      }
+      yield* write(path.join(directory, "extra.jar"), data);
+      yield* importLibrary("bedrock-audio", source, tree, site);
+      const publicationDir = path.join(site, "net/pistonmaster/stackanvil/bedrock-audio", version);
+      const files = yield* list(publicationDir);
+      expect(files).not.toContain("extra.jar");
+      const content = yield* read(path.join(publicationDir, `bedrock-audio-${version}.jar`));
+      expect(content).toBe("test publication");
+      const error = yield* Effect.flip(importLibrary("bedrock-audio", source, tree, site));
+      expect(error.message).toContain("Already published");
     }),
   { layer: platformLayer },
 );

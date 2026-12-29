@@ -97,9 +97,15 @@ GitHub retains the build artifact for 90 days. The scheduled importer must proce
 
 StackAnvil is independent of the upstream projects. Keep upstream copyright and license notices when using these artifacts.
 
-## OreUI
+## Standalone libraries
 
-[OreUI](https://github.com/StackAnvil/oreui) has its own version numbers.
+The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
+Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
+[Bedrock Audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio) decodes FSB5 and SAOP files. Use `net.pistonmaster.stackanvil:bedrock-audio:0.1.0` for the stable release.
+
+### OreUI
+
+[OreUI](https://github.com/StackAnvil/patches/tree/main/libs/oreui) has its own version numbers.
 Allow the group `net.pistonmaster.stackanvil` in your repository filter.
 Version `0.1.0` provides `oreui-core`, `oreui-minecraft` for Minecraft 26.4.1
 and `oreui-native` for the six supported desktop platforms.

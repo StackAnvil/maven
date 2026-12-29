@@ -979,18 +979,21 @@ if (import.meta.main) {
   );
 }
 
-/** Only copy the three expected publications. Stable Maven metadata stays unchanged. */
-export const importOreUi = Effect.fn("importOreUi")(function* (
+/** Import only expected publications. Keep stable Maven metadata unchanged. */
+export const importLibrary = Effect.fn("importLibrary")(function* (
+  library: "oreui" | "bedrock-audio",
   source: string,
   tree: string,
   repository?: string,
 ) {
   if (!/^[0-9a-f]{40}$/u.test(tree))
-    return yield* ReleaseImportError.make({ message: "Invalid OreUI tree ID" });
+    return yield* ReleaseImportError.make({ message: "Invalid library tree ID" });
   const { path, site } = yield* layout;
-  const version = `0.1.1-dev.${tree}`;
+  const version = `${library === "oreui" ? "0.1.1" : "0.1.0"}-dev.${tree}`;
+  const modules =
+    library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : ["bedrock-audio"];
   const files = new Map<string, Uint8Array>();
-  for (const module of ["oreui-core", "oreui-minecraft", "oreui-native"]) {
+  for (const module of modules) {
     const destination = path.join(
       repository ?? site,
       "net/pistonmaster/stackanvil",
