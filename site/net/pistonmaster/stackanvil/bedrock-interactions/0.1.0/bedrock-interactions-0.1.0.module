@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-interactions",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-interactions-0.1.0.jar",
+          "url": "bedrock-interactions-0.1.0.jar",
+          "size": 18072,
+          "sha512": "d38145cbfd387de1b99e3ba9d9d020396f6f803066379e74d08616cf4924cd6088948b80a00fa816e693039704b46b666ae3e5216623d282fb404ada117698b0",
+          "sha256": "6778c9ff8f761cab3cc1e633761d43176556bb72b285f8a925158251d4986ffc",
+          "sha1": "77248f36c92c270b4e4537393716f3b471497b53",
+          "md5": "f1b30d871a74f67bd3b99a644b970cac"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-interactions-0.1.0.jar",
+          "url": "bedrock-interactions-0.1.0.jar",
+          "size": 18072,
+          "sha512": "d38145cbfd387de1b99e3ba9d9d020396f6f803066379e74d08616cf4924cd6088948b80a00fa816e693039704b46b666ae3e5216623d282fb404ada117698b0",
+          "sha256": "6778c9ff8f761cab3cc1e633761d43176556bb72b285f8a925158251d4986ffc",
+          "sha1": "77248f36c92c270b4e4537393716f3b471497b53",
+          "md5": "f1b30d871a74f67bd3b99a644b970cac"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-interactions-0.1.0-sources.jar",
+          "url": "bedrock-interactions-0.1.0-sources.jar",
+          "size": 3323,
+          "sha512": "50dd880c1ff544c5383f96feffad576fdb38bf77e4788de6ae487a2e0651621a32c13c74f0b378f4acebed79ecaadab7615406a37e1d35ac9a93e8f910cf4cf6",
+          "sha256": "c7370cedb5713cee20e62779df5222eeb884bd95661df0366c7b4c80c01cb519",
+          "sha1": "c8f1f0c34e74403253cea8f1ad6787a533a4e3d1",
+          "md5": "26bac6308e898ff85b736d2c3ba23d85"
+        }
+      ]
+    }
+  ]
+}

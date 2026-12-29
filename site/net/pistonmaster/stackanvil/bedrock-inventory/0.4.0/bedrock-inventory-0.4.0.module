@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-inventory",
+    "version": "0.4.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-inventory-0.4.0.jar",
+          "url": "bedrock-inventory-0.4.0.jar",
+          "size": 47925,
+          "sha512": "f40ad7bd98c7a15da4ea10670eb9c8dbe5d268d7f427f7b3856f21f640a784d05062982fd401b94c59e98b125ff8b9a2e4a9ad557f67dd8c79882b61b92b96e2",
+          "sha256": "6638eb42d8a0b1f9f381a363709785e4dd63fd239ba8641fd1514c1b28d4e859",
+          "sha1": "5e29f3641396df64fffbf311f2161cf23cb359e8",
+          "md5": "40c361b57f38be1638f265d1db7f3e00"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-inventory-0.4.0.jar",
+          "url": "bedrock-inventory-0.4.0.jar",
+          "size": 47925,
+          "sha512": "f40ad7bd98c7a15da4ea10670eb9c8dbe5d268d7f427f7b3856f21f640a784d05062982fd401b94c59e98b125ff8b9a2e4a9ad557f67dd8c79882b61b92b96e2",
+          "sha256": "6638eb42d8a0b1f9f381a363709785e4dd63fd239ba8641fd1514c1b28d4e859",
+          "sha1": "5e29f3641396df64fffbf311f2161cf23cb359e8",
+          "md5": "40c361b57f38be1638f265d1db7f3e00"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-inventory-0.4.0-sources.jar",
+          "url": "bedrock-inventory-0.4.0-sources.jar",
+          "size": 15420,
+          "sha512": "a5ec058d1c641c9da2f337b8acafc41966289cc7110b245c7097785ba11a1d8d9eb151a4de8f03529205e6723a1745b502b260cc34d4d04e53c3dbb21c1b6237",
+          "sha256": "86eda398b7e57704efedfe56a074dafee3f220b4c16115d2a6d01d1f551f27d3",
+          "sha1": "42498750f7fe182f67c6de5b703195b648ad0551",
+          "md5": "c67c4e0910560c26dc5dd253db60b813"
+        }
+      ]
+    }
+  ]
+}

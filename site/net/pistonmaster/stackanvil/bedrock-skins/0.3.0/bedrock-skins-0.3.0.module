@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-skins",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-skins-0.3.0.jar",
+          "url": "bedrock-skins-0.3.0.jar",
+          "size": 24200,
+          "sha512": "70b7363179051681957548b471fc88904ccd4a25625fb84ba9e5695a383d60d4a78d629a5e1bee0c2f92bb99ed69c21174957521b88d57ad54af950ad0789cc1",
+          "sha256": "dde84cf82778941c92c4585eeb760a958bbcd224f59706eef6049a481fd850f2",
+          "sha1": "5ce5f81a952f06b0218c6f92657a0b2b5a573644",
+          "md5": "5d3c0835413d4a6fd8dc20788cf0c4d0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-skins-0.3.0.jar",
+          "url": "bedrock-skins-0.3.0.jar",
+          "size": 24200,
+          "sha512": "70b7363179051681957548b471fc88904ccd4a25625fb84ba9e5695a383d60d4a78d629a5e1bee0c2f92bb99ed69c21174957521b88d57ad54af950ad0789cc1",
+          "sha256": "dde84cf82778941c92c4585eeb760a958bbcd224f59706eef6049a481fd850f2",
+          "sha1": "5ce5f81a952f06b0218c6f92657a0b2b5a573644",
+          "md5": "5d3c0835413d4a6fd8dc20788cf0c4d0"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-skins-0.3.0-sources.jar",
+          "url": "bedrock-skins-0.3.0-sources.jar",
+          "size": 9992,
+          "sha512": "17e83112ac0aef5116c4cf47d6ae2ae8584afa9f9e372f1547c9fdbb4897bd21916a6c5797bc1ffaa4572f02634f2b1e92287fe21fb90d4ed92081ed8e1823dc",
+          "sha256": "e58ba1d3da2cf5885ccc1c5c2ced8b725edbb8d1d87d49fb2bd330e2ca6cde49",
+          "sha1": "1b7a74b4a972578381d0e65b0ae997ec57b7496a",
+          "md5": "929bb5c31d6d4123513161d1779baf21"
+        }
+      ]
+    }
+  ]
+}

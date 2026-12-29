@@ -817,12 +817,14 @@ for (const library of singleModuleLibraries) {
         const source = yield* temporaryDirectory("library-source-");
         const site = yield* temporaryDirectory("library-site-");
         const tree = "b".repeat(40);
-        const version = `${["bedrock-movement", "json-ui", "bedrock-inventory", "bedrock-particles", "bedrock-assets", "persona", "bedrock-forms", "bedrock-audio", "bedrock-blocks"].includes(library) ? "0.3.0" : ["bedrock-camera", "bedrock-hud", "bedrock-replay", "bedrock-emotes", "bedrock-environment", "bedrock-crafting", "bedrock-skins", "bedrock-commands", "bedrock-text"].includes(library) ? "0.2.0" : "0.1.0"}-dev.${tree}`;
+        const version = `${["bedrock-forms", "bedrock-inventory", "bedrock-movement", "bedrock-particles", "json-ui"].includes(library) ? "0.4.0" : ["bedrock-assets", "bedrock-audio", "bedrock-blocks", "bedrock-crafting", "bedrock-environment", "bedrock-hud", "bedrock-replay", "bedrock-skins", "persona"].includes(library) ? "0.3.0" : ["bedrock-animation", "bedrock-camera", "bedrock-chunks", "bedrock-commands", "bedrock-emotes", "bedrock-text"].includes(library) ? "0.2.0" : "0.1.0"}-dev.${tree}`;
         const directory = path.join(source, library, version);
         yield* fs.makeDirectory(directory, { recursive: true });
         const data = new TextEncoder().encode("test publication");
         const hash = yield* hex(Digest.sha256, data);
-        for (const suffix of [".jar", "-sources.jar", ".pom", ".module"]) {
+        for (const suffix of library === "bedrock-bom"
+          ? [".pom", ".module"]
+          : [".jar", "-sources.jar", ".pom", ".module"]) {
           const file = path.join(directory, `${library}-${version}${suffix}`);
           yield* write(file, data);
           yield* write(`${file}.sha256`, hash);
@@ -832,7 +834,8 @@ for (const library of singleModuleLibraries) {
         const publicationDir = path.join(site, "net/pistonmaster/stackanvil", library, version);
         const files = yield* list(publicationDir);
         expect(files).not.toContain("extra.jar");
-        const content = yield* read(path.join(publicationDir, `${library}-${version}.jar`));
+        const content = yield* read(path.join(publicationDir, `${library}-${version}.pom`));
+        expect(files.includes(`${library}-${version}.jar`)).toBe(library !== "bedrock-bom");
         expect(content).toBe("test publication");
         const error = yield* Effect.flip(importLibrary(library, source, tree, site));
         expect(error.message).toContain("Already published");

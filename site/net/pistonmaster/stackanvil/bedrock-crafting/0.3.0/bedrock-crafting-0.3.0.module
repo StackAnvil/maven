@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-crafting",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-crafting-0.3.0.jar",
+          "url": "bedrock-crafting-0.3.0.jar",
+          "size": 81137,
+          "sha512": "f9f7ca9fd3ecbdef01e350909d0d8555a992ea3112e800fa4ec044ed3df902da7487a10ca9403f2f047b4933a60cb114f9a5c6c419c4c811bcabd560bf73c69b",
+          "sha256": "5f91ac6aec3f169b4c4f72940680fc80d4630d2986ed76c193c3dd29be30fd51",
+          "sha1": "a46b99b48f67f78d18a8b9af6f44a58140767904",
+          "md5": "93b0cf1b68e3f092b074b4d4aa6a5de8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-crafting-0.3.0.jar",
+          "url": "bedrock-crafting-0.3.0.jar",
+          "size": 81137,
+          "sha512": "f9f7ca9fd3ecbdef01e350909d0d8555a992ea3112e800fa4ec044ed3df902da7487a10ca9403f2f047b4933a60cb114f9a5c6c419c4c811bcabd560bf73c69b",
+          "sha256": "5f91ac6aec3f169b4c4f72940680fc80d4630d2986ed76c193c3dd29be30fd51",
+          "sha1": "a46b99b48f67f78d18a8b9af6f44a58140767904",
+          "md5": "93b0cf1b68e3f092b074b4d4aa6a5de8"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-crafting-0.3.0-sources.jar",
+          "url": "bedrock-crafting-0.3.0-sources.jar",
+          "size": 55255,
+          "sha512": "6889b3b90f74b0aa99ad6f64693b37a1e386df323f9714189e5e145cc9dfd06198426edee61b9e0be8644dc1833ff43e25016804980af9cdf31228879668d25d",
+          "sha256": "b2d334eb7fe37546dc49c31eab6f9a03d64560bf7ab9ed6ebcd2a9a170db9bc4",
+          "sha1": "cd2ca5935df03723137041e3b81a8cbe0e8307b2",
+          "md5": "de59f6ffa3ae7f2b67498b0cfed316db"
+        }
+      ]
+    }
+  ]
+}

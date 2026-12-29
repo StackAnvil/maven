@@ -998,6 +998,12 @@ export const singleModuleLibraries = [
   "bedrock-marketplace",
   "bedrock-inventory",
   "bedrock-maps",
+  "bedrock-actors",
+  "bedrock-containers",
+  "bedrock-resource-packs",
+  "bedrock-models",
+  "bedrock-interactions",
+  "bedrock-bom",
   "bedrock-animation",
   "bedrock-chunks",
   "bedrock-attributes",
@@ -1028,30 +1034,35 @@ export const importLibrary = Effect.fn("importLibrary")(function* (
     library === "oreui"
       ? "0.1.1"
       : [
-            "bedrock-movement",
-            "json-ui",
-            "bedrock-inventory",
-            "bedrock-particles",
-            "bedrock-assets",
-            "persona",
             "bedrock-forms",
-            "bedrock-audio",
-            "bedrock-blocks",
+            "bedrock-inventory",
+            "bedrock-movement",
+            "bedrock-particles",
+            "json-ui",
           ].includes(library)
-        ? "0.3.0"
+        ? "0.4.0"
         : [
-              "bedrock-camera",
+              "bedrock-assets",
+              "bedrock-audio",
+              "bedrock-blocks",
+              "bedrock-crafting",
+              "bedrock-environment",
               "bedrock-hud",
               "bedrock-replay",
-              "bedrock-emotes",
-              "bedrock-environment",
-              "bedrock-crafting",
               "bedrock-skins",
-              "bedrock-commands",
-              "bedrock-text",
+              "persona",
             ].includes(library)
-          ? "0.2.0"
-          : "0.1.0";
+          ? "0.3.0"
+          : [
+                "bedrock-animation",
+                "bedrock-camera",
+                "bedrock-chunks",
+                "bedrock-commands",
+                "bedrock-emotes",
+                "bedrock-text",
+              ].includes(library)
+            ? "0.2.0"
+            : "0.1.0";
   const version = `${base}-dev.${tree}`;
   const modules =
     library === "oreui" ? ["oreui-core", "oreui-minecraft", "oreui-native"] : [library];
@@ -1065,7 +1076,9 @@ export const importLibrary = Effect.fn("importLibrary")(function* (
     );
     if (yield* exists(destination))
       return yield* ReleaseImportError.make({ message: `Already published ${module} ${version}` });
-    for (const suffix of [".jar", "-sources.jar", ".pom", ".module"]) {
+    for (const suffix of library === "bedrock-bom"
+      ? [".pom", ".module"]
+      : [".jar", "-sources.jar", ".pom", ".module"]) {
       const file = `${module}-${version}${suffix}`;
       const input = path.join(source, module, version, file);
       const bytes = yield* readBytes(input);

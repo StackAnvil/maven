@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-animation",
+    "version": "0.2.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.2.0.jar",
+          "url": "bedrock-animation-0.2.0.jar",
+          "size": 24616,
+          "sha512": "720ec38a8cbb858059e8e2ccfd92021398993adcad57eae2e6a505c766d41af55dde916a5944542cce73343337a002369aace7fb101e33abb2152cfcac13a572",
+          "sha256": "148b8632bdf6bb0c3c758b7ce43eec651accb4549ab8ae7eae07e7a50cfbcef4",
+          "sha1": "bc6cc6a31cb17be32ab0b4fe6ee6c1f5409b0e0c",
+          "md5": "0a2724f49af4e4471bd7a6e8a3c432fd"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.2.0.jar",
+          "url": "bedrock-animation-0.2.0.jar",
+          "size": 24616,
+          "sha512": "720ec38a8cbb858059e8e2ccfd92021398993adcad57eae2e6a505c766d41af55dde916a5944542cce73343337a002369aace7fb101e33abb2152cfcac13a572",
+          "sha256": "148b8632bdf6bb0c3c758b7ce43eec651accb4549ab8ae7eae07e7a50cfbcef4",
+          "sha1": "bc6cc6a31cb17be32ab0b4fe6ee6c1f5409b0e0c",
+          "md5": "0a2724f49af4e4471bd7a6e8a3c432fd"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.2.0-sources.jar",
+          "url": "bedrock-animation-0.2.0-sources.jar",
+          "size": 5089,
+          "sha512": "a3fd942a65854c03dbba859f3bf815359146f07cef88ac4c695021037243652b0ddf6a051c003f677d3bb981218d9093defb90bc8230af2d8cca60edcb239ce0",
+          "sha256": "d7bc1e313ac05855f29c76b85d6282584b619a6fbe348b48d969c4cb060705a0",
+          "sha1": "81972cc8c1bb286318cdcd7a7d574a8e6dbf7664",
+          "md5": "efb0dfa5f3baf92f3b33ef2e768964be"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-actors",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.1.0.jar",
+          "url": "bedrock-actors-0.1.0.jar",
+          "size": 17018,
+          "sha512": "e8b62d887cf58011cd80c0fb7d64b4d35ba40808d369a58e43b00c9f56baaceb90f6d79ad270cc82ad31075729321262d85f871716061825f26927488949b929",
+          "sha256": "a9b86fcb0721d5887e5987b56037ef72a661f8e2271be70e306b5fbb374a1480",
+          "sha1": "0504ad896b2b1cfc2a55ecd2d830231965b4af81",
+          "md5": "37a2b6004a9c212e87b23047d47a8d6a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.1.0.jar",
+          "url": "bedrock-actors-0.1.0.jar",
+          "size": 17018,
+          "sha512": "e8b62d887cf58011cd80c0fb7d64b4d35ba40808d369a58e43b00c9f56baaceb90f6d79ad270cc82ad31075729321262d85f871716061825f26927488949b929",
+          "sha256": "a9b86fcb0721d5887e5987b56037ef72a661f8e2271be70e306b5fbb374a1480",
+          "sha1": "0504ad896b2b1cfc2a55ecd2d830231965b4af81",
+          "md5": "37a2b6004a9c212e87b23047d47a8d6a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.1.0-sources.jar",
+          "url": "bedrock-actors-0.1.0-sources.jar",
+          "size": 3199,
+          "sha512": "da1b9c53708a2cafd876132790f6964d0b80cc30c8afdad8b7a185f40dba70e559a4ab5c0a4bb5c15b8389d7ab9968567444f51e11c62468c4e9fab8e387a351",
+          "sha256": "43744457d62bd04c894e181dfbe4fb9c076e2eb67eec68d102e2b2c75058ff08",
+          "sha1": "8e8c7b9d028072b9f73068f4d61d1e3a4f5e0f1d",
+          "md5": "fc1ce2bd408df05ae77299afb5ebce3f"
+        }
+      ]
+    }
+  ]
+}

@@ -62,8 +62,9 @@ jobs:
             [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
             case "$library" in
               oreui) coordinate="oreui-core/0.1.1-dev.$tree" ;;
-              bedrock-movement|json-ui|bedrock-inventory|bedrock-particles|bedrock-assets|persona|bedrock-forms|bedrock-audio|bedrock-blocks) coordinate="$library/0.3.0-dev.$tree" ;;
-              bedrock-camera|bedrock-hud|bedrock-replay|bedrock-emotes|bedrock-environment|bedrock-crafting|bedrock-skins|bedrock-commands|bedrock-text) coordinate="$library/0.2.0-dev.$tree" ;;
+              bedrock-forms|bedrock-inventory|bedrock-movement|bedrock-particles|json-ui) coordinate="$library/0.4.0-dev.$tree" ;;
+              bedrock-assets|bedrock-audio|bedrock-blocks|bedrock-crafting|bedrock-environment|bedrock-hud|bedrock-replay|bedrock-skins|persona) coordinate="$library/0.3.0-dev.$tree" ;;
+              bedrock-animation|bedrock-camera|bedrock-chunks|bedrock-commands|bedrock-emotes|bedrock-text) coordinate="$library/0.2.0-dev.$tree" ;;
               *) coordinate="$library/0.1.0-dev.$tree" ;;
             esac
             if [[ -d "site/net/pistonmaster/stackanvil/$coordinate" ]]; then continue; fi

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-containers",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-containers-0.1.0.jar",
+          "url": "bedrock-containers-0.1.0.jar",
+          "size": 18589,
+          "sha512": "79e0180e4143ea0f5740a3a75e68c2f134b0603e511d39bf979df92b155499efe7cbf3b25d35c7f316dca5d1ba82e214495b480541ce8434e0572de7bbe4e09e",
+          "sha256": "2ebe8f1b95488a0f3dec4e7f64220be455950ff12439b1cf72f859dee9d6783f",
+          "sha1": "74698790bc32c99462bb1a9f700b3576358f8841",
+          "md5": "89ef0c6922319dba7aeb1f76e12f4ce6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-containers-0.1.0.jar",
+          "url": "bedrock-containers-0.1.0.jar",
+          "size": 18589,
+          "sha512": "79e0180e4143ea0f5740a3a75e68c2f134b0603e511d39bf979df92b155499efe7cbf3b25d35c7f316dca5d1ba82e214495b480541ce8434e0572de7bbe4e09e",
+          "sha256": "2ebe8f1b95488a0f3dec4e7f64220be455950ff12439b1cf72f859dee9d6783f",
+          "sha1": "74698790bc32c99462bb1a9f700b3576358f8841",
+          "md5": "89ef0c6922319dba7aeb1f76e12f4ce6"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-containers-0.1.0-sources.jar",
+          "url": "bedrock-containers-0.1.0-sources.jar",
+          "size": 4246,
+          "sha512": "7f9d87563fe307959daf24abc71f0390bbc33cbbe0b70663c3b9606160352d9710e28f11f10d1a8e4aff9c33eddecdf69334c82ddf9081239bcee445cd3104fc",
+          "sha256": "2b20e9a79d353ad6e89abd250a1c432b8bbf2c125f5099ba8386ba5d435eb7c2",
+          "sha1": "78b82b0ccbfa34bba275b4140407344aa1fc7701",
+          "md5": "125465dfa1d2cfe4c340fb664df3ac34"
+        }
+      ]
+    }
+  ]
+}
