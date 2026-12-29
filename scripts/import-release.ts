@@ -979,9 +979,19 @@ if (import.meta.main) {
   );
 }
 
+export const singleModuleLibraries = [
+  "bedrock-audio",
+  "persona",
+  "bedrock-replay",
+  "nethernet",
+  "bedrock-particles",
+  "json-ui",
+  "bedrock-assets",
+] as const;
+
 /** Import only expected publications. Keep stable Maven metadata unchanged. */
 export const importLibrary = Effect.fn("importLibrary")(function* (
-  library: "oreui" | "bedrock-audio" | "persona",
+  library: "oreui" | (typeof singleModuleLibraries)[number],
   source: string,
   tree: string,
   repository?: string,

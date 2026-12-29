@@ -101,9 +101,19 @@ StackAnvil is independent of the upstream projects. Keep upstream copyright and 
 
 The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
 Development versions use each library’s Git tree ID. They leave the stable version indexes unchanged.
-[Bedrock Audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio) decodes FSB5 and SAOP files. Use `net.pistonmaster.stackanvil:bedrock-audio:0.1.0` for the stable release.
 
-[Persona](https://github.com/StackAnvil/patches/tree/main/libs/persona) assembles Character Creator models and animated textures. Use `net.pistonmaster.stackanvil:persona:0.1.0` for the stable release.
+For the following Java libraries, use `net.pistonmaster.stackanvil:<artifact>:0.1.0`.
+Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
+
+| Artifact                                                                                    | Purpose                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [bedrock-audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio)         | Decode FSB5 and SAOP audio                              |
+| [persona](https://github.com/StackAnvil/patches/tree/main/libs/persona)                     | Assemble Character Creator models and animated textures |
+| [bedrock-replay](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-replay)       | Record, inspect and replay packet journals              |
+| [nethernet](https://github.com/StackAnvil/patches/tree/main/libs/nethernet)                 | Discover LAN worlds and negotiate HTTP connections      |
+| [bedrock-particles](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-particles) | Schedule emitters and interpolate particle frames       |
+| [json-ui](https://github.com/StackAnvil/patches/tree/main/libs/json-ui)                     | Lay out resolved UI scenes and handle input             |
+| [bedrock-assets](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-assets)       | Verify and read bundled resource archives               |
 
 ### OreUI
 

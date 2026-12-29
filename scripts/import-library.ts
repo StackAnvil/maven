@@ -1,17 +1,17 @@
 import { runMain } from "@effect/platform-bun/BunRuntime";
 import { Effect } from "effect";
 
-import { importLibrary, platformLayer } from "./import-release.ts";
+import { importLibrary, platformLayer, singleModuleLibraries } from "./import-release.ts";
 
 if (import.meta.main) {
-  const [library, source, tree] = process.argv.slice(2);
-  if (
-    (library !== "oreui" && library !== "bedrock-audio" && library !== "persona") ||
-    source === undefined ||
-    tree === undefined
-  ) {
+  const [name, source, tree] = process.argv.slice(2);
+  const names = ["oreui", ...singleModuleLibraries] as const;
+  const library = names.find((candidate) => candidate === name);
+  if (name === "--list") {
+    process.stdout.write(`${names.join("\n")}\n`);
+  } else if (library === undefined || source === undefined || tree === undefined) {
     process.stderr.write(
-      "Usage: bun scripts/import-library.ts <oreui|bedrock-audio|persona> <directory> <tree>\n",
+      `Usage: bun scripts/import-library.ts <${names.join("|")}> <directory> <tree>\n`,
     );
     process.exitCode = 1;
   } else {

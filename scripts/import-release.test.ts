@@ -16,6 +16,7 @@ import {
   importForkDependencies,
   importJar,
   importLibrary,
+  singleModuleLibraries,
   platformLayer,
   rewritePom,
   runCommand,
@@ -806,7 +807,7 @@ effectTest(
   { layer: platformLayer },
 );
 
-for (const library of ["bedrock-audio", "persona"] as const) {
+for (const library of singleModuleLibraries) {
   effectTest(
     `${library} publishes only verified files and cannot overwrite a version`,
     () =>
