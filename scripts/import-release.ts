@@ -987,6 +987,11 @@ export const singleModuleLibraries = [
   "bedrock-particles",
   "json-ui",
   "bedrock-assets",
+  "bedrock-camera",
+  "bedrock-movement",
+  "bedrock-forms",
+  "bedrock-environment",
+  "bedrock-blocks",
 ] as const;
 
 /** Import only expected publications. Keep stable Maven metadata unchanged. */

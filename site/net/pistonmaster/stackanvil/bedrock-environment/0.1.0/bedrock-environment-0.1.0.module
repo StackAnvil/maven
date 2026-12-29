@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-environment",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-environment-0.1.0.jar",
+          "url": "bedrock-environment-0.1.0.jar",
+          "size": 34744,
+          "sha512": "e2467084455e9517c6444582215d3c84724491acaecca39cad3feef91836a53b8eb9b0ea0a68916e066068048d2ec407837e4ba777dfda054747363c13e6aeec",
+          "sha256": "4f2de3221e15a470ad1c51fbccd4000999b808fdf291a5c22b757c4b25c14cb4",
+          "sha1": "c037288edb990333c6f66667d6610d9bdbb01742",
+          "md5": "e96fb1fd2a2105f762febeeae0373724"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-environment-0.1.0.jar",
+          "url": "bedrock-environment-0.1.0.jar",
+          "size": 34744,
+          "sha512": "e2467084455e9517c6444582215d3c84724491acaecca39cad3feef91836a53b8eb9b0ea0a68916e066068048d2ec407837e4ba777dfda054747363c13e6aeec",
+          "sha256": "4f2de3221e15a470ad1c51fbccd4000999b808fdf291a5c22b757c4b25c14cb4",
+          "sha1": "c037288edb990333c6f66667d6610d9bdbb01742",
+          "md5": "e96fb1fd2a2105f762febeeae0373724"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-environment-0.1.0-sources.jar",
+          "url": "bedrock-environment-0.1.0-sources.jar",
+          "size": 15243,
+          "sha512": "1aac915fb8106669ac3f44ea2b7b9128b468b8c94554df92727ffda64e1bc1dc484bfff929085bea7a1c998961f381a3411affd6d44e52a9349f27232a89713b",
+          "sha256": "4bf74f46609450b0d040840805126199b932ff223e38e6a938ac550b6fcf230f",
+          "sha1": "0ef1f7814a2ae372702412c93e062b5e763c73a5",
+          "md5": "e71436e57fb2b74f14aa8ff4a0eb1d39"
+        }
+      ]
+    }
+  ]
+}

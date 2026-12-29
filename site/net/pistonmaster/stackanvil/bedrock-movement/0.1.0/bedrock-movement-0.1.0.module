@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-movement",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-movement-0.1.0.jar",
+          "url": "bedrock-movement-0.1.0.jar",
+          "size": 36617,
+          "sha512": "c11630529d572d2783dd91d80721164ce41845da50ae91c7c984017d83f94eb7f0625346812f4b5ac66536c958d6e8d735ac4294408f9335f67746e420b4b21c",
+          "sha256": "5e9303781c0bc34dc650e3b74667ceb6aa6b7fef831c59dc595f216266a5abab",
+          "sha1": "85c76f534f3dc08395c6ecff2ab7e61b3b180ccf",
+          "md5": "5933331680d826c53971ceea719e44ec"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-movement-0.1.0.jar",
+          "url": "bedrock-movement-0.1.0.jar",
+          "size": 36617,
+          "sha512": "c11630529d572d2783dd91d80721164ce41845da50ae91c7c984017d83f94eb7f0625346812f4b5ac66536c958d6e8d735ac4294408f9335f67746e420b4b21c",
+          "sha256": "5e9303781c0bc34dc650e3b74667ceb6aa6b7fef831c59dc595f216266a5abab",
+          "sha1": "85c76f534f3dc08395c6ecff2ab7e61b3b180ccf",
+          "md5": "5933331680d826c53971ceea719e44ec"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-movement-0.1.0-sources.jar",
+          "url": "bedrock-movement-0.1.0-sources.jar",
+          "size": 16959,
+          "sha512": "d83f34db9116e151453551caf29b07a07cabb4710d96bfc2a321f2a7fc10a9fa491791b9b25dacac25e211655aab6b58037819b9c674b027d3e33dfec336c1f8",
+          "sha256": "aa6e76f06b2d127710f1d152616386ef9abc1f8e6c03603a2df000619f410b33",
+          "sha1": "ff21613305ea3c1a333c8912b0bf181c1a46da6f",
+          "md5": "7a2fdfcd71e9bc4def6edb2d212159ea"
+        }
+      ]
+    }
+  ]
+}

@@ -105,15 +105,20 @@ Development versions use each library’s Git tree ID. They leave the stable ver
 For the following Java libraries, use `net.pistonmaster.stackanvil:<artifact>:0.1.0`.
 Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
 
-| Artifact                                                                                    | Purpose                                                 |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [bedrock-audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio)         | Decode FSB5 and SAOP audio                              |
-| [persona](https://github.com/StackAnvil/patches/tree/main/libs/persona)                     | Assemble Character Creator models and animated textures |
-| [bedrock-replay](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-replay)       | Record, inspect and replay packet journals              |
-| [nethernet](https://github.com/StackAnvil/patches/tree/main/libs/nethernet)                 | Discover LAN worlds and negotiate HTTP connections      |
-| [bedrock-particles](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-particles) | Schedule emitters and interpolate particle frames       |
-| [json-ui](https://github.com/StackAnvil/patches/tree/main/libs/json-ui)                     | Lay out resolved UI scenes and handle input             |
-| [bedrock-assets](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-assets)       | Verify and read bundled resource archives               |
+| Artifact                                                                                        | Purpose                                                 |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [bedrock-audio](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-audio)             | Decode FSB5 and SAOP audio                              |
+| [persona](https://github.com/StackAnvil/patches/tree/main/libs/persona)                         | Assemble Character Creator models and animated textures |
+| [bedrock-replay](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-replay)           | Record, inspect and replay packet journals              |
+| [nethernet](https://github.com/StackAnvil/patches/tree/main/libs/nethernet)                     | Discover LAN worlds and negotiate HTTP connections      |
+| [bedrock-particles](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-particles)     | Schedule emitters and interpolate particle frames       |
+| [json-ui](https://github.com/StackAnvil/patches/tree/main/libs/json-ui)                         | Lay out resolved UI scenes and handle input             |
+| [bedrock-assets](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-assets)           | Verify and read bundled resource archives               |
+| [bedrock-camera](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-camera)           | Blend camera poses and sample paths and effects         |
+| [bedrock-movement](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-movement)       | Compute movement, friction and collision responses      |
+| [bedrock-forms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-forms)             | Validate and serialize server form responses            |
+| [bedrock-environment](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-environment) | Resolve fog layers and calculate lightmap colors        |
+| [bedrock-blocks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blocks)           | Compute block bounds, offsets and face lighting         |
 
 ### OreUI
 

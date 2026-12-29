@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-camera",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-camera-0.1.0.jar",
+          "url": "bedrock-camera-0.1.0.jar",
+          "size": 73035,
+          "sha512": "e403c94279e2ed19cd5c38621ddf8b7dc424276848b1d4d2d4f9bfd300153a3b97050f8bc70742450b63f43cd33e347ea47d3c33f711fbd84f385ca55ccffdd3",
+          "sha256": "804ebdeb0efcfd1a86e382615e616c51465962df0db69752e49f93aefb56708f",
+          "sha1": "fd96ce9820f8a92d9bccbde57515cdf80f7a588a",
+          "md5": "2472a03722e18ad90e71ac617ebe30b5"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-camera-0.1.0.jar",
+          "url": "bedrock-camera-0.1.0.jar",
+          "size": 73035,
+          "sha512": "e403c94279e2ed19cd5c38621ddf8b7dc424276848b1d4d2d4f9bfd300153a3b97050f8bc70742450b63f43cd33e347ea47d3c33f711fbd84f385ca55ccffdd3",
+          "sha256": "804ebdeb0efcfd1a86e382615e616c51465962df0db69752e49f93aefb56708f",
+          "sha1": "fd96ce9820f8a92d9bccbde57515cdf80f7a588a",
+          "md5": "2472a03722e18ad90e71ac617ebe30b5"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-camera-0.1.0-sources.jar",
+          "url": "bedrock-camera-0.1.0-sources.jar",
+          "size": 27848,
+          "sha512": "1029e5496f1856fce2311dd7c5fd92947de33ec39661674affd6d5429f6459952b6dc626c0f259297f941c8a61d3da4f2e5c46b5f42d42666a8190d01abfd352",
+          "sha256": "49792023cc73f36892bb05dbef7effe855e7cfd3adb3acd0152acbe5a9afbcbf",
+          "sha1": "b84172fc08a17f34b15f03d350e28f8a5e1a4169",
+          "md5": "7e541940256764016be180c31ba69e8f"
+        }
+      ]
+    }
+  ]
+}
