@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-replay",
+    "version": "0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8.jar",
+          "url": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8.jar",
+          "size": 38836,
+          "sha512": "983c9945421d83e78c3b4a2ae79cfd6f49a3c2c1c98d5dedbb849b25e608593f657c0f4dcdf5edd0174b04027a6fc1bf08384347541c6ae67c40110451852cb4",
+          "sha256": "4641ba17d0e310173260fc6f708b71b1c24849151aa95f73319d1f1c5d4d65aa",
+          "sha1": "c6d4563fb299923f0480c7b1f9cbb0836c69f399",
+          "md5": "1cff3c7833fef84694a687721cc840ce"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8.jar",
+          "url": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8.jar",
+          "size": 38836,
+          "sha512": "983c9945421d83e78c3b4a2ae79cfd6f49a3c2c1c98d5dedbb849b25e608593f657c0f4dcdf5edd0174b04027a6fc1bf08384347541c6ae67c40110451852cb4",
+          "sha256": "4641ba17d0e310173260fc6f708b71b1c24849151aa95f73319d1f1c5d4d65aa",
+          "sha1": "c6d4563fb299923f0480c7b1f9cbb0836c69f399",
+          "md5": "1cff3c7833fef84694a687721cc840ce"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8-sources.jar",
+          "url": "bedrock-replay-0.4.0-dev.12279a1696cefc75ac9fe4036fca72066812f19b2dfb74a9d7ce6dede7c280c8-sources.jar",
+          "size": 10545,
+          "sha512": "0899748ed1d25e4e7550ee93d6d0a96ce28dda80f391d87b51c0948c7a13f7991e79ec18fffef45fd3fad8d7ba4ebbebc4b9b2ec394e3c279305cf120c2fcdd5",
+          "sha256": "fefa798cbbaf7e0c1381db24603641bab7b9e607fd5a57a38d069280a2a5cd71",
+          "sha1": "396247efce234fbcebe65db614686dd3a59e6058",
+          "md5": "695f8267e9e980cbcc157d6ec86037e7"
+        }
+      ]
+    }
+  ]
+}

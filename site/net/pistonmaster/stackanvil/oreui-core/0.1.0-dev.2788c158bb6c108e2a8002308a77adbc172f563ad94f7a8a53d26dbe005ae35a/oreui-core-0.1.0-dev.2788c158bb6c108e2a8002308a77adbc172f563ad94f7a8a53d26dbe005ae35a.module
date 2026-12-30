@@ -1,0 +1,112 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "oreui-core",
+    "version": "0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a.jar",
+          "url": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a.jar",
+          "size": 95438,
+          "sha512": "de31fd5deec43bcda9d03e2679d3b0406fd6d46600f91f6042c8feebaf165b487e8a61b5613ffad8d407bf215c4214288929be1a0564f378df29ebd8a05b6614",
+          "sha256": "e968c8f000b55db47fbfe20234ab37071a3dd9cb3ad6644efcb6bd6e2c39891d",
+          "sha1": "0b1fc6bb2f3de6c26eeb8f154536d2dd085cb3b8",
+          "md5": "1fa3f4a5d636b941c101428f9b8451d0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.tukaani",
+          "module": "xz",
+          "version": {
+            "requires": "1.12"
+          }
+        },
+        {
+          "group": "org.lwjgl",
+          "module": "lwjgl-freetype",
+          "version": {
+            "requires": "3.4.3-mojang-2.15.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a.jar",
+          "url": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a.jar",
+          "size": 95438,
+          "sha512": "de31fd5deec43bcda9d03e2679d3b0406fd6d46600f91f6042c8feebaf165b487e8a61b5613ffad8d407bf215c4214288929be1a0564f378df29ebd8a05b6614",
+          "sha256": "e968c8f000b55db47fbfe20234ab37071a3dd9cb3ad6644efcb6bd6e2c39891d",
+          "sha1": "0b1fc6bb2f3de6c26eeb8f154536d2dd085cb3b8",
+          "md5": "1fa3f4a5d636b941c101428f9b8451d0"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a-sources.jar",
+          "url": "oreui-core-0.1.0-dev.2788c158bb6c108e2a8002308a77adbc172f563ad94f7a8a53d26dbe005ae35a-sources.jar",
+          "size": 35311,
+          "sha512": "d429316122ba88d83a699240387eb346656b861ec7f460fed89157a26ce9587268abe6749b09e30085d1216cd97e4d3c15ca5ed8bbb09f36a09e8be45547ee64",
+          "sha256": "11ababe4a959aa4c92c8d7abfec854d88407e21b31c71948ed78afdd2c74fcfc",
+          "sha1": "d8b92278aa8421e79b17661bb54aaf79042e8869",
+          "md5": "6426690a09f3b85f952acac65d6f8468"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-commands",
+    "version": "0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662.jar",
+          "url": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662.jar",
+          "size": 19298,
+          "sha512": "b26fb02cdc78d4f8782e605c2d703dad7ce4bb6cc1507f39d3f9317976baed5c41165a8982ac3396ccc4ac0bca1fa0e61aaefc4ceb61f30597cd36cc0521f301",
+          "sha256": "b426c6bebd76705ed71a3f592d096f5461fd520edfac45cfdfa2cb7537e4bf96",
+          "sha1": "f6d9e2102c416ac8e0ca790e69d9e68108a38413",
+          "md5": "63e9f6843f1d87a9406f7f87ce6ea124"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662.jar",
+          "url": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662.jar",
+          "size": 19298,
+          "sha512": "b26fb02cdc78d4f8782e605c2d703dad7ce4bb6cc1507f39d3f9317976baed5c41165a8982ac3396ccc4ac0bca1fa0e61aaefc4ceb61f30597cd36cc0521f301",
+          "sha256": "b426c6bebd76705ed71a3f592d096f5461fd520edfac45cfdfa2cb7537e4bf96",
+          "sha1": "f6d9e2102c416ac8e0ca790e69d9e68108a38413",
+          "md5": "63e9f6843f1d87a9406f7f87ce6ea124"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662-sources.jar",
+          "url": "bedrock-commands-0.2.0-dev.140aba351ef9447441483f9a1e8be687c55f57b716288444daee0e298dfc3662-sources.jar",
+          "size": 3945,
+          "sha512": "6a9cc13c42f0178a39f0ac241552469dea91d392dc674e44da680894084a07ac5c883fc833cd3421b7370cc9c9cf27ff3e755aa700d35ecc7f5c546559f5edc6",
+          "sha256": "e505844ecfe96e67b539bd7129d988b00e56e9a909575a040f5cccae37227280",
+          "sha1": "420bc73f114f890b47bae01055fdfb94b37e2de8",
+          "md5": "83571b346a8eda1e5037500c3e077b25"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-animation",
+    "version": "0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6.jar",
+          "url": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6.jar",
+          "size": 25314,
+          "sha512": "f34d5e7df5fcf736df951c4bf8c01a51531a0584b5d0ce3b96bc2fa964f71da210b11b62296391f76bad124f4bd506117079393ff039bb241c42eb639bdf453a",
+          "sha256": "dcdf5c0ecf012bb6443b46494b8aaf77852faae032c1777b082b7333ebae9ce4",
+          "sha1": "6be4c92b1682bb09148318958940570da9efb694",
+          "md5": "77b5c5fa181edaede4a98ed302237e7a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6.jar",
+          "url": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6.jar",
+          "size": 25314,
+          "sha512": "f34d5e7df5fcf736df951c4bf8c01a51531a0584b5d0ce3b96bc2fa964f71da210b11b62296391f76bad124f4bd506117079393ff039bb241c42eb639bdf453a",
+          "sha256": "dcdf5c0ecf012bb6443b46494b8aaf77852faae032c1777b082b7333ebae9ce4",
+          "sha1": "6be4c92b1682bb09148318958940570da9efb694",
+          "md5": "77b5c5fa181edaede4a98ed302237e7a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6-sources.jar",
+          "url": "bedrock-animation-0.3.0-dev.9d2bc5874a2ab37112e85f0022180fca3d5f91493446e54cbba6079fd43e43c6-sources.jar",
+          "size": 6082,
+          "sha512": "cde21dadcf57b091135af1c3f847e581c384dc28d20276f91f907dfc4674f4a5a20c6852b89c03e874c4e6da212c6ceabf3f9d47aa177b51d0f806626e1ab834",
+          "sha256": "4786d5e1dfca88df3e1f23237d508f2dd31d1a01e2f5c257bf6cf71544a37e38",
+          "sha1": "21208575c3f6666c17fb8d01e0d0d3e31250ffec",
+          "md5": "64af50a36152c5cd5f0125beb003e7ac"
+        }
+      ]
+    }
+  ]
+}

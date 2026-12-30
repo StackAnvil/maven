@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-pack-conversion",
+    "version": "0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7.jar",
+          "url": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7.jar",
+          "size": 19094,
+          "sha512": "a064bbe89cbe78ad138c1c4663337bff69cb63da50cd9bf7167401da6592107cdf8ac4d4597d1b900d9a57b967793b1b2df0472bd225f381c22fecd356291e08",
+          "sha256": "534e1d30a36ea6080a0ae32207fb37e952ede8a091bf792f1c4fa3f5c519b2a5",
+          "sha1": "90693f20fd1fccd31e0f0092ea556a717e045f83",
+          "md5": "c33168738d536c1247eeb466b0cb5ba0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7.jar",
+          "url": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7.jar",
+          "size": 19094,
+          "sha512": "a064bbe89cbe78ad138c1c4663337bff69cb63da50cd9bf7167401da6592107cdf8ac4d4597d1b900d9a57b967793b1b2df0472bd225f381c22fecd356291e08",
+          "sha256": "534e1d30a36ea6080a0ae32207fb37e952ede8a091bf792f1c4fa3f5c519b2a5",
+          "sha1": "90693f20fd1fccd31e0f0092ea556a717e045f83",
+          "md5": "c33168738d536c1247eeb466b0cb5ba0"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7-sources.jar",
+          "url": "bedrock-pack-conversion-0.1.0-dev.ec7d985b910ae2023151a9573091b76f148d9a9e0e037043fbb515f86ed9c6b7-sources.jar",
+          "size": 3678,
+          "sha512": "4678ada9bba23493357bd5d7235fd869f00f01e693a652db5cf54349d976a362b5cbef5e7778cb3c2dfc9f1774a9d2418bd2583a6df610893958e6388aad3ba3",
+          "sha256": "a660babcabdc6e15632ca82f0f39598ded4146dcde113e117cbab7561d415764",
+          "sha1": "c0baeb8e6e3871839138dbe911c20d5820508001",
+          "md5": "9bc5ba68901ba46e80f0adf472e51702"
+        }
+      ]
+    }
+  ]
+}

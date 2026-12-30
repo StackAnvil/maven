@@ -1,0 +1,112 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "json-ui",
+    "version": "0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b.jar",
+          "url": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b.jar",
+          "size": 233672,
+          "sha512": "6bd8e21448ea9463cba6be4368e6d34752b7ddfa0ccdd671ef54facb60a3ebca5312a29401449ff4a11fbfa230b4c0df30db62fc41e6c295b62c5f848dedd69e",
+          "sha256": "9d5ba5548b529b6165cf1a069447e5ef0223c761e84e5a3192a90373f33fc165",
+          "sha1": "1d3481f8c427626eea06699c076d3a9c33eabb5d",
+          "md5": "1fd84d1f1b6ea18c57caad4fe9423111"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b.jar",
+          "url": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b.jar",
+          "size": 233672,
+          "sha512": "6bd8e21448ea9463cba6be4368e6d34752b7ddfa0ccdd671ef54facb60a3ebca5312a29401449ff4a11fbfa230b4c0df30db62fc41e6c295b62c5f848dedd69e",
+          "sha256": "9d5ba5548b529b6165cf1a069447e5ef0223c761e84e5a3192a90373f33fc165",
+          "sha1": "1d3481f8c427626eea06699c076d3a9c33eabb5d",
+          "md5": "1fd84d1f1b6ea18c57caad4fe9423111"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b-sources.jar",
+          "url": "json-ui-0.6.0-dev.7387e251e44c7a2eb4f1ce44dce6a5dc607159c7783046dc487b18031656cc6b-sources.jar",
+          "size": 90302,
+          "sha512": "20fedc04d5f8efcde129cf8d5e9667110e2a665581487357fe37cfc300f948446d8dff3b072b4d46b559142dde21623cbc72e53091efb5733c4a5b3808445aaa",
+          "sha256": "4523092863c819d9048ff88a46aece687be4267c0a206e3f44dd266164e0f0b9",
+          "sha1": "ca485e7ea8781c66225bed76769d4b41e7e3f3ca",
+          "md5": "2f37f06266598c948ac6f45e01399e70"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-blob-cache",
+    "version": "0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94.jar",
+          "url": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94.jar",
+          "size": 17285,
+          "sha512": "546bfff41839d732a53641f6e52063f6c6e01839dd76894e272ac4e350ebe4e1c4ac1a8097bccabd598d59edeb782d2d6da93df4548098f7381c25ca573f2152",
+          "sha256": "b753128a92670516b2738a3b9f31196fcecc4afda57d94118eff7b619ae6d2ac",
+          "sha1": "6c2c5773354962e9b035ee202a87c732536ae7d2",
+          "md5": "88cd70d4a2700ecc81efe940d7bf913b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94.jar",
+          "url": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94.jar",
+          "size": 17285,
+          "sha512": "546bfff41839d732a53641f6e52063f6c6e01839dd76894e272ac4e350ebe4e1c4ac1a8097bccabd598d59edeb782d2d6da93df4548098f7381c25ca573f2152",
+          "sha256": "b753128a92670516b2738a3b9f31196fcecc4afda57d94118eff7b619ae6d2ac",
+          "sha1": "6c2c5773354962e9b035ee202a87c732536ae7d2",
+          "md5": "88cd70d4a2700ecc81efe940d7bf913b"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94-sources.jar",
+          "url": "bedrock-blob-cache-0.1.0-dev.0688d7c3ceff84cd475c18cadaf34f7dd0f697112e961c347248a65ef1269a94-sources.jar",
+          "size": 3587,
+          "sha512": "7aafdc31ca663e227ed1a5bf9684e7acf46c827bc76f60d46b8c5bb570e8f83396f87f86dfefac5529b203d56200e1486b39380f4d79a7a8ea29180e02a82099",
+          "sha256": "ae5b57e76d234d141f69340568101be3d105302b7d3bf92c7fbbc7b471e84a7a",
+          "sha1": "b369626a78c0b787122c734b20b5dccf10994ebe",
+          "md5": "4fcdafddb482af8ca8541492df2ba262"
+        }
+      ]
+    }
+  ]
+}

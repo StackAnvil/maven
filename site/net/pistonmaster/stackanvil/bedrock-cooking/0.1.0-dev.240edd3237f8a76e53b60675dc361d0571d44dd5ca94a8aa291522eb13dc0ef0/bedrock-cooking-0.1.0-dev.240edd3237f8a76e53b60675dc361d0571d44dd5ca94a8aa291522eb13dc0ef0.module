@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-cooking",
+    "version": "0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0.jar",
+          "url": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0.jar",
+          "size": 19646,
+          "sha512": "5e9f5a5dd7765890c15f170402e4c2c8d013140c017ece03cf0444560bd97d313feb9078864e5769b646ac6dae2048b9661c4e3629089804b2a520f057eebad4",
+          "sha256": "6f5481118c7b51cf0abb773cc453f3d44bb89961ae9d9a718ba31ef90fc2a8e2",
+          "sha1": "f3b8b2dd6777316b8920923f69deef57cb420d8a",
+          "md5": "5c8017135b1f8e0d3fb11a969851537c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0.jar",
+          "url": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0.jar",
+          "size": 19646,
+          "sha512": "5e9f5a5dd7765890c15f170402e4c2c8d013140c017ece03cf0444560bd97d313feb9078864e5769b646ac6dae2048b9661c4e3629089804b2a520f057eebad4",
+          "sha256": "6f5481118c7b51cf0abb773cc453f3d44bb89961ae9d9a718ba31ef90fc2a8e2",
+          "sha1": "f3b8b2dd6777316b8920923f69deef57cb420d8a",
+          "md5": "5c8017135b1f8e0d3fb11a969851537c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0-sources.jar",
+          "url": "bedrock-cooking-0.1.0-dev.240edd3237f8a76e53b60675dc361d0571d44dd5ca94a8aa291522eb13dc0ef0-sources.jar",
+          "size": 4608,
+          "sha512": "493eb6bfb8860b9e5fcc35d978ba2038c625482112f1ced6705be567b8288c0718ed2907119be9bc7344156c8a83922c431db1f93d6f8c36bb31ecd7858cffb9",
+          "sha256": "f33c01afdef95638d64ce05a7ae3c460c9e4c87b7c5c0bb64a3bbab3f61cf66a",
+          "sha1": "ac366d9133ebac8a55afa9c8f6f7d6587a94077c",
+          "md5": "054af8bb3797ecee9e3926fb47c1b746"
+        }
+      ]
+    }
+  ]
+}

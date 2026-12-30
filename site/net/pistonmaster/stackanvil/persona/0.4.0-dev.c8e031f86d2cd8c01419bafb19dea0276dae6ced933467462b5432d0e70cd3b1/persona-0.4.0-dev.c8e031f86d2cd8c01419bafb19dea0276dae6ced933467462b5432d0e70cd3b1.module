@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "persona",
+    "version": "0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1.jar",
+          "url": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1.jar",
+          "size": 90456,
+          "sha512": "790a81db77b0f686c68994686d410c99f524c5227bec67979f8e99f57a304efe58c149721c7132eca25a7327e9a5c1842d5b9aeec08f4bb77d78506a801b4589",
+          "sha256": "4d3532b1d2b0f8b4b48a33c8f475fbb544fae17b54eb22eca39c4f4b6049f366",
+          "sha1": "90348cadfb6b5b35ff1105675e09a7a210e98372",
+          "md5": "39db3b0056a22284966ddc6ca9cc8ed8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1.jar",
+          "url": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1.jar",
+          "size": 90456,
+          "sha512": "790a81db77b0f686c68994686d410c99f524c5227bec67979f8e99f57a304efe58c149721c7132eca25a7327e9a5c1842d5b9aeec08f4bb77d78506a801b4589",
+          "sha256": "4d3532b1d2b0f8b4b48a33c8f475fbb544fae17b54eb22eca39c4f4b6049f366",
+          "sha1": "90348cadfb6b5b35ff1105675e09a7a210e98372",
+          "md5": "39db3b0056a22284966ddc6ca9cc8ed8"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1-sources.jar",
+          "url": "persona-0.4.0-dev.c8e031f86d2cd8c01419bafb19dea0276dae6ced933467462b5432d0e70cd3b1-sources.jar",
+          "size": 37483,
+          "sha512": "4eaada3ef37ae5f348cbc490d877f54debeb30bb5d77ab210a41cf987c43891d6588d17a8cebd43552ae7e33416bba1b4e94389ff6e2a565c7534ea3f0c97a7c",
+          "sha256": "179e9b9d45973116b7514206279f688f93bb950256c243b45f7b31c731a59d74",
+          "sha1": "3908b6d7c1b84e66679ab015544bda90df875691",
+          "md5": "520764eeb0f1daabced990b405a36b62"
+        }
+      ]
+    }
+  ]
+}
