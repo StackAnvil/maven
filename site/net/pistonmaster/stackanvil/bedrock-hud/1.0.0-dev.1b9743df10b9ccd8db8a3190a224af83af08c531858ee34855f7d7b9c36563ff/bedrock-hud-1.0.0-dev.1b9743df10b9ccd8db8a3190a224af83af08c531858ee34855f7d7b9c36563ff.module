@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-hud",
+    "version": "1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff.jar",
+          "url": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff.jar",
+          "size": 41882,
+          "sha512": "c3e90a885fb8b389ac0c762953c7a200977943f2106a98b994ae42e5ac2cb8f58b82a73c4d3141251edcb5e71eb1f283e31fce3b66cb0b1195ecd831ccd494e2",
+          "sha256": "256347a8b2c2e67bccef18220542226838b258f18a92ee5f42bc13acbc017b03",
+          "sha1": "81b48dc36e943ba3ae247dbe9a4bac6cde2151c3",
+          "md5": "4f8ee6d63f014d405621697769f5996f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff.jar",
+          "url": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff.jar",
+          "size": 41882,
+          "sha512": "c3e90a885fb8b389ac0c762953c7a200977943f2106a98b994ae42e5ac2cb8f58b82a73c4d3141251edcb5e71eb1f283e31fce3b66cb0b1195ecd831ccd494e2",
+          "sha256": "256347a8b2c2e67bccef18220542226838b258f18a92ee5f42bc13acbc017b03",
+          "sha1": "81b48dc36e943ba3ae247dbe9a4bac6cde2151c3",
+          "md5": "4f8ee6d63f014d405621697769f5996f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff-sources.jar",
+          "url": "bedrock-hud-1.0.0-dev.1b9743df10b9ccd8db8a3190a224af83af08c531858ee34855f7d7b9c36563ff-sources.jar",
+          "size": 15641,
+          "sha512": "002ec8eb0ed1594435d723e479885758db3523fb90a6744c6ed56b226b4e4df651fbe3dd597924c055e397e61a14f9a8f7e178e5d8296804b1f311f95722e74a",
+          "sha256": "9b99c9f29d4a4ed80efa8ac3d2104b8f779e6c4c8016f9d545d01b0ee1e4d19f",
+          "sha1": "eff8b6f126b4c10903856e7d4681c0c2f7df064c",
+          "md5": "0c91c38c6a04daef9ca092bf313ebcac"
+        }
+      ]
+    }
+  ]
+}

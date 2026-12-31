@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-actors",
+    "version": "0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c.jar",
+          "url": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c.jar",
+          "size": 20542,
+          "sha512": "c4fccf5311354a003c4bd3598abd6c8487b2b92aa9ec787840e50800f536214426088b4bc8e833718acc99fefcce57014c9a86114ddd50fc7f23b98db6e28f4e",
+          "sha256": "0624483f55dad843dd4806845d64d057083332e25168c16897dc0009c37c5580",
+          "sha1": "838eca59dbe432158702bbefb952ece187e3bec7",
+          "md5": "e953bed71834c299816469edb7db07e3"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c.jar",
+          "url": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c.jar",
+          "size": 20542,
+          "sha512": "c4fccf5311354a003c4bd3598abd6c8487b2b92aa9ec787840e50800f536214426088b4bc8e833718acc99fefcce57014c9a86114ddd50fc7f23b98db6e28f4e",
+          "sha256": "0624483f55dad843dd4806845d64d057083332e25168c16897dc0009c37c5580",
+          "sha1": "838eca59dbe432158702bbefb952ece187e3bec7",
+          "md5": "e953bed71834c299816469edb7db07e3"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c-sources.jar",
+          "url": "bedrock-actors-0.3.0-dev.29f5820aba5d0c4bf2148dc1195e793eb29179dad906a1e7133d69d7c051068c-sources.jar",
+          "size": 5700,
+          "sha512": "9ff16cd5d3a6030d1103b6d6b7482c55cfdc43044da43be53a7d2d0c3b69531c1b74782931f768997f1a3cc39f0d3cb9470be5032d91c558d981326ade83a8df",
+          "sha256": "790011b2330bc852e06723b0a33a3794e2bc0ea47de62441702a8f344b5b711b",
+          "sha1": "b74e06cfc52ff2a69d5aaaa82ec8bec537bd7b42",
+          "md5": "316fd179ab5899b4e644122ea3b06c56"
+        }
+      ]
+    }
+  ]
+}

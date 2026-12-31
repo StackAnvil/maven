@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-particles",
+    "version": "1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a.jar",
+          "url": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a.jar",
+          "size": 59670,
+          "sha512": "d2147be3fdc2adfa3d8996439a9e2b6733734fe890d55957acacd5361514970386548c648ffa90e4eca7cc99955b6e37fea96023bc28073034c5d8871f637ba7",
+          "sha256": "529b76d060355e6e35dcd83f76c9a091d863089d3f906e55188bf315422cc289",
+          "sha1": "701b1de03a8b35e7a0fa0c35448bf0158d5c727c",
+          "md5": "6aa2614f94ee45fb58f451b2c7f65b2f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.joml",
+          "module": "joml",
+          "version": {
+            "requires": "1.10.9"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a.jar",
+          "url": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a.jar",
+          "size": 59670,
+          "sha512": "d2147be3fdc2adfa3d8996439a9e2b6733734fe890d55957acacd5361514970386548c648ffa90e4eca7cc99955b6e37fea96023bc28073034c5d8871f637ba7",
+          "sha256": "529b76d060355e6e35dcd83f76c9a091d863089d3f906e55188bf315422cc289",
+          "sha1": "701b1de03a8b35e7a0fa0c35448bf0158d5c727c",
+          "md5": "6aa2614f94ee45fb58f451b2c7f65b2f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a-sources.jar",
+          "url": "bedrock-particles-1.0.0-dev.3bbf7f6b8948dd03c5812345a91af85558812b2aaac6adc69a8c7b527bf3134a-sources.jar",
+          "size": 24363,
+          "sha512": "bf782958ae12734f69186d29552013dfede8293b8c04aeadd81c8730da4b3c4395057aa1d472bfc47866850af8d7fafd0acc09febf41f772a34ae438b23f988a",
+          "sha256": "c004b0e2de388a9e4ee125a4e15bf46ffe8f1695c68a5f44f9a3cc5c80469725",
+          "sha1": "0d6438e4b18bbedb8768de37d151298c0f152d74",
+          "md5": "71d4e0039f356edd929491a409c2c90c"
+        }
+      ]
+    }
+  ]
+}

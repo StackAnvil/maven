@@ -1,0 +1,126 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "json-ui",
+    "version": "1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        },
+        {
+          "group": "com.github.AlexProgrammerDE.CubeConverter",
+          "module": "json-ui",
+          "version": {
+            "requires": "5f57b23264"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb.jar",
+          "url": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb.jar",
+          "size": 214241,
+          "sha512": "6c9b6874b63758414ca5e19fa3fc0099c9099753ad8c3af841c7689f8c7bccb90fbceea8b22434a4cfc2ed6aac93b60266336e72518cf47b813beb3e7e6b0534",
+          "sha256": "78bbb20532d18b615391d465aa562133ce5c9048144fe030842897188a686df4",
+          "sha1": "d6e10b4d8a4f1b9c0f77f533bb8186676e011d72",
+          "md5": "415169857e248774e323cbcc910ac0fc"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        },
+        {
+          "group": "com.github.AlexProgrammerDE.CubeConverter",
+          "module": "json-ui",
+          "version": {
+            "requires": "5f57b23264"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb.jar",
+          "url": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb.jar",
+          "size": 214241,
+          "sha512": "6c9b6874b63758414ca5e19fa3fc0099c9099753ad8c3af841c7689f8c7bccb90fbceea8b22434a4cfc2ed6aac93b60266336e72518cf47b813beb3e7e6b0534",
+          "sha256": "78bbb20532d18b615391d465aa562133ce5c9048144fe030842897188a686df4",
+          "sha1": "d6e10b4d8a4f1b9c0f77f533bb8186676e011d72",
+          "md5": "415169857e248774e323cbcc910ac0fc"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb-sources.jar",
+          "url": "json-ui-1.0.0-dev.355d43c47babb59511c22150d968d09dcdeb74bd4a28081936eb85c05df3dbfb-sources.jar",
+          "size": 81026,
+          "sha512": "5573d12e13bb8d67512f47a70879419a57256f756043ad68749e75405cac1d88e5992964644d4fca12f9db2e8c481552a9ff8649be3253b742a7e1011fefdbd1",
+          "sha256": "b1f061ef28758db649f2aef31abac2a3c84850a785e1b4e6f3ea8d882f0804bc",
+          "sha1": "02f03173f30b41dabd8eb1c3994c480992602f9d",
+          "md5": "a82145621e73ea635c2833743802ee71"
+        }
+      ]
+    }
+  ]
+}

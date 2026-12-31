@@ -1,0 +1,105 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "nethernet",
+    "version": "0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.cloudburstmc.netty",
+          "module": "netty-transport-nethernet",
+          "version": {
+            "requires": "2.0.0.CR4-20260921.144528-1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0.jar",
+          "url": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0.jar",
+          "size": 26573,
+          "sha512": "6421fb56cfb185558bdc16150dd2213ac1363a8522696658f4e85331e777f6a17da2b8f193126277f16f13dc3de4de4a4537f25b6d53f95701cf7b4e029252b6",
+          "sha256": "c0b9f4fc47c958d3c805a15c2743a1a7cfe78940e7d90927ea237d8025e422ea",
+          "sha1": "abf0ac50eae07c4127f21708e4e5a33aa8d1c7f4",
+          "md5": "0067803d6bac92a7462a12ac1f083f6c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.15.0"
+          }
+        },
+        {
+          "group": "org.cloudburstmc.netty",
+          "module": "netty-transport-nethernet",
+          "version": {
+            "requires": "2.0.0.CR4-20260921.144528-1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0.jar",
+          "url": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0.jar",
+          "size": 26573,
+          "sha512": "6421fb56cfb185558bdc16150dd2213ac1363a8522696658f4e85331e777f6a17da2b8f193126277f16f13dc3de4de4a4537f25b6d53f95701cf7b4e029252b6",
+          "sha256": "c0b9f4fc47c958d3c805a15c2743a1a7cfe78940e7d90927ea237d8025e422ea",
+          "sha1": "abf0ac50eae07c4127f21708e4e5a33aa8d1c7f4",
+          "md5": "0067803d6bac92a7462a12ac1f083f6c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0-sources.jar",
+          "url": "nethernet-0.1.0-dev.89a5eb35ab0c0c14d3fb12245ca14c43fd139b6a5658ba164dbd5cb1ce195af0-sources.jar",
+          "size": 8223,
+          "sha512": "a2e4c4f796b0b7307a4a956c60b950317011dd2cc298165efff6d184d6357dff30b5fff4137c5f4784e5a14e94ba72bce2ecfe1a6cc629b6bcca576d3b4a9588",
+          "sha256": "c189d7c5edf42583c6438d6090eb88cc5c96bd516b49eec5836f7595e9123144",
+          "sha1": "dab26d097d501d582a8043297dd6a0186b252412",
+          "md5": "4b2d474b1e33bd95be071bfdaddfee04"
+        }
+      ]
+    }
+  ]
+}

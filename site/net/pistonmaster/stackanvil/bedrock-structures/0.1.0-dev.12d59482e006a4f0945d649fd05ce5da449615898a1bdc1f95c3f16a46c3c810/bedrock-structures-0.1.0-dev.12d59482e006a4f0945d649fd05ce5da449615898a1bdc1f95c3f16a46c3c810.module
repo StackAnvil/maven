@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-structures",
+    "version": "0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810.jar",
+          "url": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810.jar",
+          "size": 24234,
+          "sha512": "ab32fd1c6b7ed976773f56821f18b915e3e16646550638e81e84c21b9eec33fec745136a649e17fd7c2e91b4adfde85f266bc824f53cce43e780930d47819a1c",
+          "sha256": "2892620571cddb47282d06c4877fe68a92602875442dd0eecf91e106e540daeb",
+          "sha1": "4e4a28811a81b9721446db17fcb37efba1075bb0",
+          "md5": "268d857a45a104d9d921419a5b982b0c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810.jar",
+          "url": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810.jar",
+          "size": 24234,
+          "sha512": "ab32fd1c6b7ed976773f56821f18b915e3e16646550638e81e84c21b9eec33fec745136a649e17fd7c2e91b4adfde85f266bc824f53cce43e780930d47819a1c",
+          "sha256": "2892620571cddb47282d06c4877fe68a92602875442dd0eecf91e106e540daeb",
+          "sha1": "4e4a28811a81b9721446db17fcb37efba1075bb0",
+          "md5": "268d857a45a104d9d921419a5b982b0c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810-sources.jar",
+          "url": "bedrock-structures-0.1.0-dev.12d59482e006a4f0945d649fd05ce5da449615898a1bdc1f95c3f16a46c3c810-sources.jar",
+          "size": 4885,
+          "sha512": "af8071c824df8119425b7755c5f7693ea25d590232d1ce0096c5a715685fe4053c98dd667a11e64455ab084d1bef5d75af72d87d847e773f7e39317695a444d7",
+          "sha256": "2c6e0f9466d7a89e4533495dcc4e76b3b7cb3ec59a0005cf51783b89e9e9a0c5",
+          "sha1": "6cd3c4161d6d9ced7ec6e3c34ab8f423bbac4183",
+          "md5": "b56224262750d9cafe8870728c414ea8"
+        }
+      ]
+    }
+  ]
+}
