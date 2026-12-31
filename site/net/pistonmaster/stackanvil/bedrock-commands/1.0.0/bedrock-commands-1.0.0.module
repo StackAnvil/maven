@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-commands",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-1.0.0.jar",
+          "url": "bedrock-commands-1.0.0.jar",
+          "size": 18545,
+          "sha512": "5e0b859f105c06663c8b2ca5483dc107a403c55c2cda13866e8b2e0642a3c305cd04ddfde5bc90c9fd3019ccbd6119edda464873ed1780049335c62f063f93bc",
+          "sha256": "5a900521a337cbe94682fa17fa3d24e2ae5f54a56a4f24fcdb96405caab73dcb",
+          "sha1": "deabba30bc4689cef517111ab5b12ecff976c9c5",
+          "md5": "ba37d5cd176628aab61a76f5e112135f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-1.0.0.jar",
+          "url": "bedrock-commands-1.0.0.jar",
+          "size": 18545,
+          "sha512": "5e0b859f105c06663c8b2ca5483dc107a403c55c2cda13866e8b2e0642a3c305cd04ddfde5bc90c9fd3019ccbd6119edda464873ed1780049335c62f063f93bc",
+          "sha256": "5a900521a337cbe94682fa17fa3d24e2ae5f54a56a4f24fcdb96405caab73dcb",
+          "sha1": "deabba30bc4689cef517111ab5b12ecff976c9c5",
+          "md5": "ba37d5cd176628aab61a76f5e112135f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-commands-1.0.0-sources.jar",
+          "url": "bedrock-commands-1.0.0-sources.jar",
+          "size": 3561,
+          "sha512": "0324add68da95ca0375f6fa97c42dd35cd936d43d81f251e18756b70ac39459635d3ba7b9988e3487cf527e2e929c6a333a36f847b5029495dc42b1898d7dfad",
+          "sha256": "f390680e8c847a1d544866ab4a156e2dfa451fba7692714038ef0b99b85b8a99",
+          "sha1": "a356cb9452a66299a96c3e4ef1bc66d5f4d76496",
+          "md5": "7ba2a863247ccbc033da83e2620786e2"
+        }
+      ]
+    }
+  ]
+}

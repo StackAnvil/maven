@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-social",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-social-1.0.0.jar",
+          "url": "bedrock-social-1.0.0.jar",
+          "size": 17937,
+          "sha512": "77c0c3b0951c0b2e1e3e0ec94c904ffb17b8233a181ea36ae2d7b7b8aebb6748fbe3e582b3e357cb30fa4924fb8ecdc4f17aa7e1cfdaec9fb007da0b9d2d1d7f",
+          "sha256": "066f47c18d56ae2524b928b7ba2bbd066dfdc149b46aed4f25a01b2e3905e90f",
+          "sha1": "c9d75518bfea890dc8ae20198682debf0f9459f0",
+          "md5": "0b04cf2ed29915e5d74c8b33935f6e50"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-social-1.0.0.jar",
+          "url": "bedrock-social-1.0.0.jar",
+          "size": 17937,
+          "sha512": "77c0c3b0951c0b2e1e3e0ec94c904ffb17b8233a181ea36ae2d7b7b8aebb6748fbe3e582b3e357cb30fa4924fb8ecdc4f17aa7e1cfdaec9fb007da0b9d2d1d7f",
+          "sha256": "066f47c18d56ae2524b928b7ba2bbd066dfdc149b46aed4f25a01b2e3905e90f",
+          "sha1": "c9d75518bfea890dc8ae20198682debf0f9459f0",
+          "md5": "0b04cf2ed29915e5d74c8b33935f6e50"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-social-1.0.0-sources.jar",
+          "url": "bedrock-social-1.0.0-sources.jar",
+          "size": 3213,
+          "sha512": "616c58f249ec1088ccd5fcb24c6a5da4379039aada70471adfa0753d3762477ba33b0c412cafff0161c665c22272ba8a75286fef6e33335c028f7d4b15c9ee7d",
+          "sha256": "c12161c7db63908ced8c22481c633a1d8cb6b318977b76f37909ea3f471ce197",
+          "sha1": "83e2681322cfcea1ff0f002e46fb8b79a9222019",
+          "md5": "1c33013a0264afcfb960cd932d4fa884"
+        }
+      ]
+    }
+  ]
+}

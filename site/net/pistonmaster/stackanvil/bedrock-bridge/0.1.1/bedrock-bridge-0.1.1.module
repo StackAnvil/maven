@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-bridge",
+    "version": "0.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-bridge-0.1.1.jar",
+          "url": "bedrock-bridge-0.1.1.jar",
+          "size": 16387,
+          "sha512": "76f4eae72b735b17f4b5be93d271eed6dee423e9727997f9bc6686fbc172259feba650302484c5b75783487fe1e7bdc09d46f7b8bed50a7f7f496375e47e9988",
+          "sha256": "fdcec765a364fe63848213f8f257ed53b4f2b8a62a888a9507f6bdfaa21e9469",
+          "sha1": "9ca72adb03f9f0cdddfbc9502f843c2c16f24b9b",
+          "md5": "be46673843d3960a4174e8a17fdfaf82"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-bridge-0.1.1.jar",
+          "url": "bedrock-bridge-0.1.1.jar",
+          "size": 16387,
+          "sha512": "76f4eae72b735b17f4b5be93d271eed6dee423e9727997f9bc6686fbc172259feba650302484c5b75783487fe1e7bdc09d46f7b8bed50a7f7f496375e47e9988",
+          "sha256": "fdcec765a364fe63848213f8f257ed53b4f2b8a62a888a9507f6bdfaa21e9469",
+          "sha1": "9ca72adb03f9f0cdddfbc9502f843c2c16f24b9b",
+          "md5": "be46673843d3960a4174e8a17fdfaf82"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-bridge-0.1.1-sources.jar",
+          "url": "bedrock-bridge-0.1.1-sources.jar",
+          "size": 2375,
+          "sha512": "9573fc9514d35be745e9ae32497b5ef29ed1124eceedc384644ecbbae12799c18746a7178319a0fca91e4d2a90a12b194c30d6a6d79c709e2a2df9ef7fb11b45",
+          "sha256": "95ac986bbede3cfee36fcffe7b34d5ef45713d8fb340869fab852850fb55fa18",
+          "sha1": "d0c53dd8259c5751dcc412d5e3f7b4b6ef6ce2a7",
+          "md5": "8936e09e25e8f24a477057caee2567e1"
+        }
+      ]
+    }
+  ]
+}

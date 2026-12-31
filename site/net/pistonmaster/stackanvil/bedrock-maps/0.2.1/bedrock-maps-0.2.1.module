@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-maps",
+    "version": "0.2.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-biomes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-maps-0.2.1.jar",
+          "url": "bedrock-maps-0.2.1.jar",
+          "size": 54393,
+          "sha512": "03336e4ea223f25320459db6f2dfd521668d1da6a30aa89f110af9f5444e89a9bed9a3a63b78537d4b82cabaecf348519ba9d46943548deb95f65977c664182e",
+          "sha256": "4533b6733dec10686b0f3b9ed62db5ab33f8070d8858efd094dca66ba005fa28",
+          "sha1": "e4705c8e46ad1300ae380e0c3436aac36f207e45",
+          "md5": "5c7c0d97133ef551cc3d1705e23ef93c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-biomes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-maps-0.2.1.jar",
+          "url": "bedrock-maps-0.2.1.jar",
+          "size": 54393,
+          "sha512": "03336e4ea223f25320459db6f2dfd521668d1da6a30aa89f110af9f5444e89a9bed9a3a63b78537d4b82cabaecf348519ba9d46943548deb95f65977c664182e",
+          "sha256": "4533b6733dec10686b0f3b9ed62db5ab33f8070d8858efd094dca66ba005fa28",
+          "sha1": "e4705c8e46ad1300ae380e0c3436aac36f207e45",
+          "md5": "5c7c0d97133ef551cc3d1705e23ef93c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-maps-0.2.1-sources.jar",
+          "url": "bedrock-maps-0.2.1-sources.jar",
+          "size": 11879,
+          "sha512": "e96e9c68afd2ec2aea7d3fb5cc871d45511e929ae80cf83e8cf3ad98e29c53f6ee390bd1658708a5bcfc8ca586e9a97f68aa4c07c603b0b4b2ad1e30349a062c",
+          "sha256": "9b36ba4715f926d0c150eec451145d1ecce702d9153120dd5d91b23b2172c20a",
+          "sha1": "85f526e223534d05c1fbbf77f845fd9cd39c4f95",
+          "md5": "ec1f22d443a3e822b3ded64c600d3786"
+        }
+      ]
+    }
+  ]
+}

@@ -1017,7 +1017,6 @@ export const singleModuleLibraries = [
   "bedrock-bom",
   "bedrock-animation",
   "bedrock-chunks",
-  "bedrock-attributes",
   "bedrock-structures",
   "bedrock-dialogue",
   "bedrock-shapes",

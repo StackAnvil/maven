@@ -104,8 +104,10 @@ StackAnvil is independent of the upstream projects. Keep upstream copyright and 
 The hourly library job imports successful main builds from [StackAnvil/patches](https://github.com/StackAnvil/patches/tree/main/libs).
 Development versions use a fingerprint of production files and public dependencies. They leave the stable version indexes unchanged.
 
-Import [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom) at version `0.3.0` to use these modules without individual versions. See the [version catalog](https://github.com/StackAnvil/patches/blob/main/libs/bedrock-bom/versions.properties) for exact coordinates.
-Use Maven Central and this repository. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
+Import [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom) at version `1.0.0` to use these modules without individual versions. See the [version catalog](https://github.com/StackAnvil/patches/blob/main/libs/bedrock-bom/versions.properties) for exact coordinates.
+Use Maven Central and this repository. For `bedrock-camera` and `json-ui`, add [JitPack](https://jitpack.io/) for the CubeConverter dependencies. NetherNet also needs the [OpenCollab snapshot repository](https://repo.opencollab.dev/maven-snapshots/).
+
+BOM `1.0.0` removes `bedrock-attributes` and returns several APIs to ViaBedrock, ViaFabricPlus Bedrock and CubeConverter. Keep BOM `0.3.0` if you still need those standalone APIs.
 
 | Artifact                                                                                                | Purpose                                                         |
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -122,19 +124,18 @@ Use Maven Central and this repository. NetherNet also needs the [OpenCollab snap
 | [bedrock-environment](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-environment)         | Resolve fog layers and calculate lightmap colors                |
 | [bedrock-blocks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blocks)                   | Compute block bounds, offsets and face lighting                 |
 | [bedrock-realms](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-realms)                   | Manage Realms, backups, packs and stories                       |
-| [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)                   | Query Xbox profiles, presence and friend requests               |
+| [bedrock-social](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-social)                   | Parse party destinations and supply account callbacks           |
 | [bedrock-emotes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-emotes)                   | Load emote packs and manage playback and chat                   |
 | [bedrock-marketplace](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-marketplace)         | Look up products and validate owned skin packs                  |
 | [bedrock-animation](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-animation)             | Blend animation poses and advance playback                      |
 | [bedrock-chunks](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-chunks)                   | Schedule subchunks and retain early arrivals                    |
-| [bedrock-attributes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-attributes)           | Calculate attribute modifiers and limits                        |
 | [bedrock-structures](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-structures)           | Track template queries and preview bounds                       |
 | [bedrock-dialogue](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-dialogue)               | Validate NPC actions and manage dialogue sessions               |
 | [bedrock-bridge](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bridge)                   | Encode and decode native form messages                          |
 | [bedrock-cooking](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-cooking)                 | Navigate furnace recipes and retain search edits                |
 | [bedrock-creative](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-creative)               | Register creative groups and build category and search views    |
 | [bedrock-pack-conversion](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-pack-conversion) | Identify conversion inputs and schedule bounded conversion work |
-| [bedrock-blob-cache](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blob-cache)           | Share pending blob requests and validate responses              |
+| [bedrock-blob-cache](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-blob-cache)           | Cache blobs under a byte limit                                  |
 | [bedrock-items](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-items)                     | Check item stacking and storage rules                           |
 | [bedrock-molang](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-molang)                   | Read packet variables and resolve MoLang queries                |
 | [bedrock-servers](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-servers)                 | Parse featured servers, player counts and join responses        |
@@ -142,7 +143,7 @@ Use Maven Central and this repository. NetherNet also needs the [OpenCollab snap
 | [bedrock-palettes](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-palettes)               | Resolve runtime IDs and packed palette indices                  |
 | [bedrock-actors](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-actors)                   | Evaluate actor state and motion queries                         |
 | [bedrock-containers](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-containers)           | Plan bundle and workstation interactions                        |
-| [bedrock-resource-packs](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-resource-packs)   | Track pack negotiation and downloads                            |
+| [bedrock-resource-packs](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-resource-packs)   | Track pack readiness, archive caching and download limits       |
 | [bedrock-models](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-models)                   | Transform model locators and bone geometry                      |
 | [bedrock-interactions](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-interactions)       | Resolve picking and item use                                    |
 | [bedrock-bom](https://github.com/StackAnvil/patches/tree/main/libs/bedrock-bom)                         | Align StackAnvil library versions with a Maven BOM              |
