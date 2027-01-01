@@ -1,0 +1,722 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-bom",
+    "version": "1.0.0-dev.7adbc53e1ecd473bdd7c9e79801ac043b5e94d56729fe49ca33131499dc9a2fa",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "platform",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-actors",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-animation",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-assets",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-audio",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-biomes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-blob-cache",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-blocks",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-bridge",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-chunks",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-commands",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-containers",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-cooking",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-crafting",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-creative",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-dialogue",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-emotes",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-environment",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-fonts",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-forms",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-hud",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-interactions",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-inventory",
+          "version": {
+            "requires": "0.6.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-items",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-lighting",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-maps",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-marketplace",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-models",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-molang",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-movement",
+          "version": {
+            "requires": "0.4.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-pack-conversion",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-palettes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-particles",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-party",
+          "version": {
+            "requires": "0.1.2"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-realms",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-replay",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-resource-packs",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-servers",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-shapes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-skins",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-social",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-structures",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-text",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "json-ui",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "nethernet",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-minecraft",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-native",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "persona",
+          "version": {
+            "requires": "0.4.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "platform",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-actors",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-animation",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-assets",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-audio",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-biomes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-blob-cache",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-blocks",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-bridge",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-camera",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-chunks",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-commands",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-containers",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-cooking",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-crafting",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-creative",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-dialogue",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-emotes",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-environment",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-fonts",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-forms",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-hud",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-interactions",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-inventory",
+          "version": {
+            "requires": "0.6.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-items",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-lighting",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-maps",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-marketplace",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-models",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-molang",
+          "version": {
+            "requires": "0.2.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-movement",
+          "version": {
+            "requires": "0.4.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-pack-conversion",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-palettes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-particles",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-party",
+          "version": {
+            "requires": "0.1.2"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-realms",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-replay",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-resource-packs",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-servers",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-shapes",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-skins",
+          "version": {
+            "requires": "0.4.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-social",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-structures",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "bedrock-text",
+          "version": {
+            "requires": "0.2.1"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "json-ui",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "nethernet",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-minecraft",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "oreui-native",
+          "version": {
+            "requires": "0.1.0"
+          }
+        },
+        {
+          "group": "net.pistonmaster.stackanvil",
+          "module": "persona",
+          "version": {
+            "requires": "0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}

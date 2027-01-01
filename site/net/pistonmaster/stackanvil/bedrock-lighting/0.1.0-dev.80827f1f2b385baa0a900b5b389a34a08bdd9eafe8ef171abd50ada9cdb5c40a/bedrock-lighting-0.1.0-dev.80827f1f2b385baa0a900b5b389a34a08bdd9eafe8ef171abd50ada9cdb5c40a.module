@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-lighting",
+    "version": "0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a.jar",
+          "url": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a.jar",
+          "size": 23661,
+          "sha512": "5e2f59a8fbeb4e360a84741b11cf48ceea1c5d327bc5f59d2ed324c4cd304ca9c646d8ae6bb35e7c0a2c6f5e4dd775e2c22556cfb4ad1d42398af41d48a6b090",
+          "sha256": "36317b1e7449da92e492f637647c2780bfe7439431ecbf7ce0592a529648d211",
+          "sha1": "d32ee5b51ab31905a3749634b8f8828e90818fb8",
+          "md5": "93047283d92704930fd7d76a6ffda17a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a.jar",
+          "url": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a.jar",
+          "size": 23661,
+          "sha512": "5e2f59a8fbeb4e360a84741b11cf48ceea1c5d327bc5f59d2ed324c4cd304ca9c646d8ae6bb35e7c0a2c6f5e4dd775e2c22556cfb4ad1d42398af41d48a6b090",
+          "sha256": "36317b1e7449da92e492f637647c2780bfe7439431ecbf7ce0592a529648d211",
+          "sha1": "d32ee5b51ab31905a3749634b8f8828e90818fb8",
+          "md5": "93047283d92704930fd7d76a6ffda17a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a-sources.jar",
+          "url": "bedrock-lighting-0.1.0-dev.80827f1f2b385baa0a900b5b389a34a08bdd9eafe8ef171abd50ada9cdb5c40a-sources.jar",
+          "size": 8683,
+          "sha512": "84503177161e1c2068e02213f608686533947a014396a62e7a20e43a423e0ced1f81f2d512a7582f4ab2edf63c0dfeb25f611e22bc1fd2d9272a5e747d0b69f1",
+          "sha256": "47fca3be45a1e06d9378d0fc7cb6e0f7d96cc364e961d95e6dd711e17587c161",
+          "sha1": "4af370296cc3b84f2531ecee67ce3e06991010ef",
+          "md5": "a4417aa68c400c061892608d92b36c1e"
+        }
+      ]
+    }
+  ]
+}

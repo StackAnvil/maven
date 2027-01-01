@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-audio",
+    "version": "1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4.jar",
+          "url": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4.jar",
+          "size": 35734,
+          "sha512": "c00e09aa5b1dcfb5a9f887ea5a8720639fee0e90fb953baf9a64c9c249d61bc7743a3561f02a5003fb0170663119767ab57d793e52cf4c9938935681e23878c9",
+          "sha256": "b7f7777dc19dfd00f628e06bf48e35e37d9459744717be826e053000c30cf389",
+          "sha1": "7b1051dd605aeb5f33a5e7f5f298f355689dcbcd",
+          "md5": "2ba55e4d7e9d571f4641a945536b8f95"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.jaredmdobson",
+          "module": "concentus",
+          "version": {
+            "requires": "1.0.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4.jar",
+          "url": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4.jar",
+          "size": 35734,
+          "sha512": "c00e09aa5b1dcfb5a9f887ea5a8720639fee0e90fb953baf9a64c9c249d61bc7743a3561f02a5003fb0170663119767ab57d793e52cf4c9938935681e23878c9",
+          "sha256": "b7f7777dc19dfd00f628e06bf48e35e37d9459744717be826e053000c30cf389",
+          "sha1": "7b1051dd605aeb5f33a5e7f5f298f355689dcbcd",
+          "md5": "2ba55e4d7e9d571f4641a945536b8f95"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4-sources.jar",
+          "url": "bedrock-audio-1.0.0-dev.270e1e7adadf85138ffcff33c73c64e5cb9df9cf4d3873141b573e7b45595db4-sources.jar",
+          "size": 16280,
+          "sha512": "df0486727e328389f478fbd7357728cc06a345894a99e1c2291fcd967b2803c5be660752e3e328fc6d6c799eb0058c7def7add0adc65c6b26dc5cbacbab11def",
+          "sha256": "80a9ebc47d06cf530b5455d891eb6a7910e7fcc53857a2b29c6e590341fc2411",
+          "sha1": "453c8163826e988ecb01cf6fb038b55ff0a5c2c1",
+          "md5": "3e0f4e2dcaa20e5567f29ac89019c2c0"
+        }
+      ]
+    }
+  ]
+}
