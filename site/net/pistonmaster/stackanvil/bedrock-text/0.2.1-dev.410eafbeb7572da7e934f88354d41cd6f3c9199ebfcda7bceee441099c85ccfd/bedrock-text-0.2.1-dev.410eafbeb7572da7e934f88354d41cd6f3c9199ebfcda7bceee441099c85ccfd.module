@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.pistonmaster.stackanvil",
+    "module": "bedrock-text",
+    "version": "0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd.jar",
+          "url": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd.jar",
+          "size": 25047,
+          "sha512": "350ced637621344ecbfc8a1e4a0e1ae9c9dae10a9fcfcb6e53c92f2b3c5cd98c3844ec6a16f40297c4cd0c09e8f63c50c3dab89f0962821a6ad7259a1b424aa8",
+          "sha256": "2dbd3b45935d1f17f93e81d7fc4407fa2becd21e231c30fd4d79bd4f773a75a7",
+          "sha1": "fbf844c19cf32b9637b29ae784c7d44410185b91",
+          "md5": "cfca0b346d729bb704f464e4e6e3fb6d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.13.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd.jar",
+          "url": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd.jar",
+          "size": 25047,
+          "sha512": "350ced637621344ecbfc8a1e4a0e1ae9c9dae10a9fcfcb6e53c92f2b3c5cd98c3844ec6a16f40297c4cd0c09e8f63c50c3dab89f0962821a6ad7259a1b424aa8",
+          "sha256": "2dbd3b45935d1f17f93e81d7fc4407fa2becd21e231c30fd4d79bd4f773a75a7",
+          "sha1": "fbf844c19cf32b9637b29ae784c7d44410185b91",
+          "md5": "cfca0b346d729bb704f464e4e6e3fb6d"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd-sources.jar",
+          "url": "bedrock-text-0.2.1-dev.410eafbeb7572da7e934f88354d41cd6f3c9199ebfcda7bceee441099c85ccfd-sources.jar",
+          "size": 7720,
+          "sha512": "0f76020706a0bbf85ead5e2e4440f42fb50c1fca39c540a6d7cc4983111753a23da7f9a8f31589c2808ce0d42065ac62d4209511dd4981ff691d4bd62f3b52f2",
+          "sha256": "e11eb2eac189d00b3c41e7d41881580752495b09278275c87dfe82d0f3fbc599",
+          "sha1": "f838383a370fc8efaabfd5eeb5ba46a5a83fd3db",
+          "md5": "538d5e0e363d74dd52fe152de364dbf9"
+        }
+      ]
+    }
+  ]
+}
